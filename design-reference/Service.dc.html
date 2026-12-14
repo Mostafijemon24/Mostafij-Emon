@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Service — Mostafij Emon</title>
+<meta name="description" content="WordPress web design, SEO and digital services by Mostafij Emon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./site-fx.js"></script>
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Service detail" style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
+  <dc-import name="SiteHeader" active="services" style="position:sticky;top:-35px;z-index:50" hint-size="100%,111px"></dc-import>
+
+  <section style="padding:clamp(40px,6vw,72px) 24px clamp(48px,6vw,80px)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+      <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6275;flex-wrap:wrap"><a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="color:#5E6275">Home</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><a href="Services.dc.html" style="color:#5E6275">Services</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">{{ s.t }}</span></nav>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <span style="width:64px;height:64px;border-radius:50%;background:#17896A;display:grid;place-items:center"><img src="{{ s.iconUrl }}" width="28" height="28" alt="" style="filter:invert(1)"></span>
+          <h1 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(32px,4vw,50px);line-height:1.15;color:#0D152C">{{ s.t }}</h1>
+          <p style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#0D152C">{{ s.short }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="height:32px;padding:0 12px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;gap:6px;font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/file-check.svg" width="14" height="14" alt="">Fixed written quote</span>
+            <span style="height:32px;padding:0 12px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;gap:6px;font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/globe.svg" width="14" height="14" alt="">Remote, worldwide</span>
+            <span style="height:32px;padding:0 12px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;gap:6px;font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/mail-check.svg" width="14" height="14" alt="">Reply in 2 business days</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+            <a data-magnetic="1" href="{{ s.contactHref }}" style="height:48px;padding:0 28px;border-radius:999px;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center;transition:transform .25s ease">REQUEST THIS SERVICE</a>
+            <a href="Work.dc.html" style="height:48px;padding:0 26px;border-radius:999px;border:1.5px solid #0D152C;color:#0D152C;font-size:13px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center">SEE RELATED WORK</a>
+          </div>
+        </div>
+        <div style="position:relative;border-radius:8px;overflow:hidden;aspect-ratio:5/4;background:#F4F5F8;box-shadow:0 2px 18px 0 rgba(131,0,233,0.10)">
+          <img src="{{ s.photo }}" alt="{{ s.t }}" style="width:100%;height:100%;object-fit:cover">
+          <span style="position:absolute;right:16px;bottom:-1px;width:150px;height:112px;border-radius:8px 8px 0 0;background:#FFFFFF;display:block;padding:12px;overflow:hidden"><img src="{{ s.img }}" alt="" style="display:block;width:126px;height:88px;object-fit:contain"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-overview" style="padding:clamp(56px,7vw,96px) 24px;background:#F8F9FB">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2 id="h-overview" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,36px);line-height:1.25">What This Service Covers</h2>
+        <sc-for list="{{ s.body }}" as="b" hint-placeholder-count="2"><p data-reveal="1" style="margin:0;font-size:15.5px;line-height:1.9;color:#3A3F55;text-wrap:pretty">{{ b }}</p></sc-for>
+        <p data-reveal="1" style="margin:0;font-size:15.5px;line-height:1.9;color:#3A3F55;text-wrap:pretty">Every engagement begins with a short conversation about your goals, so the work is shaped around your business rather than a fixed package. You receive a clear scope and timeline before anything starts, and regular updates until it is delivered.</p>
+      </div>
+      <div data-reveal="1" style="padding:clamp(22px,3vw,32px);border-radius:8px;background:#FFFFFF;box-shadow:0 2px 18px 0 rgba(131,0,233,0.10);display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:19px;display:flex;align-items:center;gap:10px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-alert.svg" width="19" height="19" alt="">Problems this solves</h3>
+        <sc-for list="{{ s.problems }}" as="p" hint-placeholder-count="4"><span style="display:flex;gap:12px;font-size:14.5px;line-height:1.6;color:#3A3F55;padding-top:12px;border-top:1px solid rgba(13,21,44,0.08)"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-x.svg" width="17" height="17" alt="" style="margin-top:2px;flex-shrink:0">{{ p }}</span></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-included" style="padding:clamp(56px,7vw,96px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <h2 id="h-included" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,36px)">What's Included</h2>
+        <p data-reveal="1" style="margin:0;max-width:680px;font-size:15px;line-height:1.85;color:#4A4F63">The deliverables you can expect. The exact list is confirmed in your written proposal.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px">
+        <sc-for list="{{ deliver }}" as="d" hint-placeholder-count="6">
+          <div data-reveal="1" data-delay="{{ d.delay }}" style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:8px;background:#FFFFFF;box-shadow:0 2px 18px 0 rgba(131,0,233,0.10);transition:transform .35s ease,box-shadow .35s" style-hover="transform:translateY(-6px);box-shadow:0 8px 28px 0 rgba(131,0,233,0.16)">
+            <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#E7F5F0;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/check.svg" width="19" height="19" alt=""></span><span style="font-family:Syne,sans-serif;font-size:24px;font-weight:600;color:#E3E5EC">{{ d.n }}</span></span>
+            <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px;line-height:1.35">{{ d.t }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-steps" style="padding:clamp(56px,7vw,96px) 24px;background:#0D152C;color:#FFFFFF">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <h2 id="h-steps" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,36px);color:#FFFFFF">How It Works</h2>
+        <p data-reveal="1" style="margin:0;max-width:680px;font-size:15px;line-height:1.85;color:#FFFFFF">Five clear steps from first message to finished work.</p>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+          <li data-reveal="1" data-delay="{{ st.delay }}" style="display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:8px;background:#FFFFFF;color:#0D152C">
+            <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:44px;height:44px;border-radius:50%;border:1.5px solid #17896A;display:grid;place-items:center"><img src="{{ st.icon }}" width="19" height="19" alt=""></span><span style="font-family:Syne,sans-serif;font-size:26px;font-weight:600;color:#E3E5EC">{{ st.n }}</span></span>
+            <h3 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ st.t }}</h3>
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#3A3F55">{{ st.d }}</p>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tools" style="padding:clamp(56px,7vw,96px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+      <div data-reveal="1" style="position:relative;border-radius:8px;background:#F4F5F8;aspect-ratio:4/3;overflow:hidden"><img src="{{ s.img }}" alt="{{ s.t }} illustration" style="position:absolute;inset:clamp(24px,4vw,56px);width:calc(100% - 2 * clamp(24px,4vw,56px));height:calc(100% - 2 * clamp(24px,4vw,56px));object-fit:contain"></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2 id="h-tools" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,36px);line-height:1.25">Tools &amp; Why Work With Me</h2>
+        <div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ s.tech }}" as="t" hint-placeholder-count="4"><span style="height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(13,21,44,0.12);display:flex;align-items:center;font-size:13.5px">{{ t }}</span></sc-for></div>
+        <sc-for list="{{ why }}" as="w" hint-placeholder-count="4"><span data-reveal="1" style="display:flex;gap:14px;align-items:flex-start"><span style="width:40px;height:40px;border-radius:10px;background:#E7F5F0;display:grid;place-items:center;flex-shrink:0"><img src="{{ w.icon }}" width="18" height="18" alt=""></span><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:500;font-size:15.5px">{{ w.t }}</span><span style="font-size:14px;line-height:1.65;color:#4A4F63">{{ w.d }}</span></span></span></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sfaq" style="padding:clamp(56px,7vw,96px) 24px;background:#F8F9FB">
+    <div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+      <h2 id="h-sfaq" data-reveal="1" style="margin:0;text-align:center;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,36px)">Frequently Asked Questions</h2>
+      <div style="display:flex;flex-direction:column;border-top:1px solid rgba(13,21,44,0.1)">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid rgba(13,21,44,0.1)">
+            <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:#0D152C;font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ f.q }}<img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plus.svg" width="18" height="18" alt="" style="transform:rotate({{ f.rot }});transition:transform .3s;flex-shrink:0"></button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 0 22px;font-size:15px;line-height:1.85;color:#3A3F55;animation:rise .3s ease both">{{ f.a }}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-other" style="padding:clamp(56px,7vw,96px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+        <h2 id="h-other" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,32px)">Other Services</h2>
+        <a href="Services.dc.html" style="font-size:13px;font-weight:500;letter-spacing:0.04em;display:flex;align-items:center;gap:6px">ALL SERVICES <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-right.svg" width="14" height="14" alt=""></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:20px">
+        <sc-for list="{{ others }}" as="o" hint-placeholder-count="7">
+          <a href="{{ o.href }}" data-reveal="1" data-cursor="Open" style="display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:8px;background:#FFFFFF;color:#0D152C;box-shadow:0 2px 18px 0 rgba(131,0,233,0.10);transition:transform .35s ease,box-shadow .35s" style-hover="transform:translateY(-6px);box-shadow:0 8px 28px 0 rgba(131,0,233,0.16)">
+            <span style="display:block;height:110px;overflow:hidden"><img src="{{ o.img }}" alt="" loading="lazy" style="display:block;width:100%;height:110px;object-fit:contain"></span>
+            <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px;line-height:1.3">{{ o.t }}</span>
+            <span style="font-size:12.5px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center;gap:6px">LEARN MORE <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="14" height="14" alt=""></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICN = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+const STEPS = [['phone', 'Discovery call', 'We talk through your goals, audience and current situation.'], ['file-text', 'Proposal', 'You receive a written scope, timeline and fixed quote.'], ['pen-tool', 'Work begins', 'Regular previews and updates while the work is in progress.'], ['list-checks', 'Review', 'You check everything and request changes before sign-off.'], ['life-buoy', 'Delivery & support', 'Handover, training and optional ongoing support.']];
+const WHY = [['badge-check', 'WordPress.org plugin author', 'Four plugins approved through the official review process.'], ['search-check', 'SEO built into everything', 'Structure, speed and schema are considered from the first step.'], ['messages-square', 'Clear communication', 'Plain-language updates and honest timelines — no jargon.'], ['shield-check', 'Careful, maintainable work', 'Clean builds your team can manage after handover.']];
+const EMPTY = { t: '', short: '', body: [], problems: [], deliver: [], tech: [], img: 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', photo: 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', icon: 'briefcase', slug: '' };
+
+class Component extends DCLogic {
+  state = { d: null, faq: 0, slug: new URLSearchParams(location.search).get('s') };
+  componentDidMount() {
+    import(new URL('site-data.js', location.href).href).then((d) => {
+      this.setState({ d });
+      const s = this.cur(d); if (s.t) document.title = s.t + ' — Services | Mostafij Emon';
+    });
+  }
+  cur(d) { d = d || this.state.d; if (!d) return EMPTY; return d.SERVICES.find((x) => x.slug === this.state.slug) || d.SERVICES[0]; }
+  renderVals() {
+    const st = this.state, all = st.d ? st.d.SERVICES : [], s = this.cur();
+    const name = s.t || 'this service';
+    const faqs = [
+      ['How much does ' + name + ' cost?', 'Pricing depends on scope. After a short discovery call you receive a fixed written quote, so the cost is clear before any work begins.'],
+      ['How long does it take?', 'Timelines vary with the size of the project and how quickly content and feedback are available. Your proposal includes a realistic schedule.'],
+      ['What do you need from me to get started?', 'A short description of your business and goals, access to your current website or accounts where relevant, and any brand materials you already have.'],
+      ['Do you offer ongoing support after delivery?', 'Yes. You can choose a monthly care plan or ask for help whenever you need it.'],
+      ['Can this be combined with other services?', 'Yes — most clients combine services, for example website design with SEO and Google Business Profile setup. Combining them usually saves time and cost.'],
+    ];
+    return {
+      s: { ...s, iconUrl: ICN(s.icon), contactHref: 'Contact.dc.html?service=' + s.slug },
+      deliver: s.deliver.map((t, i) => ({ t, n: String(i + 1).padStart(2, '0'), delay: String((i % 4) * 70) })),
+      steps: STEPS.map(([i, t, d], k) => ({ icon: ICN(i), t, d, n: '0' + (k + 1), delay: String(k * 70) })),
+      why: WHY.map(([i, t, d]) => ({ icon: ICN(i), t, d })),
+      faqs: faqs.map(([q, a], i) => ({ q, a, open: st.faq === i, rot: st.faq === i ? '45deg' : '0deg', toggle: () => this.setState({ faq: st.faq === i ? -1 : i }) })),
+      others: all.filter((x) => x.slug !== s.slug).map((x) => ({ t: x.t, img: x.img, href: 'Service.dc.html?s=' + x.slug })),
+    };
+  }
+}
+</script>
+</body>
+</html>

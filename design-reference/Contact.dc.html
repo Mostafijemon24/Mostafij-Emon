@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Contact Mostafij Emon — Start a WordPress, SEO or Plugin Project</title>
+<meta name="description" content="Contact Mostafij Emon for WordPress website design, SEO, Google Business Profile, maintenance or custom plugin development. Replies within two business days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./site-fx.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact Mostafij Emon","mainEntity":{"@type":"Person","name":"Mostafij Emon","email":"mailto:hello@mostafijemon.com","telephone":"+8801754574545"}}</script>
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+input,textarea,button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Contact" style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
+  <dc-import name="SiteHeader" active="contact" style="position:sticky;top:-35px;z-index:50" hint-size="100%,111px"></dc-import>
+
+  <section style="padding:clamp(40px,6vw,80px) 24px clamp(56px,7vw,96px)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+      <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6275"><a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="color:#5E6275">Home</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">Contact</span></nav>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <span data-reveal="1" style="font-size:15px;color:#17896A;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/messages-square.svg" width="16" height="16" alt="">Contact</span>
+          <h1 data-reveal="1" data-delay="80" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(34px,4.2vw,52px);line-height:1.15">Let's Talk About Your Project</h1>
+          <p data-reveal="1" data-delay="160" style="margin:0;font-size:15.5px;line-height:1.85;color:#4A4F63">Whether you need a new website, better search visibility, a Google Business Profile cleanup or a custom WordPress plugin, the quickest way to start is the short form on this page. Tell me what you need, your rough budget and timeline, and I will reply within two business days with next steps.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px">
+            <sc-for list="{{ methods }}" as="m" hint-placeholder-count="4">
+              <a href="{{ m.href }}" data-reveal="1" data-delay="{{ m.delay }}" style="display:flex;gap:14px;padding:18px;border-radius:8px;background:#FFFFFF;color:#0D152C;box-shadow:0 10px 30px -12px rgba(13,21,44,0.12);transition:transform .3s" style-hover="transform:translateY(-4px)">
+                <span style="width:44px;height:44px;border-radius:50%;background:#E7F5F0;display:grid;place-items:center;flex-shrink:0"><img src="{{ m.icon }}" width="19" height="19" alt=""></span>
+                <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12.5px;color:#5E6275">{{ m.k }}</span><span style="font-size:{{ m.fs }};white-space:nowrap">{{ m.v }}</span></span>
+              </a>
+            </sc-for>
+          </div>
+          <div data-reveal="1" style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:8px;border:1px solid rgba(13,21,44,0.1)">
+            <span style="width:10px;height:10px;border-radius:50%;background:#3CC29A;box-shadow:0 0 0 5px rgba(60,194,154,0.18)"></span>
+            <span style="font-size:14px;color:#3A3F55">Currently accepting new projects · Dhaka time <strong ref="{{ clockRef }}" style="font-weight:500;color:#0D152C">--:--</strong></span>
+          </div>
+        </div>
+
+        <div data-reveal="1" data-delay="200" style="border-radius:8px;background:#FFFFFF;box-shadow:0 10px 30px -12px rgba(13,21,44,0.14);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:20px;min-height:500px">
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:20px;flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <span style="font-size:14px;color:#3A3F55">Step {{ stepNum }} of 3 · <span style="color:#0D152C;font-weight:500">{{ stepTitle }}</span></span>
+                <div style="display:flex;gap:6px"><sc-for list="{{ stepDots }}" as="d" hint-placeholder-count="3"><span style="width:{{ d.w }};height:5px;border-radius:999px;background:{{ d.bg }};transition:all .3s"></span></sc-for></div>
+              </div>
+              <sc-if value="{{ step0 }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;animation:rise .35s ease both">
+                  <sc-for list="{{ choices }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:8px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};cursor:pointer;text-align:left;color:#0D152C;font-size:14px;transition:all .2s"><img src="{{ c.icon }}" width="18" height="18" alt="">{{ c.label }}</button></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:20px;animation:rise .35s ease both">
+                  <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:#5E6275">Budget</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ budgets }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="height:42px;padding:0 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+                  <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:#5E6275">Timeline</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ timelines }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="height:42px;padding:0 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:12px;animation:rise .35s ease both">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px">
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">Name<input value="{{ form.name }}" onChange="{{ onName }}" autocomplete="name" placeholder="Your name" style="height:48px;padding:0 14px;border-radius:8px;border:1px solid {{ err.nameBd }};background:#F8F9FB;color:#0D152C;font-size:15px;outline:none"><span style="font-size:12px;color:#B3261E">{{ err.name }}</span></label>
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">Email<input value="{{ form.email }}" onChange="{{ onEmail }}" autocomplete="email" type="email" placeholder="you@company.com" style="height:48px;padding:0 14px;border-radius:8px;border:1px solid {{ err.emailBd }};background:#F8F9FB;color:#0D152C;font-size:15px;outline:none"><span style="font-size:12px;color:#B3261E">{{ err.email }}</span></label>
+                  </div>
+                  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">Website (optional)<input value="{{ form.site }}" onChange="{{ onSite }}" placeholder="https://" style="height:48px;padding:0 14px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);background:#F8F9FB;color:#0D152C;font-size:15px;outline:none"></label>
+                  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">About the project<textarea value="{{ form.message }}" onChange="{{ onMessage }}" rows="4" placeholder="What are you building, and what problem does it solve?" style="padding:12px 14px;border-radius:8px;border:1px solid {{ err.messageBd }};background:#F8F9FB;color:#0D152C;font-size:15px;line-height:1.5;resize:vertical;outline:none"></textarea><span style="font-size:12px;color:#B3261E">{{ err.message }}</span></label>
+                </div>
+              </sc-if>
+              <span role="alert" style="font-size:12.5px;color:#B3261E;min-height:16px">{{ stepError }}</span>
+              <div style="margin-top:auto;display:flex;justify-content:space-between;gap:10px">
+                <button onClick="{{ prev }}" style="height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(13,21,44,0.2);background:transparent;color:#0D152C;font-size:13px;letter-spacing:0.06em;cursor:pointer;opacity:{{ backOp }}">BACK</button>
+                <button data-magnetic="1" onClick="{{ next }}" style="height:48px;padding:0 28px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .25s ease"><sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span style="width:15px;height:15px;border-radius:50%;border:2px solid #FFFFFF;border-right-color:transparent;animation:spin .7s linear infinite"></span></sc-if>{{ nextLabel }}</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;animation:rise .4s ease both">
+              <span style="width:60px;height:60px;border-radius:50%;background:#17896A;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/check.svg" width="26" height="26" alt="" style="filter:invert(1)"></span>
+              <h2 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:26px">Thank you, {{ form.name }}.</h2>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:#3A3F55">Your {{ form.service }} enquiry has been received. I'll reply to {{ form.email }} within two business days.</p>
+              <button onClick="{{ reset }}" style="align-self:flex-start;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(13,21,44,0.2);background:transparent;font-size:13px;letter-spacing:0.06em;cursor:pointer;color:#0D152C">SEND ANOTHER</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-next" style="padding:clamp(72px,8vw,110px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06)">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+      <div data-reveal="1" style="border-radius:8px;overflow:hidden;aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&q=75&auto=format&fit=crop" alt="Video call on a laptop" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <h2 id="h-next" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,34px)">What Happens After You Get in Touch</h2>
+        <sc-for list="{{ nextSteps }}" as="s" hint-placeholder-count="4">
+          <div data-reveal="1" data-delay="{{ s.delay }}" style="display:flex;gap:16px"><span style="width:44px;height:44px;border-radius:50%;border:1.5px solid #17896A;display:grid;place-items:center;flex-shrink:0"><img src="{{ s.icon }}" width="18" height="18" alt=""></span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ s.t }}</span><span style="font-size:14.5px;line-height:1.7;color:#3A3F55">{{ s.d }}</span></span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cfaq" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+      <h2 id="h-cfaq" data-reveal="1" style="margin:0;text-align:center;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px)">Before You Write</h2>
+      <div style="display:flex;flex-direction:column;border-top:1px solid rgba(13,21,44,0.1)">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid rgba(13,21,44,0.1)">
+            <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:#0D152C;font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ f.q }}<img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plus.svg" width="18" height="18" alt="" style="transform:rotate({{ f.rot }});transition:transform .3s;flex-shrink:0"></button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 0 22px;font-size:15px;line-height:1.85;color:#3A3F55;animation:rise .3s ease both">{{ f.a }}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 24px">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+      <div id="privacy" style="scroll-margin-top:130px;padding:24px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:18px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/lock.svg" width="17" height="17" alt="">Privacy</h2>
+        <p style="margin:0;font-size:14px;line-height:1.75;color:#4A4F63">Information sent through this form is used only to reply to your enquiry. It is not sold or shared. Draft summary — the full privacy policy lives at /privacy-policy/.</p>
+      </div>
+      <div id="terms" style="scroll-margin-top:130px;padding:24px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:18px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/file-text.svg" width="17" height="17" alt="">Terms</h2>
+        <p style="margin:0;font-size:14px;line-height:1.75;color:#4A4F63">Every project is covered by a written proposal that sets scope, timeline and payment terms. Draft summary — the full terms live at /terms/.</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top:clamp(56px,7vw,96px)">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICN = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+const CH = [['Website', 'monitor-smartphone', 'website-design'], ['SEO', 'search-check', 'seo'], ['Google Business Profile', 'map-pin', 'google-business-profile'], ['WordPress plugin', 'plug', ''], ['AI tool', 'sparkles', ''], ['Maintenance', 'wrench', 'website-maintenance'], ['E-commerce', 'shopping-bag', 'ecommerce'], ['Not sure yet', 'message-circle', '']];
+const blank = () => ({ service: '', budget: '', timeline: '', name: '', email: '', site: '', message: '' });
+const MEI = { smartphone: 'mobile', 'phone-call': 'phone', 'search-check': 'search', braces: 'code', gauge: 'gauge', 'pencil-ruler': 'pen', target: 'target', 'shield-check': 'shield', handshake: 'handshake', mail: 'mail', phone: 'phone', globe: 'globe', rocket: 'rocket', 'life-buoy': 'heart', map: 'pin', 'pen-tool': 'pen', 'file-text': 'doc', 'list-checks': 'check', 'refresh-cw': 'clock', 'trending-up': 'chart', 'mail-check': 'mail', video: 'chat' };
+const MI = (n) => MEI[n] ? 'assets/icons/' + MEI[n] + '.png' : ICN(n);
+class Component extends DCLogic {
+  state = { step: 0, form: blank(), errors: {}, stepError: '', sending: false, sent: false, faq: 0 };
+  clockRef = React.createRef();
+  componentDidMount() {
+    const sv = new URLSearchParams(location.search).get('service');
+    const m = CH.find((c) => c[2] && c[2] === sv);
+    if (m) this.setState({ form: { ...blank(), service: m[0] }, step: 1 });
+    const tick = () => { if (this.clockRef.current) this.clockRef.current.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit' }); };
+    tick(); this._t = setInterval(tick, 15000);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  setF(k) { return (e) => { const v = e.target.value; this.setState((s) => ({ form: { ...s.form, [k]: v }, errors: { ...s.errors, [k]: '' } })); }; }
+  next() {
+    const s = this.state, f = s.form;
+    if (s.step === 0) return f.service ? this.setState({ step: 1, stepError: '' }) : this.setState({ stepError: 'Please choose what you need to continue.' });
+    if (s.step === 1) return f.budget && f.timeline ? this.setState({ step: 2, stepError: '' }) : this.setState({ stepError: 'Please choose a budget and a timeline.' });
+    const e = {};
+    if (!f.name.trim()) e.name = 'Please enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Please enter a valid email.';
+    if (f.message.trim().length < 20) e.message = 'A sentence or two (20+ characters) helps.';
+    if (Object.keys(e).length) return this.setState({ errors: e });
+    this.setState({ sending: true }); setTimeout(() => this.setState({ sending: false, sent: true }), 1300);
+  }
+  renderVals() {
+    const s = this.state, f = s.form, er = s.errors, bd = (k) => er[k] ? '#B3261E' : 'rgba(13,21,44,0.14)';
+    const pick = (k, v) => () => this.setState((st) => ({ form: { ...st.form, [k]: v }, stepError: '' }));
+    const chips = (k, list) => list.map((l) => { const on = f[k] === l; return { label: l, bg: on ? '#0D152C' : 'transparent', fg: on ? '#FFFFFF' : '#0D152C', bd: on ? '#0D152C' : 'rgba(13,21,44,0.18)', pick: pick(k, l) }; });
+    return {
+      methods: [['mail', 'Email', 'hello@mostafijemon.com', 'mailto:hello@mostafijemon.com'], ['phone', 'Phone / WhatsApp', '+880 1754 574545', 'tel:+8801754574545'], ['globe', 'WordPress.org', 'Plugin profile', 'https://profiles.wordpress.org/mostafijemon/'], ['github', 'GitHub', 'Code & repositories', 'https://github.com/Mostafijemon24']].map(([i, k, v, href], n) => ({ icon: MI(i), k, v, href, fs: v.length > 20 ? '13.5px' : '14.5px', delay: String(n * 60) })),
+      clockRef: this.clockRef,
+      notSent: !s.sent, sent: s.sent, sending: s.sending, step0: s.step === 0, step1: s.step === 1, step2: s.step === 2,
+      stepNum: s.step + 1, stepTitle: ['What do you need?', 'Budget & timing', 'About you'][s.step],
+      stepDots: [0, 1, 2].map((i) => ({ w: i === s.step ? '26px' : '10px', bg: i <= s.step ? '#17896A' : 'rgba(13,21,44,0.15)' })),
+      choices: CH.map(([l, i]) => { const on = f.service === l; return { label: l, icon: ICN(i), bd: on ? '#17896A' : 'rgba(13,21,44,0.12)', bg: on ? 'rgba(23,137,106,0.06)' : 'transparent', pick: pick('service', l) }; }),
+      budgets: chips('budget', ['Under $1k', '$1k – $5k', '$5k – $15k', '$15k+']),
+      timelines: chips('timeline', ['ASAP', '1–3 months', '3–6 months', 'Flexible']),
+      form: f, err: { name: er.name || '', email: er.email || '', message: er.message || '', nameBd: bd('name'), emailBd: bd('email'), messageBd: bd('message') },
+      onName: this.setF('name'), onEmail: this.setF('email'), onSite: this.setF('site'), onMessage: this.setF('message'),
+      stepError: s.stepError, backOp: s.step === 0 ? 0.35 : 1,
+      prev: () => this.setState({ step: Math.max(0, s.step - 1), stepError: '' }), next: () => this.next(),
+      nextLabel: s.sending ? 'SENDING…' : s.step === 2 ? 'SEND ENQUIRY' : 'CONTINUE →',
+      reset: () => this.setState({ sent: false, step: 0, form: blank(), errors: {} }),
+      nextSteps: [['mail-check', 'I reply within two business days', 'With a few questions or a time for a short call.'], ['video', 'Discovery call', 'Around 30 minutes to understand your goals and current site.'], ['file-text', 'Written proposal', 'Scope, timeline and a fixed quote — no obligation.'], ['rocket', 'Kick-off', 'Once approved, we agree on a schedule and start.']].map(([i, t, d], k) => ({ icon: MI(i), t, d, delay: String(k * 70) })),
+      faqs: [['What should I include in my message?', 'Your business, what you need, any deadlines, and links to your current website or examples you like. Rough is fine.'], ['Do you sign NDAs?', 'Yes, if your project requires it.'], ['Which time zones do you work with?', 'I am based in Bangladesh (GMT+6) and regularly work with clients in US time zones, scheduling calls in overlapping hours.'], ['How do payments work?', 'Usually a deposit to start and the balance at milestones or launch. Details are in each proposal.'], ['Can you help with an urgent issue?', 'For hacked or broken sites, mention “urgent” and I will prioritize a reply when possible.']].map(([q, a], i) => ({ q, a, open: s.faq === i, rot: s.faq === i ? '45deg' : '0deg', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

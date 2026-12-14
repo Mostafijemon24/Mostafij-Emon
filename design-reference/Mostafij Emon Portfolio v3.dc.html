@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+::selection{background:#3CC29A;color:#0D152C}
+input,select,textarea,button{font-family:inherit}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<sc-if value="{{ isSite }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
+  <div ref="{{ progRef }}" style="position:fixed;top:0;left:0;right:0;height:2px;background:#3CC29A;transform-origin:0 50%;transform:scaleX(0);z-index:60"></div>
+
+  <div style="background:#F4F5F8;border-bottom:1px solid rgba(13,21,44,0.06)">
+    <div style="max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12.5px;color:#3A3F55">
+      <a href="tel:+8801754574545" style="display:flex;align-items:center;gap:6px;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/phone.svg" width="13" height="13" alt="">+880 1754 574545</a>
+      <a href="mailto:hello@mostafijemon.com" style="display:flex;align-items:center;gap:6px;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/mail.svg" width="13" height="13" alt="">hello@mostafijemon.com</a>
+    </div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(13,21,44,0.07)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="#top" onClick="{{ goTop }}" aria-label="Mostafij Emon — home" style="display:flex;align-items:center;gap:12px;color:#0D152C">
+        <img src="assets/brand/logo.png" alt="Mostafij Emon logo" width="40" height="40" style="display:block;width:40px;height:40px;object-fit:contain;flex-shrink:0">
+      </a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:4px">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="7">
+            <div style="position:relative" onMouseEnter="{{ n.enter }}" onMouseLeave="{{ n.leave }}">
+              <a href="{{ n.href }}" onClick="{{ n.go }}" style="height:76px;padding:0 11px;display:flex;align-items:center;gap:5px;color:{{ n.color }};font-size:14px;font-weight:400;white-space:nowrap;transition:color .2s" style-hover="color:#17896A">{{ n.label }}<sc-if value="{{ n.hasMenu }}" hint-placeholder-val="{{ false }}"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-down.svg" width="13" height="13" alt="" style="transform:rotate({{ n.rot }});transition:transform .25s"></sc-if></a>
+              <sc-if value="{{ n.menuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:70px;left:50%;transform:translateX(-50%);width:560px;padding:14px;border-radius:10px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);box-shadow:0 24px 50px -20px rgba(13,21,44,0.25);display:grid;grid-template-columns:1fr 1fr;gap:4px;animation:rise .25s ease">
+                  <sc-for list="{{ services }}" as="s" hint-placeholder-count="8">
+                    <button onClick="{{ s.open }}" style="display:flex;align-items:center;gap:12px;padding:8px;border-radius:8px;border:0;background:transparent;text-align:left;cursor:pointer;color:#0D152C;transition:background .2s" style-hover="background:#F4F5F8">
+                      <span style="width:52px;height:38px;border-radius:6px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);overflow:hidden;flex-shrink:0"><img src="{{ s.img }}" alt="" style="width:100%;height:100%;object-fit:contain"></span>
+                      <span style="font-size:13.5px;font-weight:500;line-height:1.3">{{ s.t }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button onClick="{{ openPalette }}" aria-label="Search" style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(13,21,44,0.12);background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search.svg" width="16" height="16" alt=""></button>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+          <button data-magnetic="1" onClick="{{ goContact }}" style="height:44px;padding:0 24px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;white-space:nowrap;transition:transform .25s ease,background .2s" style-hover="background:#0D152C">HIRE ME</button>
+        </sc-if>
+        <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toggleMenu }}" aria-label="Menu" style="width:44px;height:44px;border-radius:50%;border:0;background:#0D152C;color:#FFFFFF;font-size:16px;cursor:pointer">{{ menuIcon }}</button>
+        </sc-if>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:45;background:#FFFFFF;padding:120px 24px 32px;display:flex;flex-direction:column;gap:4px;animation:fadeIn .25s ease">
+      <sc-for list="{{ mobileLinks }}" as="n" hint-placeholder-count="7">
+        <a href="{{ n.href }}" onClick="{{ n.go }}" style="padding:16px 0;border-bottom:1px solid rgba(13,21,44,0.08);color:#0D152C;font-family:Syne;font-size:24px;font-weight:600;animation:rise .4s ease both;animation-delay:{{ n.delay }}">{{ n.label }}</a>
+      </sc-for>
+      <button onClick="{{ goContact }}" style="margin-top:24px;height:52px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:14px;font-weight:500;letter-spacing:0.06em;cursor:pointer">HIRE ME</button>
+    </div>
+  </sc-if>
+
+  <section id="top" data-screen-label="Home · Hero" style="padding:clamp(48px,7vw,96px) 24px clamp(56px,7vw,96px)">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+      <div style="display:flex;flex-direction:column;gap:18px;max-width:560px">
+        <span data-reveal="1" style="font-size:16px;color:#3A3F55">Hello, I Am</span>
+        <h1 data-reveal="1" data-delay="80" style="margin:0;font-family:Syne;font-weight:600;font-size:clamp(38px,4.6vw,56px);line-height:1.1;color:#0D152C">Mostafij <span style="color:#17896A">Emon</span></h1>
+        <p data-reveal="1" data-delay="160" style="margin:0;font-size:clamp(18px,1.7vw,22px);color:#0D152C;font-weight:400">WordPress Web Developer &amp; SEO Specialist</p>
+        <p data-reveal="1" data-delay="240" style="margin:6px 0 0;font-size:15px;line-height:1.8;color:#4A4F63;text-wrap:pretty">My name is Mostafij Emon, and I am a skilled and professional WordPress website developer and SEO specialist. I began my professional career in 2020. Over the years, I have developed more than 100 WordPress websites and completed SEO work for diverse projects — and I now build my own WordPress plugins.</p>
+        <div data-reveal="1" data-delay="320" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px">
+          <button data-magnetic="1" onClick="{{ goContact }}" style="height:48px;padding:0 30px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;transition:transform .25s ease,background .2s" style-hover="background:#0D152C">HIRE ME</button>
+          <button data-magnetic="1" onClick="{{ downloadCV }}" style="height:48px;padding:0 26px;border-radius:999px;border:1.5px solid #0D152C;background:transparent;color:#0D152C;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;transition:transform .25s ease,background .2s" style-hover="background:#FFFFFF">DOWNLOAD CV</button>
+        </div>
+      </div>
+      <div data-reveal="1" data-delay="200" style="position:relative;display:flex;justify-content:center">
+        <div ref="{{ heroImgRef }}" style="position:relative;width:min(100%,460px);aspect-ratio:78/100;will-change:transform">
+          <img src="assets/brand/portrait-hero.png" alt="Mostafij Emon, WordPress web developer and SEO specialist" width="1200" height="1516" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Clients" style="padding:clamp(64px,7vw,96px) 0;background:#0D152C">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+      <h2 data-reveal="1" style="margin:0;font-family:Syne;font-weight:600;font-size:clamp(32px,3.6vw,48px);color:#FFFFFF"><span ref="{{ countRef }}">0</span>+ Happy Client's</h2>
+      <p data-reveal="1" style="margin:0;max-width:860px;font-size:15px;line-height:1.8;color:#FFFFFF"><span style="color:#3CC29A">Note:</span> it is not possible to showcase the branding of all clients. Some clients have privacy restrictions, so only those who agreed are shown below.</p>
+    </div>
+    <div style="margin-top:36px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+      <div onMouseEnter="{{ clientPause }}" onMouseLeave="{{ clientResume }}" style="display:flex;gap:20px;width:max-content;transform:translate3d({{ clientX }},0,0);transition:transform .8s cubic-bezier(.2,.7,.2,1)">
+        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="16">
+          <span style="width:200px;height:96px;flex-shrink:0;border-radius:2px;background:#FFFFFF;display:grid;place-items:center;padding:14px;transition:transform .3s" style-hover="transform:translateY(-4px)"><img src="{{ c }}" alt="Client logo" style="max-width:100%;max-height:100%;object-fit:contain"></span>
+        </sc-for>
+      </div>
+    </div>
+    <div role="tablist" aria-label="Client logo pages" style="margin-top:36px;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 24px;flex-wrap:wrap">
+      <sc-for list="{{ clientDots }}" as="d" hint-placeholder-count="9">
+        <button onClick="{{ d.pick }}" role="tab" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" style="width:{{ d.w }};height:10px;padding:0;border:0;border-radius:999px;background:{{ d.bg }};cursor:pointer;transition:width .35s ease,background .35s ease"></button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="services" data-screen-label="Home · Expertise" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+        <h2 data-reveal="1" style="margin:0;max-width:720px;font-family:Syne;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25;color:#0D152C;text-wrap:balance">My Expertise Digital Solutions for Your Business Growth</h2>
+        <p data-reveal="1" style="margin:0;max-width:860px;font-size:15px;line-height:1.8;color:#4A4F63;text-wrap:pretty">I offer a range of professional services to help your business thrive in the digital world — from professional website design to SEO optimization, Google Business Profile setup, social media marketing and custom WordPress development.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:24px">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="8">
+          <article data-reveal="1" data-delay="{{ s.delay }}" onClick="{{ s.open }}" data-cursor="Open" style="display:flex;flex-direction:column;gap:14px;padding:24px 24px 26px;border-radius:8px;background:#FFFFFF;box-shadow:0 2px 18px 0 rgba(131,0,233,0.10);cursor:pointer;transition:transform .35s ease,box-shadow .35s ease" style-hover="transform:translateY(-6px);box-shadow:0 8px 28px 0 rgba(131,0,233,0.16)">
+            <div style="height:150px;display:grid;place-items:center;overflow:hidden"><img src="{{ s.img }}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s ease" style-hover="transform:scale(1.06)"></div>
+            <h3 style="margin:8px 0 0;font-family:Syne;font-weight:600;font-size:19px;line-height:1.3;color:#0D152C">{{ s.t }}</h3>
+            <p style="margin:0;font-size:14.5px;line-height:1.7;color:#3A3F55;flex:1">{{ s.d }}</p>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:500;letter-spacing:0.06em;color:#0D152C">LEARN MORE <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="14" height="14" alt=""></span>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Help" style="padding:clamp(40px,5vw,64px) 24px;background:#0D152C">
+    <div data-reveal="1" style="position:relative;max-width:1200px;margin:0 auto;border-radius:10px;background:#FFFFFF;border:1px solid rgba(170,0,255,0.35);overflow:hidden">
+      <canvas ref="{{ dotRef }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+      <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:28px clamp(20px,3vw,40px);pointer-events:none">
+        <span style="width:68px;height:68px;border-radius:50%;background:#17896A;display:grid;place-items:center;flex-shrink:0"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/messages-square.svg" width="28" height="28" alt="" style="filter:invert(1)"></span>
+        <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:6px">
+          <h3 style="margin:0;font-family:Syne;font-weight:600;font-size:clamp(20px,2vw,26px);color:#0D152C">Need help. We are here to assist you.</h3>
+          <p style="margin:0;font-size:14px;color:#4A4F63">Feel free to get in touch with our support team. We're here to help you every step of the way.</p>
+        </div>
+        <button data-magnetic="1" onClick="{{ goContact }}" style="pointer-events:auto;height:46px;padding:0 28px;border-radius:999px;border:0;background:#F8D270;color:#0D152C;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;transition:transform .25s ease">GET SUPPORT</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" data-screen-label="Home · Portfolio" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+        <h2 data-reveal="1" style="margin:0;max-width:720px;font-family:Syne;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25;color:#0D152C;text-wrap:balance">A Unique Blend of Expertise and Creativity in Design and Development</h2>
+        <p data-reveal="1" style="margin:0;max-width:860px;font-size:15px;line-height:1.8;color:#4A4F63;text-wrap:pretty">In my portfolio, you'll find a collection of professional, mobile-friendly web design and development projects for healthcare, legal and local businesses — each built to be SEO-friendly and easy to manage.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+            <button onClick="{{ f.pick }}" style="height:40px;padding:0 18px;border-radius:999px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font-size:13.5px;font-weight:400;cursor:pointer;transition:all .2s">{{ f.label }} <span style="opacity:0.6;margin-left:4px">{{ f.count }}</span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:48px 36px">
+        <sc-for list="{{ works }}" as="w" hint-placeholder-count="9">
+          <button onClick="{{ w.open }}" data-cursor="View" style="display:flex;flex-direction:column;gap:18px;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:#0D152C;animation:rise .5s ease both;animation-delay:{{ w.delay }}">
+            <span style="display:flex;flex-direction:column;align-items:center;width:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-8px)">
+              <img src="{{ w.img }}" alt="{{ w.n }} website shown on a laptop" width="1200" height="800" loading="lazy" style="display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(13,21,44,0.16))">
+            </span>
+            <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 4px">
+              <span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:Syne;font-weight:600;font-size:17px">{{ w.n }}</span><span style="font-size:13.5px;color:#5E6275">{{ w.ind }}</span></span>
+              <span style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(13,21,44,0.15);display:grid;place-items:center;flex-shrink:0"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="15" height="15" alt=""></span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" data-screen-label="Home · Products" style="padding:clamp(72px,8vw,110px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06);border-bottom:1px solid rgba(13,21,44,0.06)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+        <h2 data-reveal="1" style="margin:0;max-width:720px;font-family:Syne;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25;color:#0D152C;text-wrap:balance">WordPress Plugins I've Built and Published</h2>
+        <p data-reveal="1" style="margin:0;max-width:760px;font-size:15px;line-height:1.8;color:#4A4F63">Four plugins approved on the official WordPress.org directory — tools for AI writing, SEO, security and lead management.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
+        <div data-reveal="1" style="position:relative;aspect-ratio:1/0.9;border-radius:8px;background:#F4F5F8;overflow:hidden">
+          <img key="{{ prod.name }}" src="{{ prod.photo }}" alt="{{ prod.photoAlt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;animation:fadeIn .5s ease both">
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:14px;border-radius:8px;background:rgba(255,255,255,0.94);box-shadow:0 10px 30px -12px rgba(13,21,44,0.3);pointer-events:none">
+            <span style="width:44px;height:44px;border-radius:10px;background:#17896A;display:grid;place-items:center;flex-shrink:0"><img src="{{ prod.icon }}" width="20" height="20" alt="" style="filter:invert(1)"></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Syne;font-weight:600;font-size:15px;color:#0D152C">{{ prod.name }}</span><span style="font-size:12.5px;color:#5E6275">Approved on WordPress.org</span></span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ plugins }}" as="p" hint-placeholder-count="4">
+            <div style="border-top:1px solid rgba(13,21,44,0.1)">
+              <button onClick="{{ p.pick }}" style="width:100%;display:flex;align-items:center;gap:16px;padding:20px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:#0D152C">
+                <span style="width:48px;height:48px;border-radius:10px;background:{{ p.tileBg }};display:grid;place-items:center;flex-shrink:0;transition:background .3s"><img src="{{ p.icon }}" width="22" height="22" alt="" style="filter:{{ p.iconFilter }}"></span>
+                <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-family:Syne;font-weight:600;font-size:19px">{{ p.name }}</span><span style="font-size:13.5px;color:#5E6275">{{ p.tag }}</span></span>
+                <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plus.svg" width="18" height="18" alt="" style="transform:rotate({{ p.rot }});transition:transform .3s">
+              </button>
+              <sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:0 0 22px 64px;display:flex;flex-direction:column;gap:14px;animation:rise .35s ease both">
+                  <p style="margin:0;font-size:14.5px;line-height:1.75;color:#3A3F55">{{ p.desc }}</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="3"><span style="height:30px;padding:0 12px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12.5px;color:#3A3F55">{{ f }}</span></sc-for>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+                    <button onClick="{{ openProduct }}" style="height:40px;padding:0 20px;border-radius:999px;border:0;background:#0D152C;color:#FFFFFF;font-size:12.5px;font-weight:500;letter-spacing:0.06em;cursor:pointer">DETAILS</button>
+                    <a href="{{ p.url }}" target="_blank" style="font-size:13px;font-weight:500;letter-spacing:0.04em">WORDPRESS.ORG ↗</a>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" data-screen-label="Home · How I Build" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+        <h2 data-reveal="1" style="margin:0;font-family:Syne;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25;color:#0D152C">How I Build</h2>
+        <p data-reveal="1" style="margin:0;max-width:720px;font-size:15px;line-height:1.8;color:#4A4F63">Four layers behind every website and plugin. Select a layer to see what it covers.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px">
+        <sc-for list="{{ layers }}" as="l" hint-placeholder-count="4">
+          <button onClick="{{ l.pick }}" style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:8px;border:1px solid {{ l.bd }};background:{{ l.bg }};text-align:left;cursor:pointer;color:#0D152C;transition:all .25s;box-shadow:{{ l.sh }}">
+            <span style="width:44px;height:44px;border-radius:50%;background:{{ l.iconBg }};display:grid;place-items:center;flex-shrink:0;transition:background .25s"><img src="{{ l.icon }}" width="19" height="19" alt="" style="filter:{{ l.iconFilter }}"></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#5E6275">Layer {{ l.n }}</span><span style="font-family:Syne;font-weight:600;font-size:17px">{{ l.t }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px">
+        <div key="{{ layer.t }}" style="padding:clamp(22px,3vw,36px);border-radius:8px;background:#FFFFFF;box-shadow:0 10px 30px -12px rgba(13,21,44,0.12);display:flex;flex-direction:column;gap:16px;animation:rise .4s ease both">
+          <h3 style="margin:0;font-family:Syne;font-weight:600;font-size:22px;color:#0D152C">{{ layer.t }}</h3>
+          <p style="margin:0;font-size:15px;line-height:1.8;color:#3A3F55">{{ layer.d }}</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ layer.points }}" as="pt" hint-placeholder-count="3">
+              <span style="display:flex;gap:10px;font-size:14.5px;line-height:1.6;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg" width="17" height="17" alt="" style="margin-top:2px;flex-shrink:0">{{ pt }}</span>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+            <sc-for list="{{ layer.items }}" as="i" hint-placeholder-count="4"><span style="height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(13,21,44,0.12);display:flex;align-items:center;font-size:12.5px;color:#3A3F55">{{ i }}</span></sc-for>
+          </div>
+        </div>
+        <div style="border-radius:8px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);overflow:hidden;display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(13,21,44,0.08);background:#F8F9FB">
+            <span style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#E5E1D8"></span><span style="width:10px;height:10px;border-radius:50%;background:#E5E1D8"></span><span style="width:10px;height:10px;border-radius:50%;background:#E5E1D8"></span></span>
+            <span style="font-size:12.5px;color:#5E6275">{{ layer.file }}</span>
+            <button onClick="{{ copyCode }}" style="height:30px;padding:0 10px;border-radius:6px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;color:#0D152C"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/copy.svg" width="13" height="13" alt="">{{ copyLabel }}</button>
+          </div>
+          <pre key="{{ layer.file }}" style="margin:0;padding:20px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.75;color:#0D152C;overflow:auto;white-space:pre;animation:fadeIn .4s ease both"><code>{{ layer.code }}</code></pre>
+          <span style="margin-top:auto;padding:10px 18px;font-size:11.5px;color:#5E6275;border-top:1px solid rgba(13,21,44,0.06)">Illustrative pattern — not taken from a client codebase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" data-screen-label="Home · Blog" style="padding:clamp(72px,8vw,110px) 24px;background:#0D152C">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+        <h2 data-reveal="1" style="margin:0;max-width:820px;font-family:Syne;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25;color:#FFFFFF;text-wrap:balance">Expert Insights on Web Design, SEO Strategies, and Digital Marketing for Business Growth</h2>
+        <p data-reveal="1" style="margin:0;max-width:860px;font-size:15px;line-height:1.8;color:#FFFFFF">Practical articles on web design, SEO and digital marketing strategies that help businesses grow online.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
+        <sc-for list="{{ blog }}" as="b" hint-placeholder-count="3">
+          <article data-reveal="1" data-delay="{{ b.delay }}" onClick="{{ b.open }}" data-cursor="Read" style="display:flex;flex-direction:column;border-radius:8px;background:#FFFFFF;box-shadow:0 2px 18px 0 rgba(131,0,233,0);overflow:hidden;cursor:pointer;transition:transform .35s ease,box-shadow .35s" style-hover="transform:translateY(-6px);box-shadow:0 2px 18px 0 #8300E9">
+            <div style="aspect-ratio:3/2;overflow:hidden;background:#FFFFFF;border-bottom:1px solid rgba(13,21,44,0.06)"><img src="{{ b.img }}" alt="{{ b.t }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:clamp(12px,2vw,24px);box-sizing:border-box;transition:transform .8s ease" style-hover="transform:scale(1.06)"></div>
+            <div style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1">
+              <h3 style="margin:0;font-family:Syne;font-weight:600;font-size:19px;line-height:1.35;color:#0D152C">{{ b.t }}</h3>
+              <span style="font-size:12.5px;color:#17896A">{{ b.meta }}</span>
+              <p style="margin:0;font-size:14px;line-height:1.7;color:#3A3F55;flex:1">{{ b.d }}</p>
+              <span style="margin-top:8px;font-size:12.5px;font-weight:500;letter-spacing:0.06em;color:#17896A">READ MORE</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-screen-label="Home · Contact" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <h2 data-reveal="1" style="margin:0;font-family:Syne;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25;color:#0D152C">Have a Project in Mind?<br>Let's Build It Together.</h2>
+        <p data-reveal="1" style="margin:0;max-width:480px;font-size:15px;line-height:1.8;color:#4A4F63">Tell me about your business and what you need — a new website, SEO, a custom plugin or something else. I usually reply within two business days.</p>
+        <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+          <a href="mailto:hello@mostafijemon.com" style="display:flex;align-items:center;gap:14px;color:#0D152C;font-size:16px"><span style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;box-shadow:0 6px 16px -8px rgba(13,21,44,0.2);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/mail.svg" width="17" height="17" alt=""></span>hello@mostafijemon.com</a>
+          <a href="tel:+8801754574545" style="display:flex;align-items:center;gap:14px;color:#0D152C;font-size:16px"><span style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;box-shadow:0 6px 16px -8px rgba(13,21,44,0.2);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/phone.svg" width="17" height="17" alt=""></span>+880 1754 574545</a>
+          <span style="display:flex;align-items:center;gap:14px;color:#0D152C;font-size:16px"><span style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;box-shadow:0 6px 16px -8px rgba(13,21,44,0.2);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/clock.svg" width="17" height="17" alt=""></span><span>Dhaka time · <span ref="{{ clockRef }}">--:--</span></span></span>
+        </div>
+      </div>
+      <div style="border-radius:8px;background:#FFFFFF;box-shadow:0 10px 30px -12px rgba(13,21,44,0.14);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:20px;min-height:440px">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:20px;flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <span style="font-size:14px;color:#3A3F55">Step {{ stepNum }} of 3 · <span style="color:#0D152C;font-weight:500">{{ stepTitle }}</span></span>
+              <div style="display:flex;gap:6px"><sc-for list="{{ stepDots }}" as="d" hint-placeholder-count="3"><span style="width:{{ d.w }};height:5px;border-radius:999px;background:{{ d.bg }};transition:all .3s"></span></sc-for></div>
+            </div>
+            <sc-if value="{{ step0 }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;animation:rise .35s ease both">
+                <sc-for list="{{ serviceChoices }}" as="c" hint-placeholder-count="6">
+                  <button onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:8px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};cursor:pointer;text-align:left;color:#0D152C;font-size:14px;transition:all .2s"><img src="{{ c.icon }}" width="18" height="18" alt="">{{ c.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:20px;animation:rise .35s ease both">
+                <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:#5E6275">Budget</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ budgetChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="height:42px;padding:0 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+                <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:#5E6275">Timeline</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ timelineChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="height:42px;padding:0 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:12px;animation:rise .35s ease both">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px">
+                  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">Name<input value="{{ form.name }}" onChange="{{ onName }}" placeholder="Your name" style="height:48px;padding:0 14px;border-radius:8px;border:1px solid {{ err.nameBd }};background:#F8F9FB;color:#0D152C;font-size:15px;outline:none"><span style="font-size:12px;color:#B3261E">{{ err.name }}</span></label>
+                  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">Email<input value="{{ form.email }}" onChange="{{ onEmail }}" placeholder="you@company.com" style="height:48px;padding:0 14px;border-radius:8px;border:1px solid {{ err.emailBd }};background:#F8F9FB;color:#0D152C;font-size:15px;outline:none"><span style="font-size:12px;color:#B3261E">{{ err.email }}</span></label>
+                </div>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5E6275">About the project<textarea value="{{ form.message }}" onChange="{{ onMessage }}" rows="4" placeholder="What are you building, and what problem does it solve?" style="padding:12px 14px;border-radius:8px;border:1px solid {{ err.messageBd }};background:#F8F9FB;color:#0D152C;font-size:15px;line-height:1.5;resize:vertical;outline:none"></textarea><span style="font-size:12px;color:#B3261E">{{ err.message }}</span></label>
+              </div>
+            </sc-if>
+            <span style="font-size:12.5px;color:#B3261E;min-height:16px">{{ stepError }}</span>
+            <div style="margin-top:auto;display:flex;justify-content:space-between;gap:10px">
+              <button onClick="{{ prevStep }}" style="height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(13,21,44,0.2);background:transparent;color:#0D152C;font-size:13px;letter-spacing:0.06em;cursor:pointer;opacity:{{ backOpacity }}">BACK</button>
+              <button data-magnetic="1" onClick="{{ nextStep }}" style="height:48px;padding:0 28px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .25s ease">
+                <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span style="width:15px;height:15px;border-radius:50%;border:2px solid #FFFFFF;border-right-color:transparent;animation:spin .7s linear infinite"></span></sc-if>{{ nextLabel }}
+              </button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;animation:rise .4s ease both">
+            <span style="width:60px;height:60px;border-radius:50%;background:#17896A;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/check.svg" width="26" height="26" alt="" style="filter:invert(1)"></span>
+            <h3 style="margin:0;font-family:Syne;font-weight:600;font-size:26px;color:#0D152C">Thank you, {{ form.name }}.</h3>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#3A3F55;max-width:380px">Your {{ form.service }} inquiry has been received. I'll reply to {{ form.email }} within two business days.</p>
+            <button onClick="{{ resetForm }}" style="height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(13,21,44,0.2);background:transparent;font-size:13px;letter-spacing:0.06em;cursor:pointer;color:#0D152C">SEND ANOTHER</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.08);padding:56px 24px 90px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px">
+        <div style="display:flex;flex-direction:column;gap:14px;grid-column:span 1">
+          <span style="font-family:Syne;font-weight:600;font-size:20px;color:#0D152C">Mostafij Emon</span>
+          <span style="font-size:14px;line-height:1.7;color:#4A4F63">WordPress web developer, SEO specialist and plugin author.</span>
+          <div style="display:flex;gap:8px">
+            <a href="https://github.com/Mostafijemon24" target="_blank" aria-label="GitHub" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(13,21,44,0.14);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/github.svg" width="16" height="16" alt=""></a>
+            <a href="https://profiles.wordpress.org/mostafijemon/" target="_blank" aria-label="WordPress.org" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(13,21,44,0.14);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/globe.svg" width="16" height="16" alt=""></a>
+            <a href="mailto:hello@mostafijemon.com" aria-label="Email" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(13,21,44,0.14);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/mail.svg" width="16" height="16" alt=""></a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:Syne;font-weight:600;font-size:16px;color:#0D152C">Quick links</span>
+          <sc-for list="{{ mobileLinks }}" as="n" hint-placeholder-count="7"><a href="{{ n.href }}" onClick="{{ n.go }}" style="color:#4A4F63;font-size:14px">{{ n.label }}</a></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:Syne;font-weight:600;font-size:16px;color:#0D152C">Services</span>
+          <sc-for list="{{ servicesShort }}" as="s" hint-placeholder-count="5"><a href="{{ s.href }}" style="color:#4A4F63;font-size:14px">{{ s.t }}</a></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:Syne;font-weight:600;font-size:16px;color:#0D152C">Contact</span>
+          <a href="mailto:hello@mostafijemon.com" style="color:#4A4F63;font-size:14px">hello@mostafijemon.com</a>
+          <a href="tel:+8801754574545" style="color:#4A4F63;font-size:14px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/phone.svg" width="14" height="14" alt="">+880 1754 574545</a>
+        <a href="https://wa.me/8801754574545" target="_blank" rel="noopener" style="color:#4A4F63;font-size:14px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/message-circle.svg" width="14" height="14" alt="">WhatsApp</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid rgba(13,21,44,0.08);font-size:13px;color:#5E6275">
+        <span>© 2026 Mostafij Emon. All rights reserved.</span>
+        <a href="#top" onClick="{{ toAdmin }}" style="color:#5E6275">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{ caseOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:70;background:#F4F5F8;overflow:auto;animation:slideUp .55s cubic-bezier(.7,0,.2,1) both">
+      <div style="position:sticky;top:0;z-index:2;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(13,21,44,0.07)">
+        <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span style="font-size:13px;color:#5E6275">Portfolio · {{ cs.num }} of 16</span>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ nextCase }}" style="height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(13,21,44,0.18);background:transparent;font-size:13px;letter-spacing:0.04em;cursor:pointer;color:#0D152C">NEXT PROJECT →</button>
+            <button onClick="{{ closeCase }}" aria-label="Close" style="width:42px;height:42px;border-radius:50%;border:0;background:#0D152C;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/x.svg" width="17" height="17" alt="" style="filter:invert(1)"></button>
+          </div>
+        </div>
+      </div>
+      <div key="{{ cs.n }}" style="max-width:1200px;margin:0 auto;padding:clamp(32px,5vw,64px) 24px 100px;display:flex;flex-direction:column;gap:clamp(32px,4vw,48px)">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;animation:rise .6s .25s ease both">
+          <span style="font-size:14px;color:#17896A">{{ cs.ind }}</span>
+          <h2 style="margin:0;font-family:Syne;font-weight:600;font-size:clamp(32px,4vw,48px);line-height:1.15;color:#0D152C">{{ cs.n }}</h2>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+            <span style="height:32px;padding:0 12px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13px;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/map-pin.svg" width="14" height="14" alt="">{{ cs.loc }}</span>
+            <span style="height:32px;padding:0 12px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13px;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/layers.svg" width="14" height="14" alt="">WordPress · SEO</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;animation:rise .8s .35s ease both">
+          <img src="{{ cs.img }}" alt="{{ cs.n }} homepage on a laptop" width="1200" height="800" style="display:block;width:100%;max-width:1100px;height:auto;filter:drop-shadow(0 30px 40px rgba(13,21,44,0.18))">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
+          <sc-for list="{{ caseSections }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:8px;background:#FFFFFF;border:1px dashed rgba(13,21,44,0.18)">
+              <span style="display:flex;align-items:center;gap:10px;font-family:Syne;font-weight:600;font-size:17px;color:#0D152C"><img src="{{ c.icon }}" width="18" height="18" alt="">{{ c.t }}</span>
+              <span style="font-size:14px;line-height:1.6;color:#5E6275">{{ c.hint }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:0;text-align:center;font-size:12.5px;color:#5E6275">Case study fields are left empty — fill them from the dashboard with verified details only.</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSide }}" style="position:fixed;inset:0;z-index:70;background:rgba(13,21,44,0.25);backdrop-filter:blur(2px);animation:fadeIn .25s ease">
+      <aside onClick="{{ stop }}" role="dialog" aria-modal="true" style="position:absolute;top:0;right:0;bottom:0;width:min(100%,520px);background:#FFFFFF;overflow:auto;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:22px;animation:slideIn .45s cubic-bezier(.7,0,.2,1) both">
+        <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeSide }}" aria-label="Close" style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(13,21,44,0.14);background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/x.svg" width="17" height="17" alt=""></button></div>
+        <sc-if value="{{ sideIsSvc }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="height:180px;border-radius:8px;background:#F4F5F8;display:grid;place-items:center;padding:16px"><img src="{{ svc.img }}" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>
+            <h3 style="margin:0;font-family:Syne;font-weight:600;font-size:26px;color:#0D152C">{{ svc.t }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.8;color:#3A3F55">{{ svc.d }}</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:Syne;font-weight:600;font-size:16px;color:#0D152C">What's included</span>
+              <sc-for list="{{ svc.inc }}" as="x" hint-placeholder-count="3"><span style="display:flex;gap:10px;font-size:14.5px;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg" width="17" height="17" alt="">{{ x }}</span></sc-for>
+            </div>
+            <button onClick="{{ requestSvc }}" style="margin-top:8px;height:50px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer">REQUEST THIS SERVICE</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sideIsProd }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <span style="width:56px;height:56px;border-radius:12px;background:#17896A;display:grid;place-items:center"><img src="{{ prod.icon }}" width="26" height="26" alt="" style="filter:invert(1)"></span>
+            <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-family:Syne;font-weight:600;font-size:26px;color:#0D152C">{{ prod.name }}</h3><span style="font-size:15px;color:#5E6275">{{ prod.tag }}</span></div>
+            <div style="display:flex;border-bottom:1px solid rgba(13,21,44,0.1)">
+              <sc-for list="{{ drawerTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="height:44px;padding:0 14px;border:0;border-bottom:2px solid {{ t.bd }};background:transparent;color:{{ t.fg }};font-size:14px;cursor:pointer;margin-bottom:-1px">{{ t.label }}</button></sc-for>
+            </div>
+            <sc-if value="{{ dtOverview }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:12px;animation:rise .3s ease both">
+                <p style="margin:0;font-size:15px;line-height:1.8;color:#3A3F55">{{ prod.desc }}</p>
+                <sc-for list="{{ prod.features }}" as="f" hint-placeholder-count="3"><span style="display:flex;gap:10px;font-size:14.5px;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg" width="17" height="17" alt="">{{ f }}</span></sc-for>
+                <span style="font-size:13px;color:#5E6275">Version and compatibility sync from WordPress.org.</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ dtInstall }}" hint-placeholder-val="{{ false }}">
+              <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;animation:rise .3s ease both">
+                <sc-for list="{{ installSteps }}" as="s" hint-placeholder-count="4"><li style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.6;color:#3A3F55"><span style="width:26px;height:26px;border-radius:50%;background:#F4F5F8;display:grid;place-items:center;font-size:12px;flex-shrink:0;color:#0D152C">{{ s.n }}</span>{{ s.t }}</li></sc-for>
+              </ol>
+            </sc-if>
+            <sc-if value="{{ dtChangelog }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:20px;border-radius:8px;border:1px dashed rgba(13,21,44,0.2);font-size:14px;line-height:1.7;color:#5E6275;animation:rise .3s ease both">Release notes are pulled automatically from the WordPress.org listing by the dashboard's sync job.</p>
+            </sc-if>
+            <a href="{{ prod.url }}" target="_blank" style="margin-top:8px;height:50px;border-radius:999px;background:#0D152C;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0.06em">VIEW ON WORDPRESS.ORG ↗</a>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Admin · Dashboard" style="min-height:100vh;background:#FFFFFF;color:#0D152C;padding-bottom:90px">
+  <div style="position:sticky;top:0;z-index:30;padding:14px clamp(14px,3vw,32px);background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(13,21,44,0.08)">
+    <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap"><img src="assets/brand/logo.png" alt="Mostafij Emon logo" width="30" height="30" style="display:block;width:30px;height:30px;object-fit:contain;flex-shrink:0">Studio</span>
+      <nav style="display:flex;padding:4px;border-radius:999px;background:#F4F5F8;overflow-x:auto;max-width:100%">
+        <sc-for list="{{ adminTabs }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.pick }}" style="height:38px;padding:0 16px;border-radius:999px;border:0;background:{{ t.bg }};color:#0D152C;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:{{ t.sh }};transition:background .2s"><img src="{{ t.icon }}" width="15" height="15" alt="">{{ t.label }}</button>
+        </sc-for>
+      </nav>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <button onClick="{{ openPalette }}" style="height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(13,21,44,0.14);background:#FFFFFF;color:#5E6275;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search.svg" width="15" height="15" alt=""><span style="font-family:Lexend;font-size:11.5px">⌘K</span></button>
+        <button onClick="{{ toSite }}" style="height:40px;padding:0 14px;border-radius:999px;border:0;background:#0D152C;color:#F4F5F8;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap">View site</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(14px,3vw,32px);display:flex;flex-direction:column;gap:28px">
+    <sc-if value="{{ tabHome }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+          <h1 style="margin:0;font-family:Syne;font-size:clamp(38px,4.6vw,64px);font-weight:600;letter-spacing:-0.01em;line-height:0.95">{{ greeting }}, <span style="font-weight:400;letter-spacing:-0.01em">Mostafij.</span></h1>
+          <span style="height:32px;padding:0 12px;border-radius:999px;background:#F1E2B8;color:#5C4510;display:flex;align-items:center;font-family:Lexend;font-size:11.5px">Demo data · not live</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+          <sc-for list="{{ quickActions }}" as="q" hint-placeholder-count="6">
+            <button onClick="{{ q.run }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:18px;border-radius:22px;border:1px solid rgba(13,21,44,0.08);background:{{ q.bg }};color:{{ q.fg }};text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(13,21,44,0.35)">
+              <span style="width:42px;height:42px;border-radius:12px;background:{{ q.iconBg }};display:grid;place-items:center"><img src="{{ q.icon }}" width="20" height="20" alt="" style="filter:{{ q.filter }}"></span>
+              <span style="font-size:15px;font-weight:600;line-height:1.25">{{ q.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px">
+          <div style="padding:24px;border-radius:26px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px">
+              <span style="font-size:19px;font-weight:600;letter-spacing:0">Needs your OK</span>
+              <span style="height:26px;padding:0 10px;border-radius:999px;background:#17896A;color:#FFFFFF;display:flex;align-items:center;font-size:12.5px;font-weight:600">{{ reviewCount }}</span>
+            </div>
+            <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(13,21,44,0.08);animation:rise .3s ease both">
+                <span style="width:40px;height:40px;border-radius:12px;background:#F4F5F8;display:grid;place-items:center;flex-shrink:0"><img src="{{ r.icon }}" width="18" height="18" alt=""></span>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:600">{{ r.title }}</span><span style="font-size:12.5px;color:#5E6275">{{ r.src }} · {{ r.when }}</span></div>
+                <button onClick="{{ r.dismiss }}" aria-label="Dismiss" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(13,21,44,0.14);background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/x.svg" width="15" height="15" alt=""></button>
+                <button onClick="{{ r.approve }}" style="height:38px;padding:0 14px;border-radius:999px;border:0;background:#0D152C;color:#F4F5F8;font-size:13px;font-weight:600;cursor:pointer">Approve</button>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noReviews }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:28px 0;border-top:1px solid rgba(13,21,44,0.08);display:flex;align-items:center;gap:12px;color:#17896A;font-weight:600"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/party-popper.svg" width="20" height="20" alt="">All caught up.</div>
+            </sc-if>
+          </div>
+          <div style="padding:24px;border-radius:26px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px">
+              <span style="font-size:19px;font-weight:600;letter-spacing:0">New inquiries</span>
+              <span style="font-size:13px;color:#5E6275">{{ unreadLabel }}</span>
+            </div>
+            <sc-for list="{{ inquiries }}" as="q" hint-placeholder-count="3">
+              <button onClick="{{ q.toggle }}" style="display:flex;align-items:center;gap:14px;padding:14px 0;border:0;border-top:1px solid rgba(13,21,44,0.08);background:transparent;text-align:left;cursor:pointer;color:#0D152C">
+                <span style="width:40px;height:40px;border-radius:50%;background:{{ q.avBg }};color:{{ q.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;flex-shrink:0">{{ q.ini }}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:{{ q.fw }}">{{ q.name }} — {{ q.service }}</span><span style="font-size:12.5px;color:#5E6275;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ q.msg }}</span></span>
+                <span style="width:9px;height:9px;border-radius:50%;background:{{ q.dot }}"></span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+          <button onClick="{{ goProjectsTab }}" style="position:relative;padding:24px;border-radius:26px;background:#F4F5F8;border:0;text-align:left;cursor:pointer;color:#0D152C;display:flex;flex-direction:column;gap:18px;overflow:hidden;min-height:220px">
+            <span style="display:flex;justify-content:space-between;width:100%"><span style="font-size:15px;font-weight:600">Projects</span><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="18" height="18" alt=""></span>
+            <span style="font-size:56px;font-weight:600;letter-spacing:-0.01em;line-height:1">{{ projectCount }}</span>
+            <span style="display:flex;margin-top:auto">
+              <sc-for list="{{ thumbStack }}" as="t" hint-placeholder-count="4"><span style="width:84px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;border:3px solid #F4F5F8;margin-right:-22px;background:#FFFFFF"><img src="{{ t }}" alt="" style="width:100%;height:100%;object-fit:contain"></span></sc-for>
+            </span>
+          </button>
+          <button onClick="{{ goProductsTab }}" style="padding:24px;border-radius:26px;background:#17896A;border:0;text-align:left;cursor:pointer;color:#FFFFFF;display:flex;flex-direction:column;gap:18px;min-height:220px">
+            <span style="display:flex;justify-content:space-between;width:100%"><span style="font-size:15px;font-weight:600">Plugins on WordPress.org</span><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="18" height="18" alt="" style="filter:invert(1)"></span>
+            <span style="font-size:56px;font-weight:600;letter-spacing:-0.01em;line-height:1">4</span>
+            <span style="display:flex;gap:8px;margin-top:auto">
+              <sc-for list="{{ plugins }}" as="p" hint-placeholder-count="4"><span style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.18);display:grid;place-items:center"><img src="{{ p.icon }}" width="20" height="20" alt="" style="filter:invert(1)"></span></sc-for>
+            </span>
+          </button>
+          <div style="padding:24px;border-radius:26px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);display:flex;flex-direction:column;gap:14px;min-height:220px">
+            <span style="display:flex;justify-content:space-between"><span style="font-size:15px;font-weight:600">Visitors · 14 days</span><span style="font-family:Lexend;font-size:11.5px;color:#5E6275">{{ visitLabel }}</span></span>
+            <span style="font-size:56px;font-weight:600;letter-spacing:-0.01em;line-height:1">{{ visitTotal }}</span>
+            <div style="margin-top:auto;height:70px;display:flex;align-items:flex-end;gap:4px">
+              <sc-for list="{{ bars }}" as="b" hint-placeholder-count="14"><span onMouseEnter="{{ b.hover }}" onMouseLeave="{{ clearHover }}" style="flex:1;height:{{ b.h }};border-radius:4px;background:{{ b.bg }};cursor:pointer;transition:background .15s"></span></sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
+          <sc-for list="{{ integrations }}" as="i" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08)">
+              <span style="width:46px;height:46px;border-radius:14px;background:#F4F5F8;display:grid;place-items:center;flex-shrink:0"><img src="{{ i.icon }}" width="20" height="20" alt=""></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px">{{ i.name }}<span style="width:8px;height:8px;border-radius:50%;background:{{ i.dot }}"></span></span><span style="font-size:12.5px;color:#5E6275">Synced {{ i.last }}</span></span>
+              <button onClick="{{ i.sync }}" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(13,21,44,0.16);background:transparent;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/refresh-cw.svg" width="14" height="14" alt="" style="animation:{{ i.anim }}">{{ i.btn }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tabProjects }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+          <h1 style="margin:0;font-family:Syne;font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-0.01em">Projects</h1>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.1);min-width:220px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search.svg" width="15" height="15" alt=""><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search projects" style="flex:1;border:0;background:transparent;outline:none;font-size:14px;color:#0D152C"></div>
+            <button onClick="{{ openNew }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:#0D152C;color:#F4F5F8;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plus.svg" width="16" height="16" alt="" style="filter:invert(1)">New project</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ statusTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:13.5px;font-weight:600;cursor:pointer">{{ t.label }} · {{ t.count }}</button></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px">
+          <sc-for list="{{ projectCards }}" as="r" hint-placeholder-count="6">
+            <div style="border-radius:22px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);overflow:hidden;display:flex;flex-direction:column;animation:rise .3s ease both">
+              <div style="position:relative;aspect-ratio:16/9;background:#F4F5F8;overflow:hidden">
+                <sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ r.img }}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top"></sc-if>
+                <sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#F4F5F8 0 10px,#E2D7C4 10px 20px);font-family:Lexend;font-size:12px;color:#5E6275">screenshot needed</div></sc-if>
+                <button onClick="{{ r.toggleFeat }}" aria-label="Feature" style="position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:{{ r.starBg }};cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/star.svg" width="16" height="16" alt="" style="filter:{{ r.starFilter }}"></button>
+              </div>
+              <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">{{ r.n }}</span><span style="font-size:13px;color:#5E6275">{{ r.ind }}</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <button onClick="{{ r.toggleStatus }}" style="height:32px;padding:0 12px;border-radius:999px;border:0;background:{{ r.stBg }};color:{{ r.stFg }};font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.stFg }}"></span>{{ r.status }}</button>
+                  <button onClick="{{ r.remove }}" aria-label="Delete" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(13,21,44,0.12);background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/trash-2.svg" width="15" height="15" alt=""></button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ noCards }}" hint-placeholder-val="{{ false }}"><div style="padding:48px;border-radius:22px;border:1px dashed rgba(13,21,44,0.2);text-align:center;color:#5E6275">No projects match.</div></sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tabProducts }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+          <h1 style="margin:0;font-family:Syne;font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-0.01em">Products</h1>
+          <button onClick="{{ syncWp }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:#0D152C;color:#F4F5F8;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/refresh-cw.svg" width="15" height="15" alt="" style="filter:invert(1);animation:{{ wpAnim }}">Sync from WordPress.org</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">
+          <sc-for list="{{ plugins }}" as="p" hint-placeholder-count="4">
+            <div style="padding:22px;border-radius:24px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);display:flex;flex-direction:column;gap:16px">
+              <span style="width:52px;height:52px;border-radius:16px;background:{{ p.color }};display:grid;place-items:center"><img src="{{ p.icon }}" width="24" height="24" alt="" style="filter:invert(1)"></span>
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:19px;font-weight:600;letter-spacing:0">{{ p.name }}</span><span style="font-size:13.5px;color:#5E6275">{{ p.tag }}</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span style="height:28px;padding:0 10px;border-radius:999px;background:rgba(23,137,106,0.12);color:#17896A;display:flex;align-items:center;font-size:12px;font-weight:600">Approved</span>
+                <span style="height:28px;padding:0 10px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12px;font-weight:600">Shown on site</span>
+              </div>
+              <button onClick="{{ p.view }}" style="margin-top:auto;height:40px;border-radius:999px;border:1px solid rgba(13,21,44,0.16);background:transparent;font-size:13.5px;font-weight:600;cursor:pointer">Preview on site</button>
+            </div>
+          </sc-for>
+          <div style="padding:22px;border-radius:24px;border:1.5px dashed rgba(13,21,44,0.2);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;min-height:240px">
+            <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-plus.svg" width="26" height="26" alt="">
+            <span style="font-size:17px;font-weight:600">Add theme or SaaS</span>
+            <span style="font-size:13.5px;color:#5E6275;line-height:1.5">Themes and SaaS products appear on the site once published.</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tabSync }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <h1 style="margin:0;font-family:Syne;font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-0.01em">Sync &amp; automation</h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
+          <sc-for list="{{ schedules }}" as="s" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08)">
+              <span style="width:44px;height:44px;border-radius:14px;background:#F4F5F8;display:grid;place-items:center;flex-shrink:0"><img src="{{ s.icon }}" width="19" height="19" alt=""></span>
+              <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ s.t }}</span><span style="font-size:12.5px;color:#5E6275">{{ s.freq }}</span></span>
+              <button onClick="{{ s.toggle }}" aria-label="Toggle schedule" style="width:48px;height:28px;border-radius:999px;border:0;padding:3px;background:{{ s.swBg }};cursor:pointer;display:flex;justify-content:{{ s.swJ }};transition:background .2s"><span style="width:22px;height:22px;border-radius:50%;background:#FFFFFF"></span></button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-radius:24px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);overflow:hidden">
+          <div style="padding:18px 22px;font-size:17px;font-weight:600">History</div>
+          <sc-for list="{{ history }}" as="h" hint-placeholder-count="4">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid rgba(13,21,44,0.08)">
+              <span style="width:32px;height:32px;border-radius:50%;background:{{ h.bg }};display:grid;place-items:center;flex-shrink:0"><img src="{{ h.icon }}" width="15" height="15" alt=""></span>
+              <span style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:600">{{ h.job }}</span><span style="font-size:12.5px;color:#5E6275">{{ h.items }} · {{ h.time }}</span></span>
+              <sc-if value="{{ h.failed }}" hint-placeholder-val="{{ false }}"><button onClick="{{ h.retry }}" style="height:36px;padding:0 14px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer">Retry</button></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ newOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeNew }}" style="position:fixed;inset:0;z-index:70;background:rgba(13,21,44,0.35);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease">
+      <div onClick="{{ stop }}" role="dialog" aria-modal="true" style="width:100%;max-width:480px;background:#F4F5F8;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:16px;animation:rise .3s ease">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px;font-weight:600;letter-spacing:-0.01em">New project</span><button onClick="{{ closeNew }}" aria-label="Close" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(13,21,44,0.14);background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/x.svg" width="16" height="16" alt=""></button></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5E6275">Project name
+          <input value="{{ np.n }}" onChange="{{ onNpName }}" placeholder="e.g. Clinic booking site" style="height:50px;padding:0 14px;border-radius:14px;border:1.5px solid {{ npBd }};background:#FFFFFF;font-size:15px;outline:none;color:#0D152C">
+          <span style="font-size:12px;color:#B3261E">{{ npErr }}</span>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5E6275">Industry
+          <input value="{{ np.ind }}" onChange="{{ onNpInd }}" placeholder="e.g. Dental" style="height:50px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(13,21,44,0.14);background:#FFFFFF;font-size:15px;outline:none;color:#0D152C">
+        </label>
+        <div style="padding:18px;border-radius:16px;border:1.5px dashed rgba(13,21,44,0.22);display:flex;align-items:center;gap:12px;font-size:14px;color:#5E6275"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/image-plus.svg" width="20" height="20" alt="">Drop a real screenshot after saving</div>
+        <button onClick="{{ createProject }}" style="height:52px;border-radius:999px;border:0;background:#0D152C;color:#F4F5F8;font-size:15px;font-weight:600;cursor:pointer">Save as draft</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePalette }}" style="position:fixed;inset:0;z-index:90;background:rgba(13,21,44,0.3);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;animation:fadeIn .15s ease">
+    <div onClick="{{ stop }}" role="dialog" aria-modal="true" style="width:100%;max-width:600px;border-radius:24px;background:#FFFFFF;box-shadow:0 40px 80px -30px rgba(13,21,44,0.5);overflow:hidden;animation:rise .2s ease">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(13,21,44,0.08)">
+        <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search.svg" width="18" height="18" alt="">
+        <input ref="{{ palInputRef }}" value="{{ palQ }}" onChange="{{ onPalQ }}" placeholder="Jump to a project, product or section…" style="flex:1;border:0;background:transparent;outline:none;font-size:17px;color:#0D152C">
+        <span style="font-family:Lexend;font-size:11px;color:#5E6275;padding:4px 8px;border-radius:6px;background:#F4F5F8">esc</span>
+      </div>
+      <div style="max-height:52vh;overflow:auto;padding:8px">
+        <sc-for list="{{ palItems }}" as="p" hint-placeholder-count="6">
+          <button onClick="{{ p.run }}" onMouseEnter="{{ p.hover }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:0;background:{{ p.bg }};color:#0D152C;text-align:left;cursor:pointer">
+            <span style="width:34px;height:34px;border-radius:10px;background:#F4F5F8;display:grid;place-items:center;flex-shrink:0"><img src="{{ p.icon }}" width="16" height="16" alt=""></span>
+            <span style="flex:1;font-size:15px;font-weight:600">{{ p.label }}</span>
+            <span style="font-family:Lexend;font-size:11px;color:#5E6275">{{ p.kind }}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ palEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px;text-align:center;color:#5E6275;font-size:14px">No matches.</div></sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<div style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid rgba(13,21,44,0.12);box-shadow:0 14px 34px -14px rgba(13,21,44,0.35)">
+  <button onClick="{{ toSite }}" style="height:38px;padding:0 16px;border-radius:999px;border:0;background:{{ swSiteBg }};color:{{ swSiteFg }};font-size:13px;font-weight:600;cursor:pointer">Public site</button>
+  <button onClick="{{ toAdmin }}" style="height:38px;padding:0 16px;border-radius:999px;border:0;background:{{ swAdminBg }};color:{{ swAdminFg }};font-size:13px;font-weight:600;cursor:pointer">Dashboard</button>
+</div>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;right:20px;bottom:76px;z-index:95;max-width:340px;padding:14px 18px;border-radius:16px;background:#0D152C;color:#F4F5F8;font-size:14px;font-weight:600;box-shadow:0 14px 34px -14px rgba(13,21,44,0.5);animation:rise .25s ease">{{ toast }}</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const IC = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+const MOCK = ["brazos-smiles","abbasi-law-office","lifetime-primary-care","lpma-internal-medicine","premier-oncology","appna","emergency-dental-center","care-plus-emergency-room","aggie-safety","diva-hair-braiding","gentle-pediatrics","pediatric-pod","premium-dental-concept","app-landing-concept","cosmetic-shop-concept","lone-star-heat-and-ac"].map((s) => 'assets/projects/' + s + (s === 'premium-dental-concept' ? '.webp' : '.png'));
+const PHOTO = (id) => 'https://images.unsplash.com/photo-' + id + '?w=1000&q=75&auto=format&fit=crop';
+const NAVY = '#0D152C', TEAL = '#17896A', CREAM = '#F4F5F8', SAND = '#F4F5F8';
+const WORK = [
+  ['Brazos Smiles', 'Dental practice', 'Healthcare', 'Angleton, TX', 1],
+  ['Abbasi Law Office', 'Immigration & family law', 'Business', 'Texas', 2],
+  ['Lifetime Primary Care', 'Family medicine', 'Healthcare', 'Sugar Land, TX', 3],
+  ['LPMA Internal Medicine', 'Internal medicine', 'Healthcare', 'Richmond, TX', 4],
+  ['Premier Oncology', 'Oncology', 'Healthcare', 'Texas', 5],
+  ['APPNA', 'Physician association', 'Business', '—', 6],
+  ['Emergency Dental Center', 'Emergency dentistry', 'Healthcare', 'Houston, TX', 7],
+  ['Care Plus Emergency Room', 'Emergency care', 'Healthcare', 'Richmond, TX', 8],
+  ['Aggie Safety', 'Workplace safety training', 'Business', 'Texas', 9],
+  ['Diva Hair Braiding', 'Beauty salon', 'Beauty & Retail', 'Houston, TX', 10],
+  ['Gentle Pediatrics', 'Pediatrics', 'Healthcare', 'Sugar Land, TX', 11],
+  ['Pediatric Pod', 'Concierge pediatrics', 'Healthcare', 'Texas', 12],
+  ['Premium Dental', 'Dental — concept', 'Concepts', 'Concept', 13],
+  ['App Landing', 'Productivity app — concept', 'Concepts', 'Concept', 14],
+  ['Cosmetic Shop', 'WooCommerce — concept', 'Concepts', 'Concept', 15],
+  ['Lone Star Heat and AC', 'HVAC installation & repair', 'Business', 'Houston, TX', 16],
+].map(([n, ind, cat, loc, i], k) => ({ n, ind, cat, loc, img: MOCK[i - 1], idx: k, num: String(k + 1).padStart(2, '0') }));
+const CATS = ['All', 'Healthcare', 'Business', 'Beauty & Retail', 'Concepts'];
+const SERVICES = [
+  ['Custom Website Design', 'Mobile-friendly and SEO-optimized websites tailored to your brand, helping you stand out and attract more customers.', ['Custom WordPress design', 'Mobile-first, fast pages', 'On-page SEO setup']],
+  ['Search Engine Optimization (SEO)', 'Improve search rankings with expert on-page, off-page, and technical SEO strategies to grow your online visibility.', ['Technical SEO audit', 'On-page & schema', 'Off-page link building']],
+  ['GMB Setup & Optimization', 'Create and optimize your GMB profile for better local search results, citations, and customer reviews.', ['Profile setup & verification', 'Local citations', 'Review strategy']],
+  ['Social Media Marketing', 'Increase brand awareness and engage customers with creative campaigns on top social media platforms.', ['Content planning', 'Campaign creatives', 'Platform setup']],
+  ['Website Maintenance', 'Keep your website secure, updated, and error-free with regular maintenance and monitoring services.', ['Updates & backups', 'Security monitoring', 'Uptime checks']],
+  ['Digital Marketing', 'Drive business growth with targeted email campaigns, PPC ads, and comprehensive digital marketing solutions.', ['Email campaigns', 'PPC ads', 'Reporting']],
+  ['Graphic Design & Logo Creation', 'Unique and professional designs to represent your business with impactful logos and marketing visuals.', ['Logo design', 'Brand visuals', 'Marketing graphics']],
+  ['E-commerce Solutions', 'Launch and manage a seamless online store with secure payment systems and user-friendly designs.', ['WooCommerce setup', 'Payment integration', 'Product catalog']],
+].map(([t, d, inc], i) => ({ t, d, inc, img: 'assets/illustrations/' + ['web', 'seo', 'gmb', 'social', 'care', 'ads', 'brand', 'shop'][i] + '.webp', i }));
+const PLUGINS = [
+  { name: 'FusionWrite AI', icon: 'feather', tag: 'AI writing inside the WordPress editor', desc: 'AI-assisted writing in the WordPress dashboard — draft, rewrite and expand posts without leaving the editor.', features: ['Draft & rewrite with AI', 'Works in the editor', 'Tone & length control'] },
+  { name: 'Mass Meta Creator AI', icon: 'tags', tag: 'Bulk SEO titles and meta descriptions', desc: 'Generate SEO titles and meta descriptions in bulk across posts and pages, then review before publishing.', features: ['Bulk generation', 'Posts and pages', 'Review before publish'] },
+  { name: 'Nexcode Shield', icon: 'shield-check', tag: 'Security hardening for WordPress', desc: 'Lightweight security hardening for WordPress sites — tighten access and reduce the attack surface.', features: ['Access protection', 'Hardening settings', 'Lightweight'] },
+  { name: 'Nexus Lead Suite', icon: 'magnet', tag: 'Capture and follow up on leads', desc: 'Capture leads from your site and keep them organized for follow-up — all inside WordPress.', features: ['Lead capture', 'Lead list in WP admin', 'Follow-up workflow'] },
+];
+const LAYERS = [
+  { t: 'Interface', icon: 'layout-template', items: ['WordPress', 'Elementor', 'Divi', 'React'], file: 'widgets/register.php',
+    d: 'Fast, accessible front ends — from Elementor client sites to React interfaces.',
+    points: ['Custom widgets so clients can edit safely', 'Mobile-first layouts with Core Web Vitals in mind', 'Schema and on-page SEO built into templates'],
+    code: "add_action('elementor/widgets/register', function ($widgets) {\n    require_once __DIR__ . '/widgets/class-hero.php';\n    $widgets->register(new \\Nexcode\\Widgets\\Hero());\n});" },
+  { t: 'Logic', icon: 'plug', items: ['PHP', 'Custom plugins', 'REST API', 'Laravel'], file: 'includes/class-rest.php',
+    d: 'Plugin architecture and APIs that keep business logic out of themes.',
+    points: ['Namespaced, hook-driven plugin structure', 'Custom REST endpoints with permission checks', 'Laravel services for SaaS back ends'],
+    code: "register_rest_route('nexus/v1', '/leads', [\n    'methods'             => 'POST',\n    'callback'            => [$this, 'store_lead'],\n    'permission_callback' => fn () => current_user_can('edit_posts'),\n]);" },
+  { t: 'Intelligence', icon: 'brain-circuit', items: ['AI APIs', 'Prompt pipelines', 'Human review'], file: 'includes/class-ai.php',
+    d: 'AI features that do one job well — with a person approving the result.',
+    points: ['Server-side API calls, keys never in the browser', 'Structured prompts with predictable output', 'Review step before anything is published'],
+    code: "$response = wp_remote_post($endpoint, [\n    'headers' => ['Authorization' => 'Bearer ' . $key],\n    'body'    => wp_json_encode(['input' => $prompt]),\n    'timeout' => 30,\n]);" },
+  { t: 'Search & Data', icon: 'database', items: ['MySQL', 'Schema.org', 'Search Console', 'Schedulers'], file: 'app/Jobs/SyncPlugins.php',
+    d: 'Clean data, structured markup and scheduled jobs that keep everything current.',
+    points: ['Prepared queries and sanitized input', 'Structured data for rich results', 'Scheduled imports from GitHub & WordPress.org'],
+    code: "Schedule::job(new SyncWordPressPlugins)\n    ->hourly()\n    ->withoutOverlapping()\n    ->onFailure(fn () => Notification::send($admin, new SyncFailed));" },
+];
+const BLOG = [
+  ['Affordable Web Design in Bangladesh & USA', 'Web design · Business', 'How affordable, quality web design helps small businesses compete online.', 1],
+  ['Boost Your Business with Digital Marketing', 'Digital marketing', 'Practical digital marketing steps that bring in real customers.', 2],
+  ['Expert SEO Services for Better Rankings', 'SEO', 'What a complete SEO strategy covers — and why it matters for local businesses.', 3],
+];
+const VISITS = [31, 44, 39, 52, 47, 60, 55, 42, 58, 51, 66, 73, 61, 88];
+const blank = () => ({ service: '', budget: '', timeline: '', name: '', email: '', message: '' });
+
+class Component extends DCLogic {
+  state = {
+    view: 'site', narrow: false, menu: false, svcMenu: false, filter: 'All',
+    caseIdx: null, prodIdx: 0, side: null, svcIdx: 0, dtab: 'Overview', layerIdx: 0, copied: false,
+    step: 0, form: blank(), errors: {}, stepError: '', sending: false, sent: false,
+    palette: false, palQ: '', palIdx: 0,
+    tab: 'Home', q: '', statusF: 'All', hover: null, syncing: {},
+    integrations: [
+      { key: 'github', name: 'GitHub', icon: 'github', last: '2h ago' },
+      { key: 'wporg', name: 'WordPress.org', icon: 'globe', last: '6h ago' },
+      { key: 'queue', name: 'Job queue', icon: 'cpu', last: '4m ago' },
+    ],
+    reviews: [
+      { id: 'r1', title: 'New version found — Nexcode Shield', src: 'WordPress.org', when: '1h ago', icon: 'shield-check' },
+      { id: 'r2', title: '3 repositories ready to import', src: 'GitHub', when: '3h ago', icon: 'github' },
+      { id: 'r3', title: 'Changelog updated — FusionWrite AI', src: 'WordPress.org', when: 'Yesterday', icon: 'feather' },
+    ],
+    inquiries: [
+      { id: 1, name: 'Sample Lead', service: 'Website', msg: 'Looking for a redesign of our clinic website…', read: false },
+      { id: 2, name: 'Demo Contact', service: 'Plugin', msg: 'Can you build a custom booking plugin?', read: false },
+      { id: 3, name: 'Test Inquiry', service: 'SEO', msg: 'We need help with local SEO and GBP.', read: true },
+    ],
+    rows: WORK.map((w, i) => ({ id: i + 1, n: w.n, ind: w.ind, img: w.img, status: w.cat === 'Concepts' ? 'Draft' : 'Published', feat: i < 6 })),
+    schedules: [
+      { id: 's1', t: 'GitHub repositories', freq: 'Every hour', icon: 'github', on: true },
+      { id: 's2', t: 'WordPress.org plugins', freq: 'Every 6 hours', icon: 'globe', on: true },
+      { id: 's3', t: 'Release monitor', freq: 'Daily, 09:00', icon: 'bell-ring', on: false },
+    ],
+    history: [
+      { id: 1, job: 'GitHub · repository sync', ok: true, items: 'Up to date', time: 'Today 09:12' },
+      { id: 2, job: 'WordPress.org · plugin metadata', ok: false, items: 'Request timed out', time: 'Today 06:00' },
+      { id: 3, job: 'Release monitor', ok: true, items: 'No new releases', time: 'Yesterday 21:00' },
+    ],
+    newOpen: false, np: { n: '', ind: '' }, npErr: '', toast: null,
+  };
+  progRef = React.createRef(); clockRef = React.createRef(); countRef = React.createRef(); heroImgRef = React.createRef();
+  dotRef = React.createRef(); palInputRef = React.createRef();
+
+  componentDidMount() {
+    try { const v = localStorage.getItem('me_v3_view'); if (v) this.setState({ view: v }); } catch (e) {}
+    this._resize = () => this.setState({ narrow: window.innerWidth < 1120 });
+    this._resize();
+    window.addEventListener('resize', this._resize);
+    this._scroll = () => this.onScroll();
+    window.addEventListener('scroll', this._scroll, { passive: true });
+    this._key = (e) => this.onKey(e);
+    window.addEventListener('keydown', this._key);
+    const tick = () => { const el = this.clockRef.current; if (el) el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit' }); };
+    tick(); this._clockT = setInterval(tick, 15000);
+    this.setupCursor(); this.setupReveal(); this.setupCount(); this.startDots();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this._clientT = setInterval(() => { if (!this._clientHold && this.state.view === 'site') this.setState((s) => ({ clientIdx: ((s.clientIdx || 0) + 1) % 9 })); }, 3200);
+  }
+  componentDidUpdate(pp, ps) {
+    if (ps.view !== this.state.view) { this.setupReveal(); this.setupCount(); }
+    if (!ps.palette && this.state.palette) setTimeout(() => this.palInputRef.current && this.palInputRef.current.focus(), 30);
+    document.body.style.overflow = (this.state.caseIdx != null || this.state.menu) ? 'hidden' : '';
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._resize); window.removeEventListener('scroll', this._scroll);
+    window.removeEventListener('keydown', this._key); window.removeEventListener('mousemove', this._mm);
+    clearInterval(this._clockT); clearInterval(this._clientT); clearTimeout(this._tt); clearTimeout(this._mt);
+    cancelAnimationFrame(this._curRaf); cancelAnimationFrame(this._dotRaf); cancelAnimationFrame(this._cntRaf);
+    this._cur && this._cur.remove(); this._io && this._io.disconnect(); this._cio && this._cio.disconnect();
+    document.body.style.overflow = '';
+  }
+  setupCursor() {
+    if (!matchMedia('(pointer: fine)').matches) return;
+    let x = -100, y = -100, cx = -100, cy = -100, mag = null;
+    const c = document.createElement('div');
+    c.style.cssText = 'position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid ' + NAVY + ';display:grid;place-items:center;font:500 11px Lexend,sans-serif;letter-spacing:0.04em;color:#fff;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .2s';
+    document.body.appendChild(c); this._cur = c;
+    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; this._curRaf = requestAnimationFrame(loop); };
+    loop();
+    this._mm = (e) => {
+      x = e.clientX; y = e.clientY;
+      const t = e.target && e.target.closest ? e.target : null;
+      c.style.opacity = this.state.view === 'site' ? '1' : '0';
+      const lab = t && t.closest('[data-cursor]'); const txt = lab ? lab.getAttribute('data-cursor') : '';
+      if (txt !== this._curTxt) {
+        this._curTxt = txt; c.textContent = txt;
+        Object.assign(c.style, txt ? { width: '68px', height: '68px', margin: '-34px 0 0 -34px', background: TEAL, borderColor: TEAL } : { width: '30px', height: '30px', margin: '-15px 0 0 -15px', background: 'transparent', borderColor: NAVY });
+      }
+      const m = t && t.closest('[data-magnetic]');
+      if (mag && mag !== m) { mag.style.transform = ''; mag = null; }
+      if (m) { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(x - r.left - r.width / 2) * 0.18}px,${(y - r.top - r.height / 2) * 0.25}px)`; mag = m; }
+    };
+    window.addEventListener('mousemove', this._mm, { passive: true });
+  }
+  setupReveal() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const show = (el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.dataset.rv = 'done'; };
+    if (!this._io) this._io = new IntersectionObserver((ents) => ents.forEach((en) => { if (!en.isIntersecting) return; show(en.target); this._io.unobserve(en.target); }), { rootMargin: '0px 0px -6% 0px' });
+    setTimeout(() => document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.dataset.rv === 'done') return;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0 && !el.dataset.rv) { el.dataset.rv = '1'; return; }
+      if (!el.dataset.rv) {
+        el.dataset.rv = '1';
+        const d = +(el.getAttribute('data-delay') || 0);
+        el.style.opacity = '0'; el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity .8s cubic-bezier(.2,.7,.2,1) ${d}ms, transform .8s cubic-bezier(.2,.7,.2,1) ${d}ms, box-shadow .35s ease`;
+      }
+      this._io.observe(el);
+    }), 30);
+    clearTimeout(this._rvSafe);
+    this._rvSafe = setTimeout(() => document.querySelectorAll('[data-reveal]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) show(el); }), 1500);
+  }
+  setupCount() {
+    setTimeout(() => {
+      const el = this.countRef.current; if (!el) return;
+      this._cio && this._cio.disconnect();
+      this._cio = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return; this._cio.disconnect();
+        const t0 = performance.now(), dur = 1600, to = 3660;
+        const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) this._cntRaf = requestAnimationFrame(step); };
+        this._cntRaf = requestAnimationFrame(step);
+      });
+      this._cio.observe(el);
+    }, 60);
+  }
+  onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (this.progRef.current) this.progRef.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    const h = this.heroImgRef.current;
+    if (h && scrollY < innerHeight * 1.2) h.style.transform = `translate3d(0,${scrollY * 0.08}px,0)`;
+  }
+  startDots() {
+    const pts = []; let W = 0, H = 0, mx = -999, my = -999, cvRef = null;
+    const build = (cv) => {
+      const r = cv.getBoundingClientRect(); W = r.width; H = r.height; const dpr = Math.min(devicePixelRatio, 2);
+      cv.width = W * dpr; cv.height = H * dpr; cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts.length = 0; const gap = 20;
+      for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) pts.push({ hx: x, hy: y, x, y, vx: 0, vy: 0 });
+      cvRef = cv;
+      const host = cv.parentElement;
+      host.onmousemove = (e) => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; };
+      host.onmouseleave = () => { mx = my = -999; };
+    };
+    const loop = () => {
+      this._dotRaf = requestAnimationFrame(loop);
+      const cv = this.dotRef.current; if (!cv) { cvRef = null; return; }
+      const b = cv.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight || !b.width) return;
+      if (cv !== cvRef || Math.abs(b.width - W) > 1 || Math.abs(b.height - H) > 1) build(cv);
+      const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < 7000) { const f = (7000 - d2) / 7000 * 2, d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06; p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
+        const disp = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 20);
+        ctx.fillStyle = disp > 0.15 ? `rgba(60,194,154,${0.4 + disp * 0.5})` : 'rgba(13,21,44,0.08)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.3 + disp * 1.8, 0, 6.283); ctx.fill();
+      }
+    };
+    loop();
+  }
+  onKey(e) {
+    const s = this.state;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.setState({ palette: !s.palette, palQ: '', palIdx: 0 }); return; }
+    if (e.key === 'Escape') { this.setState({ palette: false, caseIdx: null, side: null, svcMenu: false, menu: false, newOpen: false }); return; }
+    if (!s.palette) return;
+    const items = this.palList();
+    if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ palIdx: Math.min(items.length - 1, s.palIdx + 1) }); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ palIdx: Math.max(0, s.palIdx - 1) }); }
+    if (e.key === 'Enter' && items[s.palIdx]) { e.preventDefault(); items[s.palIdx].run(); }
+  }
+  toSiteThen(fn) { this.setState({ palette: false }); if (this.state.view !== 'site') this.setView('site'); setTimeout(fn, 80); }
+  palList() {
+    const all = [
+      ...[['services', 'Services'], ['portfolio', 'Portfolio'], ['products', 'Plugins'], ['process', 'How I build'], ['blog', 'Blog'], ['contact', 'Contact']].map(([id, l]) => ({ label: l, kind: 'Section', icon: IC('hash'), run: () => this.toSiteThen(() => this.scrollToId(id)) })),
+      ...WORK.map((w) => ({ label: w.n, kind: w.ind, icon: IC('image'), run: () => this.toSiteThen(() => this.setState({ caseIdx: w.idx })) })),
+      ...PLUGINS.map((p, i) => ({ label: p.name, kind: 'Plugin', icon: IC(p.icon), run: () => this.toSiteThen(() => this.setState({ prodIdx: i, side: 'prod', dtab: 'Overview' })) })),
+      ...SERVICES.map((sv) => ({ label: sv.t, kind: 'Service', icon: IC('briefcase'), run: () => this.toSiteThen(() => this.setState({ svcIdx: sv.i, side: 'svc' })) })),
+      { label: 'Open dashboard', kind: 'Action', icon: IC('layout-dashboard'), run: () => { this.setState({ palette: false }); this.setView('admin'); } },
+    ];
+    const q = this.state.palQ.trim().toLowerCase();
+    return (q ? all.filter((a) => (a.label + ' ' + a.kind).toLowerCase().includes(q)) : all).slice(0, 12);
+  }
+  scrollToId(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: 'smooth' }); }
+  go(id) { return (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ menu: false, svcMenu: false, side: null }); this.scrollToId(id); }; }
+  setView(v) { this.setState({ view: v, menu: false, svcMenu: false, caseIdx: null, side: null }); try { localStorage.setItem('me_v3_view', v); } catch (e) {} window.scrollTo(0, 0); }
+  toastMsg(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: null }), 2600); }
+  setField(k) { return (e) => { const v = e.target.value; this.setState((s) => ({ form: { ...s.form, [k]: v }, errors: { ...s.errors, [k]: '' } })); }; }
+  nextStep() {
+    const s = this.state, f = s.form;
+    if (s.step === 0) { if (!f.service) return this.setState({ stepError: 'Please choose a service to continue.' }); return this.setState({ step: 1, stepError: '' }); }
+    if (s.step === 1) { if (!f.budget || !f.timeline) return this.setState({ stepError: 'Please choose a budget and a timeline.' }); return this.setState({ step: 2, stepError: '' }); }
+    const e = {};
+    if (!f.name.trim()) e.name = 'Please enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Please enter a valid email.';
+    if (f.message.trim().length < 20) e.message = 'A sentence or two (20+ characters) helps.';
+    if (Object.keys(e).length) return this.setState({ errors: e });
+    this.setState({ sending: true });
+    setTimeout(() => this.setState({ sending: false, sent: true }), 1300);
+  }
+  sync(key) {
+    if (this.state.syncing[key]) return;
+    this.setState((s) => ({ syncing: { ...s.syncing, [key]: true } }));
+    setTimeout(() => {
+      const it = this.state.integrations.find((i) => i.key === key);
+      this.setState((s) => ({ syncing: { ...s.syncing, [key]: false }, integrations: s.integrations.map((i) => i.key === key ? { ...i, last: 'just now' } : i),
+        history: [{ id: Date.now(), job: it.name + ' · manual sync', ok: true, items: 'Up to date', time: 'Just now' }, ...s.history].slice(0, 8) }));
+      this.toastMsg(it.name + ' synced');
+    }, 1500);
+  }
+
+  renderVals() {
+    const s = this.state, narrow = s.narrow;
+    const chip = (on) => ({ bg: on ? NAVY : 'transparent', fg: on ? '#FFFFFF' : NAVY, bd: on ? NAVY : 'rgba(13,21,44,0.18)' });
+    const navDef = [['top', 'Home', '#top'], ['about', 'About', 'About.dc.html'], ['services', 'Services', 'Services.dc.html'], ['work', 'Work', 'Work.dc.html'], ['products', 'Products', 'Products.dc.html'], ['engineering', 'Engineering', 'Engineering.dc.html'], ['insights', 'Insights', 'Insights.dc.html'], ['contact', 'Contact', 'Contact.dc.html']];
+    const navItems = navDef.map(([id, label, href]) => {
+      const hasMenu = label === 'Services', open = hasMenu && s.svcMenu;
+      return { id, label, hasMenu, menuOpen: open, rot: open ? '180deg' : '0deg', color: label === 'Home' ? TEAL : NAVY,
+        href, go: id === 'top' ? this.go('top') : undefined,
+        enter: hasMenu ? () => { clearTimeout(this._mt); this.setState({ svcMenu: true }); } : () => {},
+        leave: hasMenu ? () => { this._mt = setTimeout(() => this.setState({ svcMenu: false }), 160); } : () => {} };
+    });
+    const mobileLinks = navDef.map(([id, label, href], i) => ({ id, label, href, delay: (i * 50) + 'ms', go: id === 'top' ? this.go('top') : undefined }));
+    const openSvc = (i) => (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ svcIdx: i, side: 'svc', svcMenu: false }); };
+    const SVC_SLUGS = ['website-design', 'seo', 'google-business-profile', 'social-media-marketing', 'website-maintenance', 'digital-marketing', 'graphic-design', 'ecommerce'];
+    const services = SERVICES.map((x) => ({ ...x, href: 'Service.dc.html?s=' + SVC_SLUGS[x.i], delay: String((x.i % 4) * 80), open: (e) => { e && e.preventDefault && e.preventDefault(); location.href = 'Service.dc.html?s=' + SVC_SLUGS[x.i]; } }));
+    const works = WORK.filter((w) => s.filter === 'All' || w.cat === s.filter).map((w, k) => ({ ...w, delay: (k % 3) * 70 + 'ms', open: () => { location.href = 'Work.dc.html?p=' + w.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + (w.cat === 'Concepts' ? '-concept' : ''); } }));
+    const cs = s.caseIdx != null ? WORK[s.caseIdx] : WORK[0];
+    const pb = PLUGINS[s.prodIdx];
+    const prod = { ...pb, icon: IC(pb.icon), photo: PHOTO(['1486312338219-ce68d2c6f44d', '1432888498266-38ffec3eaf0a', '1563986768609-322da13575f3', '1556761175-5973dc0f32e7'][s.prodIdx]), photoAlt: ['Writer drafting content on a laptop', 'Laptop and notes for SEO work', 'Padlock on a laptop keyboard representing website security', 'Business team reviewing leads together'][s.prodIdx], url: 'https://wordpress.org/plugins/search/' + encodeURIComponent(pb.name) + '/' };
+    const layer = { ...LAYERS[s.layerIdx], n: s.layerIdx + 1 };
+    const f = s.form, er = s.errors, bd = (k) => er[k] ? '#B3261E' : 'rgba(13,21,44,0.14)';
+    const pick = (k, v) => () => this.setState((st) => ({ form: { ...st.form, [k]: v }, stepError: '' }));
+    const chipSet = (k, list) => list.map((l) => ({ label: l, ...chip(f[k] === l), pick: pick(k, l) }));
+    const vmax = Math.max(...VISITS);
+    const q = s.q.trim().toLowerCase();
+    const cards = s.rows.filter((r) => (s.statusF === 'All' || r.status === s.statusF) && (!q || (r.n + r.ind).toLowerCase().includes(q)));
+    const hr = new Date().getHours();
+    const palItems = this.palList().map((p, i) => ({ ...p, bg: i === s.palIdx ? SAND : 'transparent', hover: () => this.setState({ palIdx: i }) }));
+    const unread = s.inquiries.filter((x) => !x.read).length;
+    const svcSel = SERVICES[s.svcIdx];
+
+    return {
+      isSite: s.view === 'site', isAdmin: s.view === 'admin', narrow, wide: !narrow,
+      progRef: this.progRef, clockRef: this.clockRef, countRef: this.countRef, heroImgRef: this.heroImgRef, dotRef: this.dotRef, palInputRef: this.palInputRef,
+      goTop: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ menu: false }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goContact: this.go('contact'), navItems, mobileLinks,
+      toggleMenu: () => this.setState({ menu: !s.menu }), menuVisible: narrow && s.menu, menuIcon: s.menu ? '✕' : '☰',
+      downloadCV: () => this.toastMsg('Add your CV (PDF) to enable this download'),
+      clientX: -((s.clientIdx || 0) * 3 * 220) + 'px', clientPause: () => { this._clientHold = true; }, clientResume: () => { this._clientHold = false; },
+      clientDots: Array.from({ length: 9 }, (_, i) => { const on = (s.clientIdx || 0) === i; return { on, label: 'Logos page ' + (i + 1), w: on ? '34px' : '10px', bg: on ? '#3CC29A' : '#FFFFFF', pick: () => this.setState({ clientIdx: i }) }; }),
+      clients: (() => { const L = ['brazos-smiles','lifetime-primary-care','lpma','premier-oncology','care-plus-emergency-room','emergency-dentist','pediatric-pod','pediatric-clinic','appna','aggiesafety','diva','lone-star-heat-and-ac','advanced-cardiology','lifesavers-emergency-room','texas-primary','surgical','pearland-healthcare','katy-medi-spa','katy-woman-pelvic-health','pimah','care-prime','auspicious-lab','big-country-welding','1st-choice-cdl','scw','logo-in-hours'].map((n) => 'assets/clients/' + n + '.jpg'); return [...L, ...L]; })(),
+      services, servicesShort: services.slice(0, 5),
+      filters: CATS.map((c) => ({ label: c, count: c === 'All' ? WORK.length : WORK.filter((w) => w.cat === c).length, ...chip(s.filter === c), pick: () => this.setState({ filter: c }) })),
+      works,
+      plugins: PLUGINS.map((p, i) => { const on = i === s.prodIdx; return { ...p, on, icon: IC(p.icon), rot: on ? '45deg' : '0deg', tileBg: on ? TEAL : CREAM, iconFilter: on ? 'invert(1)' : 'none', url: 'https://wordpress.org/plugins/search/' + encodeURIComponent(p.name) + '/', pick: () => this.setState({ prodIdx: i }), view: () => { this.setView('site'); this.setState({ prodIdx: i }); setTimeout(() => this.scrollToId('products'), 120); } }; }),
+      prod, openProduct: () => this.setState({ side: 'prod', dtab: 'Overview' }),
+      sideOpen: !!s.side, sideIsSvc: s.side === 'svc', sideIsProd: s.side === 'prod', closeSide: () => this.setState({ side: null }),
+      svc: svcSel, requestSvc: () => { const map = ['Website', 'SEO & GBP', 'SEO & GBP', 'Not sure yet', 'Website', 'Not sure yet', 'Not sure yet', 'Website']; this.setState((st) => ({ side: null, form: { ...st.form, service: map[st.svcIdx] }, step: 1, stepError: '' })); setTimeout(() => this.scrollToId('contact'), 120); },
+      drawerTabs: ['Overview', 'Install', 'Changelog'].map((t) => ({ label: t, bd: s.dtab === t ? TEAL : 'transparent', fg: s.dtab === t ? NAVY : '#5E6275', pick: () => this.setState({ dtab: t }) })),
+      dtOverview: s.dtab === 'Overview', dtInstall: s.dtab === 'Install', dtChangelog: s.dtab === 'Changelog',
+      installSteps: ['In WordPress, go to Plugins → Add New.', 'Search for "' + prod.name + '".', 'Click Install Now, then Activate.', 'Open the plugin settings from the admin menu.'].map((t, i) => ({ n: i + 1, t })),
+      layers: LAYERS.map((l, i) => { const on = i === s.layerIdx; return { ...l, n: i + 1, icon: IC(l.icon), bd: on ? TEAL : 'rgba(13,21,44,0.1)', bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 10px 30px -12px rgba(13,21,44,0.15)' : 'none', iconBg: on ? TEAL : SAND, iconFilter: on ? 'invert(1)' : 'none', pick: () => this.setState({ layerIdx: i, copied: false }) }; }),
+      layer, copyLabel: s.copied ? 'Copied' : 'Copy',
+      copyCode: () => { try { navigator.clipboard.writeText(layer.code); } catch (e) {} this.setState({ copied: true }); },
+      blog: BLOG.map(([t, meta, d, i], k) => ({ t, meta, d, img: ['assets/blog/affordable-web-design.png', 'assets/illustrations/ads.webp', 'assets/illustrations/seo.webp'][i - 1], delay: String(k * 90), open: () => { location.href = 'Insights.dc.html?a=' + ['affordable-web-design-bangladesh-usa', 'digital-marketing-for-local-business', 'what-complete-seo-strategy-includes'][k]; } })),
+
+      notSent: !s.sent, sent: s.sent, sending: s.sending, step0: s.step === 0, step1: s.step === 1, step2: s.step === 2,
+      stepNum: s.step + 1, stepTitle: ['What do you need?', 'Budget & timing', 'About you'][s.step],
+      stepDots: [0, 1, 2].map((i) => ({ w: i === s.step ? '26px' : '10px', bg: i <= s.step ? TEAL : 'rgba(13,21,44,0.15)' })),
+      serviceChoices: [['Website', 'monitor-smartphone'], ['WordPress plugin', 'plug'], ['AI tool', 'sparkles'], ['SaaS product', 'boxes'], ['SEO & GBP', 'search-check'], ['Not sure yet', 'message-circle']].map(([l, i]) => { const on = f.service === l; return { label: l, icon: IC(i), bd: on ? TEAL : 'rgba(13,21,44,0.12)', bg: on ? 'rgba(23,137,106,0.06)' : 'transparent', pick: pick('service', l) }; }),
+      budgetChips: chipSet('budget', ['Under $1k', '$1k – $5k', '$5k – $15k', '$15k+']),
+      timelineChips: chipSet('timeline', ['ASAP', '1–3 months', '3–6 months', 'Flexible']),
+      form: f, err: { name: er.name || '', email: er.email || '', message: er.message || '', nameBd: bd('name'), emailBd: bd('email'), messageBd: bd('message') },
+      onName: this.setField('name'), onEmail: this.setField('email'), onMessage: this.setField('message'),
+      stepError: s.stepError, backOpacity: s.step === 0 ? 0.35 : 1,
+      prevStep: () => this.setState({ step: Math.max(0, s.step - 1), stepError: '' }),
+      nextStep: () => this.nextStep(), nextLabel: s.sending ? 'SENDING…' : s.step === 2 ? 'SEND INQUIRY' : 'CONTINUE →',
+      resetForm: () => this.setState({ sent: false, step: 0, form: blank(), errors: {} }),
+
+      caseOpen: s.caseIdx != null, cs,
+      caseSections: [['Background', 'book-open', 'Who the client is and what they needed.'], ['Problem', 'circle-alert', "What wasn't working before the project."], ['Approach', 'route', 'Design, build and SEO decisions made.'], ['Outcome', 'trending-up', 'Only verified results — leave blank if unknown.']].map(([t, i, hint]) => ({ t, icon: IC(i), hint })),
+      closeCase: () => this.setState({ caseIdx: null }), nextCase: () => this.setState({ caseIdx: (s.caseIdx + 1) % WORK.length }),
+      stop: (e) => e.stopPropagation(),
+
+      toSite: () => this.setView('site'), toAdmin: (e) => { e && e.preventDefault && e.preventDefault(); location.href = 'Admin.dc.html'; },
+      swSiteBg: s.view === 'site' ? NAVY : 'transparent', swSiteFg: s.view === 'site' ? '#FFFFFF' : NAVY,
+      swAdminBg: s.view === 'admin' ? NAVY : 'transparent', swAdminFg: s.view === 'admin' ? '#FFFFFF' : NAVY,
+      paletteOpen: s.palette, openPalette: () => this.setState({ palette: true, palQ: '', palIdx: 0 }), closePalette: () => this.setState({ palette: false }),
+      palQ: s.palQ, onPalQ: (e) => this.setState({ palQ: e.target.value, palIdx: 0 }), palItems, palEmpty: palItems.length === 0,
+
+      adminTabs: [['Home', 'house'], ['Projects', 'images'], ['Products', 'package'], ['Sync', 'refresh-cw']].map(([t, i]) => ({ label: t, icon: IC(i), bg: s.tab === t ? '#FFFFFF' : 'transparent', sh: s.tab === t ? '0 2px 8px -2px rgba(13,21,44,0.18)' : 'none', pick: () => this.setState({ tab: t }) })),
+      tabHome: s.tab === 'Home', tabProjects: s.tab === 'Projects', tabProducts: s.tab === 'Products', tabSync: s.tab === 'Sync',
+      greeting: hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening',
+      quickActions: [
+        ['New project', 'plus', () => this.setState({ tab: 'Projects', newOpen: true, npErr: '' }), true],
+        ['Upload screenshots', 'image-plus', () => this.setState({ tab: 'Projects' })],
+        ['Sync GitHub', 'github', () => this.sync('github')],
+        ['Sync WordPress.org', 'globe', () => this.sync('wporg')],
+        ['Edit homepage', 'layout-template', () => this.setView('site')],
+        ['Search everything', 'search', () => this.setState({ palette: true, palQ: '', palIdx: 0 })],
+      ].map(([label, i, run, primary]) => ({ label, icon: IC(i), run, bg: primary ? TEAL : '#FFFFFF', fg: primary ? '#FFFFFF' : NAVY, iconBg: primary ? 'rgba(255,255,255,0.18)' : SAND, filter: primary ? 'invert(1)' : 'none' })),
+      reviews: s.reviews.map((r) => ({ ...r, icon: IC(r.icon),
+        approve: () => { this.setState((st) => ({ reviews: st.reviews.filter((x) => x.id !== r.id) })); this.toastMsg('Approved and published'); },
+        dismiss: () => { this.setState((st) => ({ reviews: st.reviews.filter((x) => x.id !== r.id) })); this.toastMsg('Dismissed'); } })),
+      reviewCount: s.reviews.length, noReviews: s.reviews.length === 0,
+      inquiries: s.inquiries.map((x) => ({ ...x, ini: x.name.split(' ').map((w) => w[0]).join(''), fw: x.read ? 400 : 600, dot: x.read ? 'transparent' : TEAL, avBg: x.read ? SAND : TEAL, avFg: x.read ? NAVY : '#FFFFFF', toggle: () => this.setState((st) => ({ inquiries: st.inquiries.map((y) => y.id === x.id ? { ...y, read: !y.read } : y) })) })),
+      unreadLabel: unread ? unread + ' unread' : 'All read',
+      projectCount: s.rows.length, thumbStack: s.rows.filter((r) => r.img).slice(0, 4).map((r) => r.img),
+      goProjectsTab: () => this.setState({ tab: 'Projects' }), goProductsTab: () => this.setState({ tab: 'Products' }),
+      bars: VISITS.map((v, i) => ({ h: Math.round(v / vmax * 100) + '%', bg: s.hover === i ? TEAL : '#E3E5EC', hover: () => this.setState({ hover: i }) })),
+      clearHover: () => this.setState({ hover: null }),
+      visitTotal: s.hover == null ? VISITS.reduce((a, b) => a + b, 0) : VISITS[s.hover], visitLabel: s.hover == null ? 'demo' : 'day ' + (s.hover + 1),
+      integrations: s.integrations.map((i) => ({ ...i, icon: IC(i.icon), dot: TEAL, btn: s.syncing[i.key] ? 'Syncing' : 'Sync', anim: s.syncing[i.key] ? 'spin .8s linear infinite' : 'none', sync: () => this.sync(i.key) })),
+      syncWp: () => this.sync('wporg'), wpAnim: s.syncing.wporg ? 'spin .8s linear infinite' : 'none',
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      statusTabs: ['All', 'Published', 'Draft'].map((t) => ({ label: t, count: t === 'All' ? s.rows.length : s.rows.filter((r) => r.status === t).length, ...chip(s.statusF === t), pick: () => this.setState({ statusF: t }) })),
+      projectCards: cards.map((r) => ({ ...r, hasImg: !!r.img, noImg: !r.img,
+        starBg: r.feat ? TEAL : 'rgba(255,255,255,0.92)', starFilter: r.feat ? 'invert(1)' : 'none',
+        stBg: r.status === 'Published' ? 'rgba(23,137,106,0.12)' : SAND, stFg: r.status === 'Published' ? TEAL : '#4A4F63',
+        toggleFeat: () => { this.setState((st) => ({ rows: st.rows.map((x) => x.id === r.id ? { ...x, feat: !x.feat } : x) })); this.toastMsg(r.feat ? 'Removed from featured' : 'Featured on homepage'); },
+        toggleStatus: () => { this.setState((st) => ({ rows: st.rows.map((x) => x.id === r.id ? { ...x, status: x.status === 'Published' ? 'Draft' : 'Published' } : x) })); this.toastMsg(r.status === 'Published' ? 'Moved to drafts' : 'Published'); },
+        remove: () => { this.setState((st) => ({ rows: st.rows.filter((x) => x.id !== r.id) })); this.toastMsg('Deleted ' + r.n); } })),
+      noCards: cards.length === 0,
+      schedules: s.schedules.map((x) => ({ ...x, icon: IC(x.icon), swBg: x.on ? TEAL : '#E3E5EC', swJ: x.on ? 'flex-end' : 'flex-start', toggle: () => this.setState((st) => ({ schedules: st.schedules.map((y) => y.id === x.id ? { ...y, on: !y.on } : y) })) })),
+      history: s.history.map((h) => ({ ...h, failed: !h.ok, bg: h.ok ? 'rgba(23,137,106,0.14)' : 'rgba(179,38,30,0.12)', icon: IC(h.ok ? 'check' : 'triangle-alert'),
+        retry: () => { this.setState((st) => ({ history: st.history.map((x) => x.id === h.id ? { ...x, ok: true, items: 'Retried · up to date', time: 'Just now' } : x) })); this.toastMsg('Job retried'); } })),
+      newOpen: s.newOpen, openNew: () => this.setState({ newOpen: true, npErr: '' }), closeNew: () => this.setState({ newOpen: false }),
+      np: s.np, npErr: s.npErr, npBd: s.npErr ? '#B3261E' : 'rgba(13,21,44,0.14)',
+      onNpName: (e) => this.setState({ np: { ...s.np, n: e.target.value }, npErr: '' }),
+      onNpInd: (e) => this.setState({ np: { ...s.np, ind: e.target.value } }),
+      createProject: () => {
+        if (!s.np.n.trim()) return this.setState({ npErr: 'Name is required.' });
+        this.setState((st) => ({ rows: [{ id: Date.now(), n: st.np.n, ind: st.np.ind || '—', img: null, status: 'Draft', feat: false }, ...st.rows], newOpen: false, statusF: 'All', np: { n: '', ind: '' } }));
+        this.toastMsg('Saved as draft — add a screenshot');
+      },
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1913 @@
+{
+ "ARTICLES": [
+  {
+   "slug": "affordable-web-design-bangladesh-usa",
+   "t": "Affordable Web Design for Small Businesses in Bangladesh & the USA",
+   "cat": "Web Design",
+   "img": "assets/blog/affordable-web-design.png",
+   "date": "2026-03-12",
+   "updated": "2026-11-02",
+   "ex": "What \"affordable\" should mean in web design, what a small business site really needs, and how to avoid paying twice.",
+   "blocks": [
+    [
+     "p",
+     "Affordable web design does not mean the cheapest quote. It means paying a fair price for a website that does its job — explaining your business, earning trust and bringing in enquiries — without paying again a year later to fix it."
+    ],
+    [
+     "h2",
+     "What a small business website actually needs"
+    ],
+    [
+     "p",
+     "Most small business websites need fewer pages than people expect, but each page needs to be clear. A typical structure includes a home page, one page per main service, an about page, a contact page and, where useful, a simple article section."
+    ],
+    [
+     "ul",
+     [
+      "A clear headline that says what you do and where",
+      "Service pages that answer common customer questions",
+      "Visible phone number, booking or contact form on every page",
+      "Fast loading on mobile networks",
+      "Basic SEO: titles, descriptions, headings and structured data"
+     ]
+    ],
+    [
+     "h2",
+     "Where costs usually go wrong"
+    ],
+    [
+     "p",
+     "The most expensive websites are often the ones that had to be rebuilt. Common causes are page builders used without structure, too many plugins, no mobile testing and no thought for SEO. Fixing these later costs more than doing them correctly the first time."
+    ],
+    [
+     "tip",
+     "Ask any developer how you will update the site yourself after launch. If the answer is unclear, budget for future changes."
+    ],
+    [
+     "h2",
+     "Working across Bangladesh and the USA"
+    ],
+    [
+     "p",
+     "Remote collaboration lets businesses in the USA work with experienced developers in Bangladesh at a reasonable cost. Time zones can be an advantage: work continues overnight, and clear written communication keeps everyone aligned."
+    ],
+    [
+     "h2",
+     "How to compare quotes"
+    ],
+    [
+     "ul",
+     [
+      "Is SEO setup included, and what exactly does it cover?",
+      "Who writes the content, and who owns it?",
+      "Which plugins are used, and are they maintained?",
+      "Is training or a handover video included?",
+      "What does ongoing maintenance cost?"
+     ]
+    ],
+    [
+     "faq",
+     [
+      [
+       "How much does a small business website cost?",
+       "It depends on the number of pages, features and content support needed. A fixed quote after a short discovery call is more reliable than a generic price list."
+      ],
+      [
+       "How long does a website take to build?",
+       "A typical small business site takes several weeks from structure to launch, depending on content readiness and revisions."
+      ],
+      [
+       "Can I update the website myself?",
+       "Yes. Sites built in WordPress with Elementor or Divi can be edited by your team after a short training session."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "digital-marketing-for-local-business",
+   "t": "How Digital Marketing Helps Local Businesses Grow",
+   "cat": "Digital Marketing",
+   "img": "assets/illustrations/ads.webp",
+   "date": "2026-04-20",
+   "updated": "2026-10-18",
+   "ex": "A practical overview of the digital channels that bring local customers — and the order to set them up in.",
+   "blocks": [
+    [
+     "p",
+     "Local businesses do not need to be everywhere online. They need to be clearly visible in the few places where nearby customers look, and they need to measure what works."
+    ],
+    [
+     "h2",
+     "Start with measurement"
+    ],
+    [
+     "p",
+     "Before spending on campaigns, set up analytics and conversion tracking. Know how many calls, form submissions and bookings your website produces each month. Without this baseline, every marketing decision is a guess."
+    ],
+    [
+     "h2",
+     "The local marketing stack"
+    ],
+    [
+     "ul",
+     [
+      "Website with clear service and location pages",
+      "Google Business Profile, fully completed and active",
+      "Consistent business details across directories",
+      "A simple, honest review request process",
+      "Email updates to past customers",
+      "Paid search for high-intent keywords, when the budget allows"
+     ]
+    ],
+    [
+     "h2",
+     "Content that earns trust"
+    ],
+    [
+     "p",
+     "Short, useful articles that answer real customer questions help search engines and AI search tools understand your expertise. A dental clinic, for example, might explain what to do in a dental emergency or how a first visit works."
+    ],
+    [
+     "tip",
+     "Write the answers you already give on the phone every week. Those are the questions people are searching for."
+    ],
+    [
+     "faq",
+     [
+      [
+       "Which channel should a local business start with?",
+       "Usually the website and Google Business Profile, because they support every other channel."
+      ],
+      [
+       "Is social media necessary?",
+       "It helps with awareness and trust, but it works best when it points people back to your website."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "what-complete-seo-strategy-includes",
+   "t": "SEO Services Explained: What a Complete SEO Strategy Includes",
+   "cat": "SEO",
+   "img": "assets/illustrations/seo.webp",
+   "date": "2026-05-28",
+   "updated": "2026-11-20",
+   "ex": "Technical SEO, content, local signals and structured data — what each part does and why they work together.",
+   "blocks": [
+    [
+     "p",
+     "Search engine optimization covers several connected areas. Improving only one — for example, adding keywords — rarely produces lasting results. A complete strategy covers technical health, content, authority and local signals."
+    ],
+    [
+     "h2",
+     "1. Technical SEO"
+    ],
+    [
+     "p",
+     "Technical SEO makes sure search engines can crawl, render and index your pages. It includes site speed, mobile usability, XML sitemaps, robots.txt, canonical URLs, redirects and fixing broken links."
+    ],
+    [
+     "h2",
+     "2. On-page content"
+    ],
+    [
+     "p",
+     "Each important page should target a clear topic, use one descriptive H1, organize information with H2 and H3 headings, and answer the questions people actually ask. Titles and meta descriptions should be unique and accurate."
+    ],
+    [
+     "h2",
+     "3. Structured data"
+    ],
+    [
+     "p",
+     "Schema markup describes your business, services, articles and products in a format search engines understand. It should always match visible page content."
+    ],
+    [
+     "ul",
+     [
+      "LocalBusiness or a more specific type",
+      "Service",
+      "Article",
+      "FAQPage where appropriate",
+      "BreadcrumbList"
+     ]
+    ],
+    [
+     "h2",
+     "4. Local and entity signals"
+    ],
+    [
+     "p",
+     "Consistent business information across your website, Google Business Profile and directories helps search engines — and AI search tools — connect everything to the same entity."
+    ],
+    [
+     "h2",
+     "5. Measurement"
+    ],
+    [
+     "p",
+     "Google Search Console and Bing Webmaster Tools show which queries bring impressions and clicks, which pages are indexed and where errors appear."
+    ],
+    [
+     "faq",
+     [
+      [
+       "How long does SEO take to show results?",
+       "Technical fixes can help quickly, but meaningful ranking changes usually take months of consistent work."
+      ],
+      [
+       "Can anyone guarantee first place on Google?",
+       "No. Rankings depend on many factors outside any single provider's control. Be cautious of guarantees."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "optimizing-wordpress-for-ai-search",
+   "t": "Optimizing a WordPress Site for AI Search",
+   "cat": "SEO",
+   "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=75&auto=format&fit=crop",
+   "date": "2026-09-15",
+   "updated": "2026-12-01",
+   "ex": "What AI-assisted search tools need from a website: clear entities, crawlable content, structured data and trustworthy information.",
+   "blocks": [
+    [
+     "p",
+     "AI-assisted search tools summarize information from many sources. They are more likely to represent your business accurately when your website is clear, consistent and easy to crawl. There is no special trick that guarantees inclusion — the fundamentals matter most."
+    ],
+    [
+     "h2",
+     "Be a clear entity"
+    ],
+    [
+     "p",
+     "Use the same business or personal name, description, location and contact details everywhere. An About page that states who you are, what you do and where you work helps both search engines and AI systems."
+    ],
+    [
+     "h2",
+     "Write answerable content"
+    ],
+    [
+     "ul",
+     [
+      "Use question-style headings where natural",
+      "Answer directly in the first sentence, then add detail",
+      "Include dates, authors and update information",
+      "Cite sources where you reference facts"
+     ]
+    ],
+    [
+     "h2",
+     "Keep content crawlable"
+    ],
+    [
+     "p",
+     "Important content should be in the HTML, not only inside images, scripts or tabs that require interaction. Server-side rendering or prerendering helps."
+    ],
+    [
+     "h2",
+     "Structured data and llms.txt"
+    ],
+    [
+     "p",
+     "Accurate JSON-LD describes people, organizations, services and articles. An llms.txt file can act as an optional guide to your most important pages, but it is not a ranking guarantee."
+    ],
+    [
+     "tip",
+     "Check your robots.txt to decide which AI crawlers you allow. It is a business decision, not only a technical one."
+    ],
+    [
+     "faq",
+     [
+      [
+       "Does llms.txt improve rankings?",
+       "There is no evidence that it guarantees rankings. Treat it as an optional discovery aid."
+      ],
+      [
+       "Is AI search optimization different from SEO?",
+       "It builds on the same foundations: clarity, accuracy, structure and trust."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "publishing-plugin-on-wordpress-org",
+   "t": "Publishing a Plugin on WordPress.org: What the Review Taught Me",
+   "cat": "Development",
+   "img": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1400&q=75&auto=format&fit=crop",
+   "date": "2026-07-02",
+   "updated": "2026-10-05",
+   "ex": "Notes on preparing a plugin for the official WordPress.org directory — security, naming, readme files and review feedback.",
+   "blocks": [
+    [
+     "p",
+     "Getting a plugin approved on WordPress.org is a useful discipline. The review process checks code quality, security and guideline compliance, and it pushes you to write software that other people can safely install."
+    ],
+    [
+     "h2",
+     "Security basics reviewers look for"
+    ],
+    [
+     "ul",
+     [
+      "Sanitize every input and escape every output",
+      "Use nonces and capability checks for actions",
+      "Never call remote code or include external scripts unnecessarily",
+      "Prefix functions, classes and options to avoid conflicts"
+     ]
+    ],
+    [
+     "h2",
+     "Naming and the readme"
+    ],
+    [
+     "p",
+     "A clear name, a precise short description and a complete readme.txt — with installation steps, FAQ and changelog — make the plugin easier to review and easier for users to trust."
+    ],
+    [
+     "h2",
+     "Handling feedback"
+    ],
+    [
+     "p",
+     "Review feedback is specific and practical. Fixing each point carefully, and explaining changes clearly, keeps the process moving."
+    ],
+    [
+     "p",
+     "Four plugins — FusionWrite AI, Mass Meta Creator AI, Nexcode Shield and Nexus Lead Suite — went through this process."
+    ]
+   ]
+  },
+  {
+   "slug": "google-business-profile-checklist-clinics",
+   "t": "Google Business Profile Checklist for Clinics",
+   "cat": "Local SEO",
+   "img": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?w=1400&q=75&auto=format&fit=crop",
+   "date": "2026-08-10",
+   "updated": "2026-11-11",
+   "ex": "A step-by-step checklist for medical and dental clinics setting up or cleaning up their Google Business Profile.",
+   "blocks": [
+    [
+     "p",
+     "For clinics, the Google Business Profile is often the first thing patients see. A complete, accurate profile builds trust before anyone visits your website."
+    ],
+    [
+     "h2",
+     "Checklist"
+    ],
+    [
+     "ul",
+     [
+      "Verify ownership of the profile",
+      "Choose the most specific primary category",
+      "Add secondary categories only if accurate",
+      "List services with short descriptions",
+      "Set regular and holiday hours",
+      "Upload real photos of the clinic and team",
+      "Link to the correct website page and booking URL",
+      "Match name, address and phone exactly with the website"
+     ]
+    ],
+    [
+     "h2",
+     "Reviews"
+    ],
+    [
+     "p",
+     "Ask patients for honest reviews through a simple link, respond professionally, and never offer incentives for reviews."
+    ],
+    [
+     "faq",
+     [
+      [
+       "Should each doctor have a profile?",
+       "Practitioner profiles can be appropriate in some cases. Follow Google's guidelines for practitioners and departments."
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "BRAND": {
+  "portraitHero": "assets/brand/portrait-hero.png",
+  "portraitAbout": "assets/brand/portrait-about.png",
+  "logo": "assets/brand/logo.png",
+  "favicon": "assets/brand/favicon.png"
+ },
+ "CLIENT_LOGOS": [
+  "assets/clients/brazos-smiles.jpg",
+  "assets/clients/lifetime-primary-care.jpg",
+  "assets/clients/lpma.jpg",
+  "assets/clients/premier-oncology.jpg",
+  "assets/clients/care-plus-emergency-room.jpg",
+  "assets/clients/emergency-dentist.jpg",
+  "assets/clients/pediatric-pod.jpg",
+  "assets/clients/pediatric-clinic.jpg",
+  "assets/clients/appna.jpg",
+  "assets/clients/aggiesafety.jpg",
+  "assets/clients/diva.jpg",
+  "assets/clients/lone-star-heat-and-ac.jpg",
+  "assets/clients/advanced-cardiology.jpg",
+  "assets/clients/lifesavers-emergency-room.jpg",
+  "assets/clients/texas-primary.jpg",
+  "assets/clients/surgical.jpg",
+  "assets/clients/pearland-healthcare.jpg",
+  "assets/clients/katy-medi-spa.jpg",
+  "assets/clients/katy-woman-pelvic-health.jpg",
+  "assets/clients/pimah.jpg",
+  "assets/clients/care-prime.jpg",
+  "assets/clients/auspicious-lab.jpg",
+  "assets/clients/big-country-welding.jpg",
+  "assets/clients/1st-choice-cdl.jpg",
+  "assets/clients/scw.jpg",
+  "assets/clients/logo-in-hours.jpg"
+ ],
+ "IMG": {
+  "deskCode": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400&q=75&auto=format&fit=crop",
+  "phpScreen": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1400&q=75&auto=format&fit=crop",
+  "team": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1400&q=75&auto=format&fit=crop",
+  "laptopCode": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&q=75&auto=format&fit=crop",
+  "codeColor": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=75&auto=format&fit=crop",
+  "code2": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=1400&q=75&auto=format&fit=crop",
+  "analytics": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=75&auto=format&fit=crop",
+  "analyticsLaptop": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=75&auto=format&fit=crop",
+  "teamLaptops": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1400&q=75&auto=format&fit=crop",
+  "laptopDesk": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1400&q=75&auto=format&fit=crop",
+  "codeBright": "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=1400&q=75&auto=format&fit=crop",
+  "code3": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1400&q=75&auto=format&fit=crop",
+  "workspace": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1400&q=75&auto=format&fit=crop",
+  "office": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=75&auto=format&fit=crop",
+  "typing": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1400&q=75&auto=format&fit=crop",
+  "workspace2": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1400&q=75&auto=format&fit=crop",
+  "seoDesk": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1400&q=75&auto=format&fit=crop",
+  "lock": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1400&q=75&auto=format&fit=crop",
+  "cyber": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1400&q=75&auto=format&fit=crop",
+  "ai": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=75&auto=format&fit=crop",
+  "robot": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1400&q=75&auto=format&fit=crop",
+  "code4": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1400&q=75&auto=format&fit=crop",
+  "laptopWoman": "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1400&q=75&auto=format&fit=crop",
+  "meeting": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1400&q=75&auto=format&fit=crop",
+  "videoCall": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=75&auto=format&fit=crop",
+  "charts": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1400&q=75&auto=format&fit=crop",
+  "engineer": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=75&auto=format&fit=crop",
+  "design": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=75&auto=format&fit=crop",
+  "bizMeeting": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1400&q=75&auto=format&fit=crop",
+  "teamMeeting": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=75&auto=format&fit=crop",
+  "planning": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=75&auto=format&fit=crop",
+  "minimalDesk": "https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?w=1400&q=75&auto=format&fit=crop",
+  "desk": "https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=1400&q=75&auto=format&fit=crop",
+  "servers": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&q=75&auto=format&fit=crop",
+  "server2": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1400&q=75&auto=format&fit=crop",
+  "dental": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=75&auto=format&fit=crop",
+  "medical": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1400&q=75&auto=format&fit=crop",
+  "dentist": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=75&auto=format&fit=crop",
+  "doctor": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?w=1400&q=75&auto=format&fit=crop",
+  "law": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1400&q=75&auto=format&fit=crop",
+  "salon": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=75&auto=format&fit=crop",
+  "meeting2": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1400&q=75&auto=format&fit=crop"
+ },
+ "NAV": [
+  {
+   "key": "home",
+   "label": "Home",
+   "href": "Mostafij%20Emon%20Portfolio%20v3.dc.html",
+   "route": "/"
+  },
+  {
+   "key": "about",
+   "label": "About",
+   "href": "About.dc.html",
+   "route": "/about/"
+  },
+  {
+   "key": "services",
+   "label": "Services",
+   "href": "Services.dc.html",
+   "route": "/services/"
+  },
+  {
+   "key": "work",
+   "label": "Work",
+   "href": "Work.dc.html",
+   "route": "/work/"
+  },
+  {
+   "key": "products",
+   "label": "Products",
+   "href": "Products.dc.html",
+   "route": "/products/"
+  },
+  {
+   "key": "engineering",
+   "label": "Engineering",
+   "href": "Engineering.dc.html",
+   "route": "/engineering/"
+  },
+  {
+   "key": "insights",
+   "label": "Insights",
+   "href": "Insights.dc.html",
+   "route": "/insights/"
+  },
+  {
+   "key": "contact",
+   "label": "Contact",
+   "href": "Contact.dc.html",
+   "route": "/contact/"
+  }
+ ],
+ "PERSON": {
+  "name": "Mostafij Emon",
+  "role": "WordPress Web Developer & SEO Specialist",
+  "short": "WordPress developer, SEO specialist and WordPress.org plugin author based in Bangladesh, working with clients in the USA and worldwide.",
+  "email": "hello@mostafijemon.com",
+  "phone": "+880 1754 574545",
+  "location": "Bangladesh · Remote worldwide",
+  "since": "2020"
+ },
+ "PRODUCTS": [
+  {
+   "slug": "fusionwrite-ai",
+   "name": "FusionWrite AI",
+   "icon": "feather",
+   "cat": "AI",
+   "tag": "AI-assisted writing inside the WordPress editor",
+   "photo": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1400&q=75&auto=format&fit=crop",
+   "desc": "FusionWrite AI brings AI-assisted writing into the WordPress dashboard. Draft, rewrite and expand posts without switching between tabs, and keep a human editor in control of what gets published.",
+   "long": [
+    "Writing for the web takes time — especially when a business needs regular articles, service descriptions and updates. FusionWrite AI is designed to shorten the first-draft stage while keeping the author in charge of the final result.",
+    "The plugin works inside the editor you already use, so generated text becomes normal WordPress content that you can review, edit and publish like any other post."
+   ],
+   "features": [
+    [
+     "pencil-line",
+     "Draft generation",
+     "Start a post from a topic or outline."
+    ],
+    [
+     "refresh-ccw",
+     "Rewrite & refine",
+     "Improve clarity, tone and length of existing text."
+    ],
+    [
+     "layout-template",
+     "Works in the editor",
+     "No separate app or copy-paste workflow."
+    ],
+    [
+     "user-check",
+     "Human review",
+     "Nothing is published automatically."
+    ]
+   ],
+   "steps": [
+    "Install and activate the plugin.",
+    "Add your AI provider API key in the settings screen.",
+    "Open a post and use the FusionWrite panel to draft or rewrite.",
+    "Review, edit and publish as usual."
+   ]
+  },
+  {
+   "slug": "mass-meta-creator-ai",
+   "name": "Mass Meta Creator AI",
+   "icon": "tags",
+   "cat": "SEO",
+   "tag": "Bulk SEO titles and meta descriptions",
+   "photo": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1400&q=75&auto=format&fit=crop",
+   "desc": "Mass Meta Creator AI generates SEO titles and meta descriptions in bulk across posts and pages, then lets you review every suggestion before it is saved.",
+   "long": [
+    "Many WordPress sites have hundreds of pages with missing or duplicated meta descriptions. Writing them by hand is slow; leaving them empty means search engines choose a snippet for you.",
+    "Mass Meta Creator AI processes content in batches and drafts descriptive titles and descriptions based on each page's content, so you can review and approve them in one place."
+   ],
+   "features": [
+    [
+     "layers",
+     "Bulk processing",
+     "Generate meta for many posts and pages at once."
+    ],
+    [
+     "file-search",
+     "Content-aware",
+     "Suggestions are based on each page's content."
+    ],
+    [
+     "list-checks",
+     "Review queue",
+     "Approve or edit before saving."
+    ],
+    [
+     "puzzle",
+     "SEO plugin friendly",
+     "Designed to work alongside common SEO plugins."
+    ]
+   ],
+   "steps": [
+    "Install and activate the plugin.",
+    "Connect your AI provider in settings.",
+    "Choose post types and start a batch.",
+    "Review suggestions and save the ones you approve."
+   ]
+  },
+  {
+   "slug": "nexcode-shield",
+   "name": "Nexcode Shield",
+   "icon": "shield-check",
+   "cat": "Security",
+   "tag": "Security hardening for WordPress",
+   "photo": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1400&q=75&auto=format&fit=crop",
+   "desc": "Nexcode Shield is a lightweight security plugin that applies practical hardening settings to WordPress and reduces common attack surfaces.",
+   "long": [
+    "Most WordPress compromises exploit predictable weaknesses: exposed login pages, unnecessary features and weak defaults. Nexcode Shield focuses on sensible hardening without slowing your site down.",
+    "Settings are grouped and explained in plain language so site owners understand what each option changes."
+   ],
+   "features": [
+    [
+     "lock-keyhole",
+     "Login protection",
+     "Reduce brute-force and login abuse."
+    ],
+    [
+     "sliders-horizontal",
+     "Hardening settings",
+     "Disable risky defaults you do not need."
+    ],
+    [
+     "feather",
+     "Lightweight",
+     "Minimal performance impact."
+    ],
+    [
+     "info",
+     "Plain-language settings",
+     "Each option explains what it does."
+    ]
+   ],
+   "steps": [
+    "Install and activate the plugin.",
+    "Open the Shield settings page.",
+    "Enable recommended hardening options.",
+    "Test login and key site features."
+   ]
+  },
+  {
+   "slug": "nexus-lead-suite",
+   "name": "Nexus Lead Suite",
+   "icon": "magnet",
+   "cat": "Leads",
+   "tag": "Capture and follow up on leads in WordPress",
+   "photo": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1400&q=75&auto=format&fit=crop",
+   "desc": "Nexus Lead Suite captures leads from your website and keeps them organized inside WordPress so your team can follow up without another tool.",
+   "long": [
+    "Small businesses often lose enquiries between a contact form email and a busy inbox. Nexus Lead Suite stores every lead in the WordPress admin with its details and status.",
+    "Your team can see new leads at a glance, mark progress and keep a simple history of follow-ups."
+   ],
+   "features": [
+    [
+     "inbox",
+     "Lead capture",
+     "Collect enquiries from site forms."
+    ],
+    [
+     "table-properties",
+     "Lead list",
+     "All leads in one admin screen."
+    ],
+    [
+     "circle-dot",
+     "Status tracking",
+     "New, contacted, won or closed."
+    ],
+    [
+     "bell",
+     "Follow-up workflow",
+     "Never lose track of an enquiry."
+    ]
+   ],
+   "steps": [
+    "Install and activate the plugin.",
+    "Add the lead form to a page.",
+    "Configure notification emails.",
+    "Manage leads from the Nexus Lead Suite menu."
+   ]
+  }
+ ],
+ "PROJECTS": [
+  {
+   "slug": "brazos-smiles",
+   "url": "https://brazossmiles.com/",
+   "domain": "brazossmiles.com",
+   "n": "Brazos Smiles",
+   "ind": "Dental practice",
+   "cat": "Healthcare",
+   "loc": "Angleton, TX",
+   "img": "assets/projects/brazos-smiles.png",
+   "shot": "assets/work/screen-01.png",
+   "idx": 0,
+   "type": "dental",
+   "icon": "smile",
+   "photo": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Brazos Smiles, a dental practice business in Angleton, TX, built in WordPress with SEO foundations.",
+   "challenge": "Dental patients compare practices quickly on their phones. The site needed to show services, insurance and location clearly, and make booking an appointment the obvious next step.",
+   "approach": "A service-led structure with a dedicated page per treatment, prominent call and booking buttons, and local SEO foundations so the practice can be found for treatment-plus-city searches.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "abbasi-law-office",
+   "url": "https://abbasilawoffice.com/",
+   "domain": "abbasilawoffice.com",
+   "n": "Abbasi Law Office",
+   "ind": "Immigration & family law",
+   "cat": "Business",
+   "loc": "Texas",
+   "img": "assets/projects/abbasi-law-office.png",
+   "shot": "assets/work/screen-02.png",
+   "idx": 1,
+   "type": "law",
+   "icon": "scale",
+   "photo": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Abbasi Law Office, a immigration & family law business in Texas, built in WordPress with SEO foundations.",
+   "challenge": "Legal clients look for expertise in a specific practice area and need reassurance before they make contact.",
+   "approach": "Practice-area pages that answer common questions, attorney profiles, consultation calls-to-action and LegalService schema.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "lifetime-primary-care",
+   "url": "https://lifetimeprimarycare.com/",
+   "domain": "lifetimeprimarycare.com",
+   "n": "Lifetime Primary Care",
+   "ind": "Family medicine",
+   "cat": "Healthcare",
+   "loc": "Sugar Land, TX",
+   "img": "assets/projects/lifetime-primary-care.png",
+   "shot": "assets/work/screen-03.png",
+   "idx": 2,
+   "type": "medical",
+   "icon": "stethoscope",
+   "photo": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Lifetime Primary Care, a family medicine business in Sugar Land, TX, built in WordPress with SEO foundations.",
+   "challenge": "Patients need to understand which conditions are treated, which providers are available and how to book — without reading medical jargon.",
+   "approach": "Condition and service pages written in plain language, provider profiles, clear contact paths and MedicalClinic / Physician structured data to support local search visibility.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "lpma-internal-medicine",
+   "url": "https://lpmainternalmedicine.com/",
+   "domain": "lpmainternalmedicine.com",
+   "n": "LPMA Internal Medicine",
+   "ind": "Internal medicine",
+   "cat": "Healthcare",
+   "loc": "Richmond, TX",
+   "img": "assets/projects/lpma-internal-medicine.png",
+   "shot": "assets/work/screen-04.png",
+   "idx": 3,
+   "type": "medical",
+   "icon": "stethoscope",
+   "photo": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for LPMA Internal Medicine, a internal medicine business in Richmond, TX, built in WordPress with SEO foundations.",
+   "challenge": "Patients need to understand which conditions are treated, which providers are available and how to book — without reading medical jargon.",
+   "approach": "Condition and service pages written in plain language, provider profiles, clear contact paths and MedicalClinic / Physician structured data to support local search visibility.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "premier-oncology",
+   "url": "https://premieroncology.com/",
+   "domain": "premieroncology.com",
+   "n": "Premier Oncology",
+   "ind": "Oncology",
+   "cat": "Healthcare",
+   "loc": "Texas",
+   "img": "assets/projects/premier-oncology.png",
+   "shot": "assets/work/screen-05.png",
+   "idx": 4,
+   "type": "oncology",
+   "icon": "heart-pulse",
+   "photo": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Premier Oncology, a oncology business in Texas, built in WordPress with SEO foundations.",
+   "challenge": "Cancer care websites must be calm, trustworthy and clear for patients and families at a stressful moment.",
+   "approach": "A restrained, reassuring design with treatment information organized by topic, clear location and referral details, and accessible typography and contrast.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "appna",
+   "url": "https://appnasouthtexas.org/",
+   "domain": "appnasouthtexas.org",
+   "n": "APPNA",
+   "ind": "Physician association",
+   "cat": "Business",
+   "loc": "USA",
+   "img": "assets/projects/appna.png",
+   "shot": "assets/work/screen-06.png",
+   "idx": 5,
+   "type": "association",
+   "icon": "users",
+   "photo": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for APPNA, a physician association business in USA, built in WordPress with SEO foundations.",
+   "challenge": "Membership organizations serve several audiences at once — members, prospective members, partners and the public.",
+   "approach": "Clear navigation by audience, event and news sections, and membership calls-to-action across the site.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "emergency-dental-center",
+   "url": "https://emergencydentistsgreaterhouston.com/",
+   "domain": "emergencydentistsgreaterhouston.com",
+   "n": "Emergency Dental Center",
+   "ind": "Emergency dentistry",
+   "cat": "Healthcare",
+   "loc": "Houston, TX",
+   "img": "assets/projects/emergency-dental-center.png",
+   "shot": "assets/work/screen-07.png",
+   "idx": 6,
+   "type": "dental",
+   "icon": "smile",
+   "photo": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Emergency Dental Center, a emergency dentistry business in Houston, TX, built in WordPress with SEO foundations.",
+   "challenge": "Dental patients compare practices quickly on their phones. The site needed to show services, insurance and location clearly, and make booking an appointment the obvious next step.",
+   "approach": "A service-led structure with a dedicated page per treatment, prominent call and booking buttons, and local SEO foundations so the practice can be found for treatment-plus-city searches.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "care-plus-emergency-room",
+   "url": "https://careplusemergencyroom.com/",
+   "domain": "careplusemergencyroom.com",
+   "n": "Care Plus Emergency Room",
+   "ind": "Emergency care",
+   "cat": "Healthcare",
+   "loc": "Richmond, TX",
+   "img": "assets/projects/care-plus-emergency-room.png",
+   "shot": "assets/work/screen-08.png",
+   "idx": 7,
+   "type": "emergency",
+   "icon": "siren",
+   "photo": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Care Plus Emergency Room, a emergency care business in Richmond, TX, built in WordPress with SEO foundations.",
+   "challenge": "In an emergency, visitors need the address, phone number and hours instantly — not after scrolling.",
+   "approach": "A mobile-first layout with tap-to-call and directions above the fold, short service descriptions and fast-loading pages.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "aggie-safety",
+   "url": "https://aggiesafety.com/",
+   "domain": "aggiesafety.com",
+   "n": "Aggie Safety",
+   "ind": "Workplace safety training",
+   "cat": "Business",
+   "loc": "Texas",
+   "img": "assets/projects/aggie-safety.png",
+   "shot": "assets/work/screen-09.png",
+   "idx": 8,
+   "type": "safety",
+   "icon": "hard-hat",
+   "photo": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Aggie Safety, a workplace safety training business in Texas, built in WordPress with SEO foundations.",
+   "challenge": "Training providers need to explain courses, schedules and certifications clearly to employers and individuals.",
+   "approach": "Course-focused structure, enquiry forms per program and service pages optimized for training-plus-location searches.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "diva-hair-braiding",
+   "url": "https://divahairbraiding.com/",
+   "domain": "divahairbraiding.com",
+   "n": "Diva Hair Braiding",
+   "ind": "Beauty salon",
+   "cat": "Beauty & Retail",
+   "loc": "Houston, TX",
+   "img": "assets/projects/diva-hair-braiding.png",
+   "shot": "assets/work/screen-10.png",
+   "idx": 9,
+   "type": "salon",
+   "icon": "scissors",
+   "photo": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Diva Hair Braiding, a beauty salon business in Houston, TX, built in WordPress with SEO foundations.",
+   "challenge": "Beauty clients choose with their eyes — the site needed to showcase styles and make booking easy.",
+   "approach": "Visual service galleries, simple pricing presentation, prominent booking and social links, and local SEO for the salon area.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "gentle-pediatrics",
+   "url": "https://gentlepediatrics.com/",
+   "domain": "gentlepediatrics.com",
+   "n": "Gentle Pediatrics",
+   "ind": "Pediatrics",
+   "cat": "Healthcare",
+   "loc": "Sugar Land, TX",
+   "img": "assets/projects/gentle-pediatrics.png",
+   "shot": "assets/work/screen-11.png",
+   "idx": 10,
+   "type": "pediatrics",
+   "icon": "baby",
+   "photo": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Gentle Pediatrics, a pediatrics business in Sugar Land, TX, built in WordPress with SEO foundations.",
+   "challenge": "Parents want a friendly, trustworthy practice and quick answers about appointments, vaccines and new-patient registration.",
+   "approach": "A warm visual tone, new-patient information, service pages for common visits and clear calls to book.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "pediatric-pod",
+   "url": "https://pediatricpod.com/",
+   "domain": "pediatricpod.com",
+   "n": "Pediatric Pod",
+   "ind": "Concierge pediatrics",
+   "cat": "Healthcare",
+   "loc": "Texas",
+   "img": "assets/projects/pediatric-pod.png",
+   "shot": "assets/work/screen-12.png",
+   "idx": 11,
+   "type": "pediatrics",
+   "icon": "baby",
+   "photo": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Pediatric Pod, a concierge pediatrics business in Texas, built in WordPress with SEO foundations.",
+   "challenge": "Parents want a friendly, trustworthy practice and quick answers about appointments, vaccines and new-patient registration.",
+   "approach": "A warm visual tone, new-patient information, service pages for common visits and clear calls to book.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  },
+  {
+   "slug": "premium-dental-concept",
+   "url": "",
+   "domain": "",
+   "n": "Premium Dental",
+   "ind": "Dental — concept",
+   "cat": "Concepts",
+   "loc": "Concept",
+   "img": "assets/projects/premium-dental-concept.webp",
+   "shot": "assets/work/screen-13.png",
+   "idx": 12,
+   "type": "concept",
+   "icon": "lightbulb",
+   "photo": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=75&auto=format&fit=crop",
+   "concept": true,
+   "summary": "Premium Dental is a self-initiated dental design concept built in WordPress.",
+   "challenge": "A design exploration to test layouts, visual direction and conversion patterns for this industry.",
+   "approach": "Self-initiated concept built in WordPress to explore structure, typography and interaction ideas.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Figma"
+   ]
+  },
+  {
+   "slug": "app-landing-concept",
+   "url": "",
+   "domain": "",
+   "n": "App Landing",
+   "ind": "Productivity app — concept",
+   "cat": "Concepts",
+   "loc": "Concept",
+   "img": "assets/projects/app-landing-concept.png",
+   "shot": "assets/work/screen-14.png",
+   "idx": 13,
+   "type": "concept",
+   "icon": "lightbulb",
+   "photo": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=75&auto=format&fit=crop",
+   "concept": true,
+   "summary": "App Landing is a self-initiated productivity app design concept built in WordPress.",
+   "challenge": "A design exploration to test layouts, visual direction and conversion patterns for this industry.",
+   "approach": "Self-initiated concept built in WordPress to explore structure, typography and interaction ideas.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Figma"
+   ]
+  },
+  {
+   "slug": "cosmetic-shop-concept",
+   "url": "",
+   "domain": "",
+   "n": "Cosmetic Shop",
+   "ind": "WooCommerce — concept",
+   "cat": "Concepts",
+   "loc": "Concept",
+   "img": "assets/projects/cosmetic-shop-concept.png",
+   "shot": "assets/work/screen-15.png",
+   "idx": 14,
+   "type": "concept",
+   "icon": "lightbulb",
+   "photo": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=75&auto=format&fit=crop",
+   "concept": true,
+   "summary": "Cosmetic Shop is a self-initiated woocommerce design concept built in WordPress.",
+   "challenge": "A design exploration to test layouts, visual direction and conversion patterns for this industry.",
+   "approach": "Self-initiated concept built in WordPress to explore structure, typography and interaction ideas.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Figma"
+   ]
+  },
+  {
+   "slug": "lone-star-heat-and-ac",
+   "url": "https://lonestarheatandac.com/",
+   "domain": "lonestarheatandac.com",
+   "n": "Lone Star Heat and AC",
+   "ind": "HVAC installation & repair",
+   "cat": "Business",
+   "loc": "Houston, TX",
+   "img": "assets/projects/lone-star-heat-and-ac.png",
+   "shot": "assets/projects/lone-star-heat-and-ac.png",
+   "idx": 15,
+   "type": "hvac",
+   "icon": "fan",
+   "photo": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=75&auto=format&fit=crop",
+   "concept": false,
+   "summary": "Website design and development for Lone Star Heat and AC, a hvac installation & repair business in Houston, TX, built in WordPress with SEO foundations.",
+   "challenge": "Homeowners with a broken AC need to reach a technician fast and trust that the company is local and reliable.",
+   "approach": "A bold hero with the phone number front and center, clear service listings for installation, repair and maintenance, and real job photos to build trust.",
+   "feats": [
+    [
+     "smartphone",
+     "Mobile-first layout",
+     "Designed for phones first, where most visitors arrive."
+    ],
+    [
+     "phone-call",
+     "Tap-to-call & booking",
+     "Primary actions visible on every page."
+    ],
+    [
+     "search-check",
+     "On-page SEO",
+     "Titles, headings, meta descriptions and internal links."
+    ],
+    [
+     "braces",
+     "Structured data",
+     "Schema markup that describes the business to search engines."
+    ],
+    [
+     "gauge",
+     "Performance",
+     "Optimized images and lean page builds."
+    ],
+    [
+     "pencil-ruler",
+     "Editable by the client",
+     "Built so the team can update content safely."
+    ]
+   ],
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Schema.org",
+    "Google Search Console"
+   ]
+  }
+ ],
+ "SERVICES": [
+  {
+   "slug": "website-design",
+   "t": "Custom Website Design",
+   "icon": "monitor-smartphone",
+   "img": "assets/illustrations/web.webp",
+   "photo": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=75&auto=format&fit=crop",
+   "short": "Mobile-friendly, SEO-optimized WordPress websites tailored to your brand, built to turn visitors into enquiries.",
+   "body": [
+    "A business website is usually the first real conversation a customer has with you. I design and build custom WordPress websites that explain what you do in plain language, load quickly on a phone, and make the next step — calling, booking or sending an enquiry — obvious.",
+    "Every site starts from your goals rather than a template. We map the pages your customers actually look for, write a clear structure for each one, and design layouts that your team can update in Elementor or Divi without breaking anything. Search engine optimization is built into the foundation: clean headings, fast images, structured data and a sensible URL structure."
+   ],
+   "problems": [
+    "Outdated site that looks untrustworthy on mobile",
+    "Visitors leave without calling or booking",
+    "Pages are hard for your team to update",
+    "Site is slow and ranks poorly"
+   ],
+   "deliver": [
+    "Sitemap and page structure",
+    "Custom responsive design",
+    "WordPress build with Elementor or Divi",
+    "On-page SEO and schema setup",
+    "Contact, booking and lead forms",
+    "Training and handover video"
+   ],
+   "tech": [
+    "WordPress",
+    "Elementor",
+    "Divi",
+    "Schema.org",
+    "Google Analytics"
+   ]
+  },
+  {
+   "slug": "seo",
+   "t": "Search Engine Optimization (SEO)",
+   "icon": "search-check",
+   "img": "assets/illustrations/seo.webp",
+   "photo": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1400&q=75&auto=format&fit=crop",
+   "short": "On-page, off-page and technical SEO that improves visibility in Google, Bing and AI-assisted search.",
+   "body": [
+    "SEO is not a single task — it is the ongoing work of making your website the clearest, most trustworthy answer to the questions your customers ask. I start with a technical audit to remove anything that stops search engines from crawling and understanding your pages, then improve content, internal linking and structured data.",
+    "For local businesses, I focus on the searches that bring real enquiries: service plus location, symptoms and treatments, legal questions, and comparison searches. The same clarity that helps Google also helps AI search tools summarize and cite your business accurately."
+   ],
+   "problems": [
+    "Not appearing for service + city searches",
+    "Pages indexed incorrectly or not at all",
+    "Thin content that does not answer questions",
+    "No structured data or local signals"
+   ],
+   "deliver": [
+    "Technical SEO audit",
+    "Keyword and topic map",
+    "On-page optimization",
+    "Schema markup (LocalBusiness, Service, FAQ)",
+    "Internal linking plan",
+    "Monthly progress report"
+   ],
+   "tech": [
+    "Google Search Console",
+    "Bing Webmaster Tools",
+    "Schema.org",
+    "Screaming Frog",
+    "Rank Math / Yoast"
+   ]
+  },
+  {
+   "slug": "google-business-profile",
+   "t": "GMB Setup & Optimization",
+   "icon": "map-pin",
+   "img": "assets/illustrations/gmb.webp",
+   "photo": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=75&auto=format&fit=crop",
+   "short": "Google Business Profile setup and optimization for stronger local search, maps visibility and reviews.",
+   "body": [
+    "For clinics, law firms and local service businesses, the Google Business Profile often gets more views than the website itself. I set up or clean up your profile so the categories, services, hours, photos and description are accurate and consistent with your website.",
+    "Consistency matters: the same name, address and phone number across your website, profile and directories helps search engines trust that information. I also help you build a simple, honest review request process."
+   ],
+   "problems": [
+    "Profile missing, duplicated or unverified",
+    "Wrong categories or outdated hours",
+    "Inconsistent business details across the web",
+    "Few recent reviews"
+   ],
+   "deliver": [
+    "Profile setup or audit",
+    "Category and service configuration",
+    "Photo and description optimization",
+    "Citation consistency check",
+    "Review request workflow"
+   ],
+   "tech": [
+    "Google Business Profile",
+    "Google Maps",
+    "Local citations"
+   ]
+  },
+  {
+   "slug": "social-media-marketing",
+   "t": "Social Media Marketing",
+   "icon": "megaphone",
+   "img": "assets/illustrations/social.webp",
+   "photo": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=75&auto=format&fit=crop",
+   "short": "Creative social campaigns that build brand awareness and keep customers engaged.",
+   "body": [
+    "Social media works best when it supports the same message as your website. I help plan content around your services, design consistent visuals, and set up profiles so that people who discover you on social platforms can easily reach your website and contact you."
+   ],
+   "problems": [
+    "Inconsistent posting and branding",
+    "Profiles that do not link to enquiries",
+    "No plan for what to post"
+   ],
+   "deliver": [
+    "Content calendar",
+    "Branded post templates",
+    "Profile setup and optimization",
+    "Campaign creatives"
+   ],
+   "tech": [
+    "Facebook",
+    "Instagram",
+    "LinkedIn",
+    "Canva",
+    "Figma"
+   ]
+  },
+  {
+   "slug": "website-maintenance",
+   "t": "Website Maintenance",
+   "icon": "wrench",
+   "img": "assets/illustrations/care.webp",
+   "photo": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&q=75&auto=format&fit=crop",
+   "short": "Updates, backups, security monitoring and fixes that keep your website safe and error-free.",
+   "body": [
+    "WordPress sites need regular care. Plugins and themes release updates, security threats change, and small issues — a broken form, an expired SSL certificate — can quietly cost you enquiries. Maintenance plans keep your site updated, backed up and monitored."
+   ],
+   "problems": [
+    "Outdated plugins and security risk",
+    "No reliable backups",
+    "Forms or pages silently breaking"
+   ],
+   "deliver": [
+    "Core, theme and plugin updates",
+    "Scheduled off-site backups",
+    "Uptime and security monitoring",
+    "Monthly health report",
+    "Small content edits"
+   ],
+   "tech": [
+    "WordPress",
+    "Nexcode Shield",
+    "Backups",
+    "Uptime monitoring"
+   ]
+  },
+  {
+   "slug": "digital-marketing",
+   "t": "Digital Marketing",
+   "icon": "trending-up",
+   "img": "assets/illustrations/ads.webp",
+   "photo": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=75&auto=format&fit=crop",
+   "short": "Email campaigns, PPC ads and measurement that drive targeted business growth.",
+   "body": [
+    "Digital marketing connects your website to the channels where customers already are. I set up tracking first, so every campaign can be measured, and then help with email campaigns, landing pages and paid search where they make sense for your budget."
+   ],
+   "problems": [
+    "Spending on ads without tracking results",
+    "No landing pages for campaigns",
+    "Email list not being used"
+   ],
+   "deliver": [
+    "Analytics and conversion tracking",
+    "Landing pages",
+    "Email campaign setup",
+    "PPC campaign support",
+    "Reporting"
+   ],
+   "tech": [
+    "Google Analytics",
+    "Google Ads",
+    "Mailchimp",
+    "Tag Manager"
+   ]
+  },
+  {
+   "slug": "graphic-design",
+   "t": "Graphic Design & Logo Creation",
+   "icon": "pen-tool",
+   "img": "assets/illustrations/brand.webp",
+   "photo": "https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=1400&q=75&auto=format&fit=crop",
+   "short": "Logos and marketing visuals that represent your business with clarity and character.",
+   "body": [
+    "A recognizable identity makes every other channel work harder. I design logos, social graphics and marketing visuals that stay consistent with your website so customers recognize your business wherever they see it."
+   ],
+   "problems": [
+    "No consistent logo or brand colors",
+    "Marketing materials look unrelated",
+    "Low-quality graphics on the website"
+   ],
+   "deliver": [
+    "Logo concepts and final files",
+    "Color and type guide",
+    "Social media graphics",
+    "Website graphics"
+   ],
+   "tech": [
+    "Figma",
+    "Illustrator",
+    "Photoshop",
+    "Canva"
+   ]
+  },
+  {
+   "slug": "ecommerce",
+   "t": "E-commerce Solutions",
+   "icon": "shopping-bag",
+   "img": "assets/illustrations/shop.webp",
+   "photo": "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1400&q=75&auto=format&fit=crop",
+   "short": "WooCommerce stores with secure payments, clear product pages and simple management.",
+   "body": [
+    "I build WooCommerce stores that are easy to shop and easy to run: clear product pages, straightforward checkout, secure payment gateways, and order management your team can handle without a developer."
+   ],
+   "problems": [
+    "Complicated checkout losing sales",
+    "Products hard to manage",
+    "Payment or shipping setup unclear"
+   ],
+   "deliver": [
+    "WooCommerce setup",
+    "Product and category structure",
+    "Payment gateway integration",
+    "Shipping and tax setup",
+    "Product schema for search"
+   ],
+   "tech": [
+    "WooCommerce",
+    "Stripe",
+    "PayPal",
+    "WordPress"
+   ]
+  }
+ ],
+ "TECH": [
+  [
+   "Languages",
+   "code-xml",
+   [
+    "PHP",
+    "JavaScript",
+    "TypeScript",
+    "HTML",
+    "CSS"
+   ]
+  ],
+  [
+   "CMS & builders",
+   "layout-template",
+   [
+    "WordPress",
+    "Elementor",
+    "Divi",
+    "WooCommerce",
+    "Gutenberg"
+   ]
+  ],
+  [
+   "Frameworks",
+   "layers",
+   [
+    "Laravel",
+    "React",
+    "Next.js"
+   ]
+  ],
+  [
+   "Data",
+   "database",
+   [
+    "MySQL",
+    "PostgreSQL",
+    "Redis"
+   ]
+  ],
+  [
+   "SEO tools",
+   "search-check",
+   [
+    "Google Search Console",
+    "Bing Webmaster Tools",
+    "Rank Math",
+    "Schema.org"
+   ]
+  ],
+  [
+   "Workflow",
+   "git-branch",
+   [
+    "Git",
+    "GitHub",
+    "REST APIs",
+    "Figma"
+   ]
+  ]
+ ]
+}

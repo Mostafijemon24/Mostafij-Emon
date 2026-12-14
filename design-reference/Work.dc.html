@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Portfolio — WordPress Websites for Healthcare, Legal &amp; Local Businesses | Mostafij Emon</title>
+<meta name="description" content="Portfolio of WordPress websites designed and developed by Mostafij Emon for dental practices, medical clinics, law firms, salons and local businesses, built with SEO foundations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./site-fx.js"></script>
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+input{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Work" style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
+  <dc-import name="SiteHeader" active="work" style="position:sticky;top:-35px;z-index:50" hint-size="100%,111px"></dc-import>
+
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <section style="padding:clamp(28px,3.5vw,48px) 24px clamp(40px,5vw,64px)">
+        <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+          <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6275"><a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="color:#5E6275">Home</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">Work</span></nav>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <span data-reveal="1" style="font-size:15px;color:#17896A;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/images.svg" width="16" height="16" alt="">Portfolio</span>
+              <h1 data-reveal="1" data-delay="80" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(34px,4.2vw,52px);line-height:1.15">Websites Built for Healthcare, Legal &amp; Local Businesses</h1>
+              <p data-reveal="1" data-delay="160" style="margin:0;font-size:15.5px;line-height:1.85;color:#4A4F63">A selection of WordPress websites designed and developed for clients in the United States, plus a few self-initiated concepts. Each project combines responsive design, clear structure and SEO foundations. Select any project to read its overview.</p>
+            </div>
+            <div data-reveal="1" data-delay="200" style="display:flex;flex-direction:column;gap:16px">
+              <div style="position:relative;aspect-ratio:16/10;border-radius:8px;background:#FFFFFF;box-shadow:0 10px 30px -12px rgba(13,21,44,0.14);overflow:hidden">
+                <sc-for list="{{ heroShots }}" as="s" hint-placeholder-count="3">
+                  <a href="{{ s.href }}" data-cursor="View" style="position:absolute;left:{{ s.l }};top:{{ s.t }};width:{{ s.w }};z-index:{{ s.z }};transition:transform .5s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-8px) scale(1.02)"><img src="{{ s.img }}" alt="{{ s.n }} website on a laptop" width="1200" height="800" style="display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(13,21,44,0.18))"></a>
+                </sc-for>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+              <div style="padding:18px;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/layout-template.svg" width="20" height="20" alt=""><span style="font-family:Syne,sans-serif;font-size:28px;font-weight:600" data-count="16">16</span><span style="font-size:12.5px;color:#5E6275">projects shown</span></div>
+              <div style="padding:18px;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/building-2.svg" width="20" height="20" alt=""><span style="font-family:Syne,sans-serif;font-size:28px;font-weight:600" data-count="8">8</span><span style="font-size:12.5px;color:#5E6275">industries</span></div>
+              <div style="padding:18px;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/map-pin.svg" width="20" height="20" alt=""><span style="font-family:Syne,sans-serif;font-size:28px;font-weight:600">USA</span><span style="font-size:12.5px;color:#5E6275">main client base</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Project directory" style="padding:0 24px clamp(72px,8vw,110px)">
+        <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:14px;border-radius:8px;background:#FFFFFF;box-shadow:0 10px 30px -12px rgba(13,21,44,0.1)">
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+                <button onClick="{{ f.pick }}" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s"><img src="{{ f.icon }}" width="14" height="14" alt="" style="filter:{{ f.filter }}">{{ f.label }} <span style="opacity:0.6">{{ f.count }}</span></button>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:240px">
+              <label style="flex:1;max-width:280px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(13,21,44,0.12);display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search.svg" width="15" height="15" alt=""><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search projects" aria-label="Search projects" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:13.5px;color:#0D152C"></label>
+              <div style="display:flex;padding:3px;border-radius:999px;background:#F4F5F8">
+                <button onClick="{{ setGrid }}" aria-label="Grid view" style="width:34px;height:34px;border-radius:50%;border:0;background:{{ gridBg }};cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/layout-grid.svg" width="15" height="15" alt=""></button>
+                <button onClick="{{ setList }}" aria-label="List view" style="width:34px;height:34px;border-radius:50%;border:0;background:{{ listBg }};cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/list.svg" width="15" height="15" alt=""></button>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ gridMode }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:48px 32px">
+              <sc-for list="{{ works }}" as="w" hint-placeholder-count="9">
+                <a href="{{ w.href }}" data-cursor="View" style="display:flex;flex-direction:column;gap:16px;color:#0D152C;animation:rise .5s ease both;animation-delay:{{ w.delay }}">
+                  <span style="display:flex;flex-direction:column;align-items:center;width:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-8px)">
+                    <img src="{{ w.img }}" alt="{{ w.n }} website shown on a laptop" width="1200" height="800" loading="lazy" style="display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(13,21,44,0.16))">
+                  </span>
+                  <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 4px">
+                    <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ w.n }}</span><span style="font-size:13px;color:#5E6275;display:flex;align-items:center;gap:6px"><img src="{{ w.iconUrl }}" width="13" height="13" alt="">{{ w.ind }} · {{ w.loc }}</span></span>
+                    <span style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(13,21,44,0.15);display:grid;place-items:center;flex-shrink:0"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="15" height="15" alt=""></span>
+                  </span>
+                </a>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ listMode }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;border-top:1px solid rgba(13,21,44,0.12)">
+              <sc-for list="{{ works }}" as="w" hint-placeholder-count="9">
+                <a href="{{ w.href }}" style="display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(13,21,44,0.12);color:#0D152C;transition:background .25s,padding .25s" style-hover="background:#FFFFFF;padding-left:18px">
+                  <span style="aspect-ratio:3/2;display:block"><img src="{{ w.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain"></span>
+                  <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:18px">{{ w.n }}</span><span style="font-size:13.5px;color:#5E6275">{{ w.ind }} · {{ w.loc }}</span></span>
+                  <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="18" height="18" alt="">
+                </a>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noWorks }}" hint-placeholder-val="{{ false }}"><div style="padding:56px;border-radius:8px;border:1px dashed rgba(13,21,44,0.2);text-align:center;color:#5E6275">No projects match your search.</div></sc-if>
+          <p style="margin:0;font-size:12.5px;color:#5E6275">Screenshots are from the live portfolio. Projects tagged “Concepts” are self-initiated design explorations.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-approach" style="padding:clamp(72px,8vw,110px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06)">
+        <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+            <h2 id="h-approach" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25">What Every Project Includes</h2>
+            <p data-reveal="1" style="margin:0;max-width:760px;font-size:15px;line-height:1.85;color:#4A4F63">Whatever the industry, each website in this portfolio is built on the same foundations — the details that separate a professional business website from a template.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px">
+            <sc-for list="{{ feats }}" as="f" hint-placeholder-count="6">
+              <div data-reveal="1" data-delay="{{ f.delay }}" style="display:flex;gap:16px;padding:22px;border-radius:8px;background:#F4F5F8">
+                <span style="width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;flex-shrink:0"><img src="{{ f.icon }}" width="26" height="26" alt=""></span>
+                <span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ f.t }}</span><span style="font-size:14px;line-height:1.7;color:#3A3F55">{{ f.d }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:center"><a href="Case-Studies.dc.html" style="height:46px;padding:0 24px;border-radius:999px;border:1.5px solid #0D152C;color:#0D152C;font-size:12.5px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center;gap:8px">READ CASE STUDIES <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-right.svg" width="15" height="15" alt=""></a></div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <article>
+      <section style="padding:clamp(40px,6vw,72px) 24px clamp(40px,5vw,64px)">
+        <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+          <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6275;flex-wrap:wrap"><a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="color:#5E6275">Home</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><a href="Work.dc.html" style="color:#5E6275">Work</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">{{ p.n }}</span></nav>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;animation:rise .6s ease both">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#17896A"><img src="{{ p.iconUrl }}" width="16" height="16" alt="">{{ p.ind }}</span>
+            <h1 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,54px);line-height:1.12">{{ p.n }}</h1>
+            <p style="margin:0;max-width:720px;font-size:16px;line-height:1.75;color:#4A4F63">{{ p.summary }}</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+              <span style="height:34px;padding:0 12px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/map-pin.svg" width="14" height="14" alt="">{{ p.loc }}</span>
+              <span style="height:34px;padding:0 12px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/folder.svg" width="14" height="14" alt="">{{ p.cat }}</span>
+              <span style="height:34px;padding:0 12px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/layers.svg" width="14" height="14" alt="">WordPress</span>
+            </div>
+            <sc-if value="{{ hasLive }}" hint-placeholder-val="{{ true }}"><a href="{{ p.url }}" target="_blank" rel="noopener" data-magnetic="1" style="height:48px;padding:0 26px;border-radius:999px;background:#17896A;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center;gap:8px;transition:transform .25s ease"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/external-link.svg" width="15" height="15" alt="" style="filter:invert(1)">VISIT LIVE SITE · {{ p.domain }}</a></sc-if>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;margin-top:12px">
+            <img src="{{ p.img }}" alt="{{ p.n }} website homepage on a laptop" width="1200" height="800" style="display:block;width:100%;max-width:1100px;height:auto;filter:drop-shadow(0 30px 40px rgba(13,21,44,0.18));animation:rise 1s .2s cubic-bezier(.2,.7,.2,1) both">
+          </div>
+        </div>
+      </section>
+
+      <section style="padding:clamp(56px,7vw,96px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06)">
+        <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:flex-start">
+          <aside style="flex:1 1 280px;max-width:340px;display:flex;flex-direction:column;gap:14px;position:sticky;top:130px">
+            <div style="padding:22px;border-radius:8px;background:#F4F5F8;display:flex;flex-direction:column;gap:14px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Project details</span>
+              <sc-for list="{{ meta }}" as="m" hint-placeholder-count="5">
+                <div style="display:flex;gap:10px;align-items:flex-start"><img src="{{ m.icon }}" width="16" height="16" alt="" style="margin-top:2px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#5E6275">{{ m.k }}</span><span style="font-size:14px">{{ m.v }}</span></span></div>
+              </sc-for>
+            </div>
+            <div style="padding:22px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Technologies</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ p.stack }}" as="t" hint-placeholder-count="4"><span style="height:28px;padding:0 10px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12.5px">{{ t }}</span></sc-for></div>
+            </div>
+            <sc-if value="{{ hasLive }}" hint-placeholder-val="{{ true }}"><a href="{{ p.url }}" target="_blank" rel="noopener" data-magnetic="1" style="height:48px;border-radius:999px;background:#0D152C;color:#FFFFFF;font-size:12.5px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .25s ease"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/external-link.svg" width="15" height="15" alt="" style="filter:invert(1)">VISIT LIVE WEBSITE</a></sc-if>
+            <a href="Contact.dc.html" style="height:48px;border-radius:999px;background:#17896A;color:#FFFFFF;font-size:12.5px;font-weight:500;letter-spacing:0.06em;display:flex;align-items:center;justify-content:center">START A SIMILAR PROJECT</a>
+          </aside>
+          <div style="flex:999 1 520px;display:flex;flex-direction:column;gap:36px;min-width:0">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <h2 data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,30px)">Overview</h2>
+              <p data-reveal="1" style="margin:0;font-size:15.5px;line-height:1.85;color:#3A3F55">{{ p.summary }} The project focused on presenting services clearly, building trust with new visitors and giving the business a website its team can maintain.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+              <div data-reveal="1" style="padding:24px;border-radius:8px;background:#F4F5F8;display:flex;flex-direction:column;gap:10px">
+                <span style="display:flex;align-items:center;gap:10px;font-family:Syne,sans-serif;font-weight:600;font-size:18px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-alert.svg" width="19" height="19" alt="">The challenge</span>
+                <p style="margin:0;font-size:14.5px;line-height:1.8;color:#3A3F55">{{ p.challenge }}</p>
+              </div>
+              <div data-reveal="1" data-delay="80" style="padding:24px;border-radius:8px;background:#E7F5F0;display:flex;flex-direction:column;gap:10px">
+                <span style="display:flex;align-items:center;gap:10px;font-family:Syne,sans-serif;font-weight:600;font-size:18px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/route.svg" width="19" height="19" alt="">The approach</span>
+                <p style="margin:0;font-size:14.5px;line-height:1.8;color:#3A3F55">{{ p.approach }}</p>
+              </div>
+            </div>
+            <div data-reveal="1" style="border-radius:8px;overflow:hidden;aspect-ratio:21/9"><img src="{{ p.photo }}" alt="{{ p.ind }} — industry context" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <h2 data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,30px)">What was built</h2>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+                <sc-for list="{{ feats }}" as="f" hint-placeholder-count="6">
+                  <div data-reveal="1" data-delay="{{ f.delay }}" style="display:flex;gap:14px;padding:18px;border-radius:8px;border:1px solid rgba(13,21,44,0.08)">
+                    <span style="width:40px;height:40px;border-radius:10px;background:#E7F5F0;display:grid;place-items:center;flex-shrink:0"><img src="{{ f.icon }}" width="18" height="18" alt=""></span>
+                    <span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500;font-size:15px">{{ f.t }}</span><span style="font-size:13.5px;line-height:1.6;color:#4A4F63">{{ f.d }}</span></span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <h2 data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,30px)">Page detail</h2>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div data-reveal="1" style="border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#F4F5F8"><img src="{{ p.shot }}" alt="{{ p.n }} header detail" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top left;transform:scale(1.6);transform-origin:top left"></div>
+                <div data-reveal="1" data-delay="80" style="border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#F4F5F8"><img src="{{ p.shot }}" alt="{{ p.n }} content detail" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(1.5)"></div>
+              </div>
+            </div>
+            <div data-reveal="1" style="padding:24px;border-radius:8px;border:1px dashed rgba(13,21,44,0.22);display:flex;gap:14px">
+              <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/info.svg" width="20" height="20" alt="" style="flex-shrink:0">
+              <span style="font-size:14px;line-height:1.7;color:#4A4F63">Results and outcomes are left out on purpose. Add only verified metrics (traffic, enquiries, rankings) from the dashboard once confirmed with the client.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-related" style="padding:clamp(56px,7vw,96px) 24px">
+        <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+            <h2 id="h-related" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,32px)">Related projects</h2>
+            <div style="display:flex;gap:10px">
+              <a href="{{ prevHref }}" aria-label="Previous project" style="width:46px;height:46px;border-radius:50%;border:1px solid rgba(13,21,44,0.18);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-left.svg" width="18" height="18" alt=""></a>
+              <a href="{{ nextHref }}" aria-label="Next project" style="width:46px;height:46px;border-radius:50%;background:#0D152C;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-right.svg" width="18" height="18" alt="" style="filter:invert(1)"></a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px">
+            <sc-for list="{{ related }}" as="w" hint-placeholder-count="3">
+              <a href="{{ w.href }}" data-cursor="View" style="display:flex;flex-direction:column;gap:12px;color:#0D152C">
+                <span style="aspect-ratio:3/2;display:block;border-radius:8px;background:#FFFFFF;overflow:hidden"><img src="{{ w.img }}" alt="{{ w.n }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;transition:transform .8s ease" style-hover="transform:scale(1.06)"></span>
+                <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ w.n }}</span>
+                <span style="font-size:13px;color:#5E6275;margin-top:-6px">{{ w.ind }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </article>
+  </sc-if>
+
+  <div style="padding-top:clamp(24px,4vw,48px)">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICN = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+const CATS = [['All', 'layout-grid'], ['Healthcare', 'stethoscope'], ['Business', 'briefcase'], ['Beauty & Retail', 'scissors'], ['Concepts', 'lightbulb']];
+
+const MEI = { smartphone: 'mobile', 'phone-call': 'phone', 'search-check': 'search', braces: 'code', gauge: 'gauge', 'pencil-ruler': 'pen', target: 'target', 'shield-check': 'shield', handshake: 'handshake', mail: 'mail', phone: 'phone', globe: 'globe', rocket: 'rocket', 'life-buoy': 'heart', map: 'pin', 'pen-tool': 'pen', 'file-text': 'doc', 'list-checks': 'check', 'refresh-cw': 'clock', 'trending-up': 'chart', 'mail-check': 'mail', video: 'chat' };
+const MI = (n) => MEI[n] ? 'assets/icons/' + MEI[n] + '.png' : ICN(n);
+class Component extends DCLogic {
+  state = { d: null, filter: 'All', q: '', grid: true, slug: new URLSearchParams(location.search).get('p') };
+  componentDidMount() {
+    import(new URL('site-data.js', location.href).href).then((d) => this.setState({ d }));
+  }
+  componentDidUpdate(pp, ps) {
+    const p = this.cur();
+    if (p && (!ps.d || ps.slug !== this.state.slug)) document.title = p.n + ' — WordPress Website Project | Mostafij Emon';
+  }
+  cur() { const d = this.state.d; return d && this.state.slug ? d.PROJECTS.find((x) => x.slug === this.state.slug) : null; }
+  renderVals() {
+    const s = this.state, all = s.d ? s.d.PROJECTS : [];
+    const href = (w) => 'Work.dc.html?p=' + w.slug;
+    const q = s.q.trim().toLowerCase();
+    const works = all.filter((w) => (s.filter === 'All' || w.cat === s.filter) && (!q || (w.n + w.ind + w.loc).toLowerCase().includes(q)))
+      .map((w, k) => ({ ...w, href: href(w), iconUrl: ICN(w.icon), delay: (k % 3) * 70 + 'ms' }));
+    const p = this.cur();
+    const pv = p || { n: '', ind: '', loc: '', cat: '', summary: '', challenge: '', approach: '', img: '', photo: '', stack: [], feats: [], icon: 'image', idx: 0 };
+    const feats = (pv.feats || []).map(([i, t, d], k) => ({ icon: MI(i), t, d, delay: String((k % 3) * 70) }));
+    const n = all.length || 1;
+    return {
+      isList: !s.slug, isDetail: !!s.slug,
+      heroShots: [all[1], all[0], all[2]].filter(Boolean).map((w, i) => ({ ...w, href: href(w), l: ['2%', '24%', '50%'][i], t: ['18%', '4%', '18%'][i], w: ['48%', '52%', '48%'][i], z: [1, 3, 2][i] })),
+      hasLive: !!(p && p.url),
+      filters: CATS.map(([c, i]) => { const on = s.filter === c; return { label: c, icon: ICN(i), count: c === 'All' ? all.length : all.filter((w) => w.cat === c).length, bg: on ? '#0D152C' : 'transparent', fg: on ? '#FFFFFF' : '#0D152C', bd: on ? '#0D152C' : 'rgba(13,21,44,0.14)', filter: on ? 'invert(1)' : 'none', pick: () => this.setState({ filter: c }) }; }),
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      gridMode: s.grid, listMode: !s.grid, setGrid: () => this.setState({ grid: true }), setList: () => this.setState({ grid: false }),
+      gridBg: s.grid ? '#FFFFFF' : 'transparent', listBg: s.grid ? 'transparent' : '#FFFFFF',
+      works, noWorks: s.d && works.length === 0,
+      feats: (all[0] ? all[0].feats : []).map(([i, t, d], k) => ({ icon: MI(i), t, d, delay: String((k % 3) * 70) })),
+      p: { ...pv, iconUrl: ICN(pv.icon) },
+      meta: [...(pv.url ? [['globe', 'Live website', pv.domain]] : []), ['building-2', 'Client', pv.n], ['briefcase', 'Industry', pv.ind], ['map-pin', 'Location', pv.loc], ['wrench', 'Services', pv.concept ? 'Design concept' : 'Web design · Development · SEO'], ['layout-template', 'Platform', 'WordPress']].map(([i, k, v]) => ({ icon: ICN(i), k, v })),
+      related: all.filter((w) => p && w.slug !== p.slug && (w.type === p.type || w.cat === p.cat)).slice(0, 3).map((w) => ({ ...w, href: href(w) })),
+      prevHref: all.length ? href(all[(pv.idx - 1 + n) % n]) : '#', nextHref: all.length ? href(all[(pv.idx + 1) % n]) : '#',
+    };
+  }
+}
+</script>
+</body>
+</html>

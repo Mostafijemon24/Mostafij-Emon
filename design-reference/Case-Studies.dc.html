@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Case Studies — WordPress &amp; SEO Projects in Detail | Mostafij Emon</title>
+<meta name="description" content="In-depth case studies of WordPress website and SEO projects for dental practices, medical clinics and law firms by Mostafij Emon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./site-fx.js"></script>
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Case Studies" style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
+  <dc-import name="SiteHeader" active="work" style="position:sticky;top:-35px;z-index:50" hint-size="100%,111px"></dc-import>
+
+  <section style="padding:clamp(40px,6vw,80px) 24px clamp(40px,5vw,64px)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+      <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6275"><a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="color:#5E6275">Home</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><a href="Work.dc.html" style="color:#5E6275">Work</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">Case studies</span></nav>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,56px);align-items:end">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <span data-reveal="1" style="font-size:15px;color:#17896A;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/book-open.svg" width="16" height="16" alt="">Case studies</span>
+          <h1 data-reveal="1" data-delay="80" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(34px,4.2vw,52px);line-height:1.15">Project Case Studies: Problem, Process &amp; Build</h1>
+        </div>
+        <p data-reveal="1" data-delay="160" style="margin:0;font-size:15.5px;line-height:1.85;color:#4A4F63">Case studies go deeper than portfolio entries: the brief, the constraints, the decisions made along the way and how the finished website is structured. Outcomes are only published once verified with the client.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 24px clamp(72px,8vw,110px)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+      <sc-for list="{{ cases }}" as="c" hint-placeholder-count="4">
+        <article data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));border-radius:8px;background:#FFFFFF;overflow:hidden;box-shadow:0 10px 30px -12px rgba(13,21,44,0.14)">
+          <a href="{{ c.href }}" data-cursor="Read" style="order:{{ c.order }};position:relative;min-height:340px;background:#F4F5F8;overflow:hidden;display:block">
+            <img src="{{ c.img }}" alt="{{ c.n }} website on a laptop" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:clamp(20px,3vw,40px) clamp(20px,3vw,40px) 120px;box-sizing:border-box;transition:transform 1s ease" style-hover="transform:scale(1.05)">
+            <span style="position:absolute;right:16px;bottom:16px;width:120px;aspect-ratio:1;border-radius:8px;overflow:hidden;border:4px solid #FFFFFF"><img src="{{ c.photo }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></span>
+          </a>
+          <div style="padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px">
+            <span style="display:flex;align-items:center;gap:8px;font-size:13px;color:#17896A"><img src="{{ c.iconUrl }}" width="15" height="15" alt="">{{ c.ind }} · {{ c.loc }}</span>
+            <h2 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.25">{{ c.n }}</h2>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#F4F5F8;display:grid;place-items:center;flex-shrink:0"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-alert.svg" width="15" height="15" alt=""></span><span style="font-size:14.5px;line-height:1.75;color:#3A3F55"><strong style="font-weight:500;color:#0D152C">Challenge.</strong> {{ c.challenge }}</span></div>
+              <div style="display:flex;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#E7F5F0;display:grid;place-items:center;flex-shrink:0"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/route.svg" width="15" height="15" alt=""></span><span style="font-size:14.5px;line-height:1.75;color:#3A3F55"><strong style="font-weight:500;color:#0D152C">Approach.</strong> {{ c.approach }}</span></div>
+              <div style="display:flex;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#FFF6DA;display:grid;place-items:center;flex-shrink:0"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/trending-up.svg" width="15" height="15" alt=""></span><span style="font-size:14.5px;line-height:1.75;color:#5E6275"><strong style="font-weight:500;color:#0D152C">Outcome.</strong> To be added once verified with the client.</span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ c.stack }}" as="t" hint-placeholder-count="4"><span style="height:28px;padding:0 10px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12px">{{ t }}</span></sc-for></div>
+            <a href="{{ c.href }}" style="margin-top:auto;align-self:flex-start;height:44px;padding:0 20px;border-radius:999px;background:#0D152C;color:#FFFFFF;font-size:12.5px;letter-spacing:0.06em;display:flex;align-items:center;gap:8px">READ FULL CASE STUDY <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-right.svg" width="14" height="14" alt="" style="filter:invert(1)"></a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:clamp(72px,8vw,110px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <h2 data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px)">How Each Case Study Is Structured</h2>
+        <p data-reveal="1" style="margin:0;max-width:720px;font-size:15px;line-height:1.85;color:#4A4F63">A consistent format makes projects easy to compare and easy for search engines and AI tools to summarize accurately.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">
+        <sc-for list="{{ parts }}" as="p" hint-placeholder-count="6">
+          <div data-reveal="1" data-delay="{{ p.delay }}" style="padding:20px;border-radius:8px;background:#F4F5F8;display:flex;flex-direction:column;gap:10px"><img src="{{ p.icon }}" width="22" height="22" alt=""><span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">{{ p.t }}</span><span style="font-size:13.5px;line-height:1.6;color:#4A4F63">{{ p.d }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top:clamp(56px,7vw,96px)">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICN = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+class Component extends DCLogic {
+  state = { d: null };
+  componentDidMount() { import(new URL('site-data.js', location.href).href).then((d) => this.setState({ d })); }
+  renderVals() {
+    const all = this.state.d ? this.state.d.PROJECTS : [];
+    const pick = ['brazos-smiles', 'abbasi-law-office', 'lifetime-primary-care', 'premier-oncology', 'care-plus-emergency-room', 'gentle-pediatrics'];
+    return {
+      cases: pick.map((s) => all.find((p) => p.slug === s)).filter(Boolean).map((p, i) => ({ ...p, href: 'Work.dc.html?p=' + p.slug, iconUrl: ICN(p.icon), order: i % 2 ? 2 : 0 })),
+      parts: [['file-text', 'Brief', 'Who the client is and what they asked for.'], ['circle-alert', 'Challenge', 'Constraints, problems and risks.'], ['route', 'Approach', 'Structure, design and SEO decisions.'], ['hammer', 'Build', 'Pages, features and technology.'], ['images', 'Visuals', 'Screens and details from the live site.'], ['trending-up', 'Outcome', 'Verified results only.']].map(([i, t, d], k) => ({ icon: ICN(i), t, d, delay: String(k * 60) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

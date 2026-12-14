@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Studio — Content &amp; SEO Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+input,select,textarea,button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grow{from{width:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Admin" style="min-height:100vh;display:flex;background:#F4F5F8;color:#0D152C">
+  <sc-if value="{{ sideVisible }}" hint-placeholder-val="{{ true }}">
+    <aside style="width:256px;flex-shrink:0;position:{{ sidePos }};top:0;left:0;height:100vh;z-index:60;overflow:auto;background:#FFFFFF;border-right:1px solid rgba(13,21,44,0.08);display:flex;flex-direction:column;gap:4px;padding:18px 14px;box-shadow:{{ sideShadow }}">
+      <a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#0D152C">
+        <img src="assets/brand/logo.png" alt="Mostafij Emon logo" width="32" height="32" style="display:block;width:32px;height:32px;object-fit:contain;flex-shrink:0">
+        <span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Studio</span><span style="font-size:11.5px;color:#5E6275">Content &amp; SEO</span></span>
+      </a>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:10px">
+          <span style="padding:6px 10px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7A7E90">{{ g.label }}</span>
+          <sc-for list="{{ g.items }}" as="m" hint-placeholder-count="3">
+            <button onClick="{{ m.go }}" style="display:flex;align-items:center;gap:10px;height:42px;padding:0 8px;border-radius:10px;border:0;background:{{ m.bg }};color:#0D152C;font-size:14px;text-align:left;cursor:pointer;transition:background .15s" style-hover="background:#F4F5F8">
+              <span style="width:28px;height:28px;border-radius:8px;background:{{ m.tile }};display:grid;place-items:center;flex-shrink:0;transition:background .2s"><img src="{{ m.icon }}" width="15" height="15" alt="" style="filter:{{ m.filter }}"></span>
+              <span style="flex:1;font-weight:{{ m.fw }}">{{ m.label }}</span>
+              <sc-if value="{{ m.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:{{ m.badgeBg }};color:{{ m.badgeFg }};display:grid;place-items:center;font-size:11px">{{ m.badge }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+      <div style="margin-top:auto;padding:12px;border-radius:12px;background:#F4F5F8;display:flex;align-items:center;gap:10px">
+        <span style="width:34px;height:34px;border-radius:50%;overflow:hidden;background:#FFFFFF"><img src="assets/brand/portrait-hero.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 12%;mix-blend-mode:multiply"></span>
+        <span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><span style="font-size:13.5px;font-weight:500">Mostafij Emon</span><span style="font-size:11.5px;color:#5E6275">Owner · Admin</span></span>
+      </div>
+    </aside>
+  </sc-if>
+  <sc-if value="{{ scrimVisible }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeSide }}" style="position:fixed;inset:0;z-index:55;background:rgba(13,21,44,0.25)"></div></sc-if>
+
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px clamp(14px,3vw,28px);background:rgba(255,255,255,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(13,21,44,0.07)">
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSide }}" aria-label="Open menu" style="width:44px;height:44px;border-radius:10px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/menu.svg" width="18" height="18" alt=""></button></sc-if>
+      <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5E6275;white-space:nowrap"><span>{{ modGroup }}</span><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">{{ modLabel }}</span></nav>
+      <label style="margin-left:auto;flex:1;max-width:340px;height:40px;padding:0 12px;border-radius:10px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.1);display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search.svg" width="15" height="15" alt=""><input value="{{ gq }}" onChange="{{ onGq }}" placeholder="Search pages…" aria-label="Search pages" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:13.5px;color:#0D152C"></label>
+      <span title="Changes are saved in this browser for the prototype" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;background:#FFF6DA;color:#6B4E00;font-size:11.5px;white-space:nowrap"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/flask-conical.svg" width="13" height="13" alt="">Prototype data</span>
+      <a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="height:40px;padding:0 14px;border-radius:10px;background:#0D152C;color:#FFFFFF;font-size:13px;display:flex;align-items:center;gap:8px;white-space:nowrap"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/external-link.svg" width="14" height="14" alt="" style="filter:invert(1)">View site</a>
+    </div>
+
+    <div style="padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px;max-width:1400px;width:100%">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h1 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,34px)">{{ modTitle }}</h1>
+          <p style="margin:0;font-size:14px;color:#5E6275;max-width:720px">{{ modDesc }}</p>
+        </div>
+      </div>
+
+      <sc-if value="{{ is.overview }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px;animation:rise .3s ease both">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="5">
+              <button onClick="{{ s.go }}" style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;border:1px solid rgba(13,21,44,0.07);background:#FFFFFF;text-align:left;cursor:pointer;color:#0D152C;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(13,21,44,0.25)">
+                <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:{{ s.tile }};display:grid;place-items:center"><img src="{{ s.icon }}" width="18" height="18" alt=""></span><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-up-right.svg" width="15" height="15" alt=""></span>
+                <span style="font-family:Syne,sans-serif;font-size:30px;font-weight:600;line-height:1">{{ s.v }}</span>
+                <span style="font-size:13px;color:#5E6275">{{ s.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px">
+            <div style="padding:22px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+              <div style="position:relative;width:140px;height:140px;border-radius:50%;background:conic-gradient({{ healthColor }} {{ healthDeg }},#F4F5F8 0);display:grid;place-items:center;flex-shrink:0">
+                <span style="width:112px;height:112px;border-radius:50%;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-family:Syne,sans-serif;font-size:34px;font-weight:600;line-height:1">{{ health }}</span><span style="font-size:11.5px;color:#5E6275">avg SEO score</span></span>
+              </div>
+              <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">SEO health</span>
+                <span style="font-size:13px;line-height:1.6;color:#5E6275">Diagnostic score from on-page checks. It is a guide, not a ranking guarantee.</span>
+                <sc-for list="{{ healthRows }}" as="h" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;border-radius:50%;background:{{ h.c }}"></span>{{ h.l }}<span style="margin-left:auto;color:#5E6275">{{ h.n }}</span></span></sc-for>
+                <button onClick="{{ goSeo }}" style="align-self:flex-start;height:36px;padding:0 14px;border-radius:999px;border:0;background:#17896A;color:#FFFFFF;font-size:12.5px;cursor:pointer">Fix issues</button>
+              </div>
+            </div>
+            <div style="padding:22px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">Quick actions</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6"><button onClick="{{ q.run }}" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;border:1px solid rgba(13,21,44,0.08);background:#F8F9FB;cursor:pointer;color:#0D152C;font-size:13px;text-align:left" style-hover="background:#F4F5F8"><img src="{{ q.icon }}" width="16" height="16" alt="">{{ q.label }}</button></sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px">
+            <div style="padding:22px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:4px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px;padding-bottom:8px">Content reminders</span>
+              <sc-for list="{{ reminders }}" as="r" hint-placeholder-count="3">
+                <button onClick="{{ r.open }}" style="display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-top:1px solid rgba(13,21,44,0.07);background:transparent;text-align:left;cursor:pointer;color:#0D152C">
+                  <span style="width:34px;height:34px;border-radius:10px;background:{{ r.bg }};display:grid;place-items:center;flex-shrink:0"><img src="{{ r.icon }}" width="16" height="16" alt=""></span>
+                  <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:13.5px">{{ r.t }}</span><span style="font-size:12px;color:#5E6275">{{ r.d }}</span></span>
+                  <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="15" height="15" alt="">
+                </button>
+              </sc-for>
+            </div>
+            <div style="padding:22px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:4px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px;padding-bottom:8px">Recent activity</span>
+              <sc-for list="{{ recentLog }}" as="l" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(13,21,44,0.07)">
+                  <span style="width:28px;height:28px;border-radius:50%;background:#F4F5F8;display:grid;place-items:center"><img src="{{ l.icon }}" width="13" height="13" alt=""></span>
+                  <span style="font-size:13px;line-height:1.45">{{ l.t }}</span><span style="font-size:11.5px;color:#5E6275;white-space:nowrap">{{ l.when }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.pages }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px;animation:rise .3s ease both">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+            <div style="display:flex;padding:3px;border-radius:10px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08)"><sc-for list="{{ pageTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="height:34px;padding:0 12px;border-radius:8px;border:0;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;cursor:pointer">{{ t.label }} · {{ t.n }}</button></sc-for></div>
+            <button onClick="{{ newPage }}" style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#17896A;color:#FFFFFF;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plus.svg" width="15" height="15" alt="" style="filter:invert(1)">New page</button>
+          </div>
+          <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow-x:auto">
+            <table style="width:100%;min-width:860px;border-collapse:collapse;font-size:13.5px">
+              <thead><tr style="text-align:left;color:#5E6275;font-size:12px"><th style="padding:12px 18px;font-weight:500">Page</th><th style="padding:12px;font-weight:500">Template</th><th style="padding:12px;font-weight:500">Status</th><th style="padding:12px;font-weight:500">Indexing</th><th style="padding:12px;font-weight:500">SEO</th><th style="padding:12px;font-weight:500">Updated</th><th style="padding:12px 18px"></th></tr></thead>
+              <tbody>
+                <sc-for list="{{ pageRows }}" as="p" hint-placeholder-count="8">
+                  <tr style="transition:background .15s" style-hover="background:#F8F9FB">
+                    <td style="padding:12px 18px;border-top:1px solid rgba(13,21,44,0.07)"><button onClick="{{ p.edit }}" style="display:flex;flex-direction:column;gap:2px;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;color:#0D152C"><span style="font-weight:500">{{ p.title }}</span><span style="font-size:12px;color:#5E6275">{{ p.route }}</span></button></td>
+                    <td style="padding:12px;border-top:1px solid rgba(13,21,44,0.07);color:#3A3F55">{{ p.template }}</td>
+                    <td style="padding:12px;border-top:1px solid rgba(13,21,44,0.07)"><button onClick="{{ p.toggleStatus }}" style="height:28px;padding:0 10px;border-radius:999px;border:0;background:{{ p.stBg }};color:{{ p.stFg }};font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:{{ p.stFg }}"></span>{{ p.status }}</button></td>
+                    <td style="padding:12px;border-top:1px solid rgba(13,21,44,0.07);font-size:12.5px;color:{{ p.idxColor }}">{{ p.idxLabel }}</td>
+                    <td style="padding:12px;border-top:1px solid rgba(13,21,44,0.07)"><span style="display:flex;align-items:center;gap:8px"><span style="width:60px;height:6px;border-radius:999px;background:#F4F5F8;overflow:hidden"><span style="display:block;height:100%;width:{{ p.scoreW }};background:{{ p.scoreC }};animation:grow .6s ease"></span></span><span style="font-size:12.5px">{{ p.score }}</span></span></td>
+                    <td style="padding:12px;border-top:1px solid rgba(13,21,44,0.07);font-size:12.5px;color:#5E6275">{{ p.updatedLabel }}</td>
+                    <td style="padding:12px 18px;border-top:1px solid rgba(13,21,44,0.07)"><span style="display:flex;gap:6px;justify-content:flex-end"><a href="{{ p.href }}" target="_blank" aria-label="Preview" style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/eye.svg" width="14" height="14" alt=""></a><button onClick="{{ p.edit }}" aria-label="Edit" style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/pencil.svg" width="14" height="14" alt=""></button><button onClick="{{ p.askDelete }}" aria-label="Delete" style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/trash-2.svg" width="14" height="14" alt=""></button></span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <sc-if value="{{ noPages }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#5E6275;font-size:14px;border-top:1px solid rgba(13,21,44,0.07)">No pages match.</div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.content }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px;animation:rise .3s ease both">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+            <div style="display:flex;padding:3px;border-radius:10px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08)"><sc-for list="{{ colTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="height:34px;padding:0 12px;border-radius:8px;border:0;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px"><img src="{{ t.icon }}" width="14" height="14" alt="" style="filter:{{ t.filter }}">{{ t.label }} · {{ t.n }}</button></sc-for></div>
+            <button onClick="{{ newItem }}" style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#17896A;color:#FFFFFF;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plus.svg" width="15" height="15" alt="" style="filter:invert(1)">New {{ colSingular }}</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px">
+            <sc-for list="{{ colItems }}" as="c" hint-placeholder-count="6">
+              <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden;display:flex;flex-direction:column">
+                <div style="position:relative;aspect-ratio:3/2;background:#FFFFFF;overflow:hidden;border-bottom:1px solid rgba(13,21,44,0.06)"><img src="{{ c.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box"><button onClick="{{ c.toggleFeat }}" aria-label="Feature" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:{{ c.starBg }};cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/star.svg" width="15" height="15" alt="" style="filter:{{ c.starF }}"></button></div>
+                <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1">
+                  <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:500;font-size:14.5px;line-height:1.35">{{ c.title }}</span><span style="font-size:12px;color:#5E6275">{{ c.sub }}</span></span>
+                  <span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <button onClick="{{ c.toggleStatus }}" style="height:28px;padding:0 10px;border-radius:999px;border:0;background:{{ c.stBg }};color:{{ c.stFg }};font-size:12px;cursor:pointer">{{ c.status }}</button>
+                    <span style="display:flex;gap:6px"><a href="{{ c.href }}" target="_blank" aria-label="Preview" style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/eye.svg" width="14" height="14" alt=""></a><button onClick="{{ c.edit }}" aria-label="Edit" style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/pencil.svg" width="14" height="14" alt=""></button></span>
+                  </span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.media }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;animation:rise .3s ease both">
+          <div style="flex:999 1 480px;display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <sc-for list="{{ mediaFilters }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font-size:12.5px;cursor:pointer">{{ f.label }} · {{ f.n }}</button></sc-for>
+              <label style="margin-left:auto;height:38px;padding:0 14px;border-radius:10px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/upload.svg" width="15" height="15" alt="" style="filter:invert(1)">Upload<input type="file" accept="image/*" multiple="{{ true }}" onChange="{{ onUpload }}" style="display:none"></label>
+            </div>
+            <sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:10px;background:#FFFFFF;display:flex;align-items:center;gap:12px;font-size:13px"><span style="width:16px;height:16px;border-radius:50%;border:2px solid #17896A;border-right-color:transparent;animation:spin .7s linear infinite"></span>Uploading… <span style="flex:1;height:6px;border-radius:999px;background:#F4F5F8;overflow:hidden"><span style="display:block;height:100%;width:{{ uploadPct }};background:#17896A;transition:width .2s"></span></span></div></sc-if>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+              <sc-for list="{{ mediaItems }}" as="m" hint-placeholder-count="12">
+                <button onClick="{{ m.pick }}" style="position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid {{ m.bd }};padding:0;background:#F4F5F8;cursor:pointer">
+                  <img src="{{ m.src }}" alt="{{ m.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+                  <sc-if value="{{ m.noAlt }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:6px;top:6px;height:22px;padding:0 8px;border-radius:999px;background:#FFF6DA;color:#6B4E00;font-size:11px;display:flex;align-items:center">No alt</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1 1 280px;max-width:380px;position:sticky;top:84px;padding:18px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+            <div style="aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#F4F5F8"><img src="{{ asset.src }}" alt="" style="width:100%;height:100%;object-fit:contain"></div>
+            <span style="font-size:12px;color:#5E6275">{{ asset.file }} · {{ asset.type }}</span>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Alt text <span style="color:{{ asset.altC }}">{{ asset.altHint }}</span><textarea value="{{ asset.alt }}" onChange="{{ onAlt }}" rows="2" style="padding:10px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13.5px;color:#0D152C;resize:vertical;outline:none"></textarea></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Title<input value="{{ asset.title }}" onChange="{{ onATitle }}" style="height:40px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13.5px;color:#0D152C;outline:none"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Caption<input value="{{ asset.caption }}" onChange="{{ onACaption }}" style="height:40px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13.5px;color:#0D152C;outline:none"></label>
+            <button onClick="{{ saveAsset }}" style="height:40px;border-radius:10px;border:0;background:#0D152C;color:#FFFFFF;font-size:13px;cursor:pointer">Save details</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.seo }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;animation:rise .3s ease both">
+          <div style="flex:1 1 240px;max-width:300px;position:sticky;top:84px;padding:8px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 110px);overflow:auto">
+            <sc-for list="{{ seoList }}" as="p" hint-placeholder-count="8">
+              <button onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:0;background:{{ p.bg }};text-align:left;cursor:pointer;color:#0D152C">
+                <span style="width:36px;height:36px;border-radius:50%;background:conic-gradient({{ p.c }} {{ p.deg }},#F4F5F8 0);display:grid;place-items:center;flex-shrink:0"><span style="width:28px;height:28px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;font-size:10.5px">{{ p.score }}</span></span>
+                <span style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:13.5px">{{ p.title }}</span><span style="font-size:11.5px;color:#5E6275">{{ p.issues }}</span></span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="flex:999 1 480px;display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px">{{ sp.title }}</span><span style="display:flex;gap:8px"><button onClick="{{ sp.editFull }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:12.5px;cursor:pointer">Open in editor</button><button onClick="{{ sp.save }}" style="height:34px;padding:0 14px;border-radius:8px;border:0;background:#17896A;color:#FFFFFF;font-size:12.5px;cursor:pointer">Save SEO</button></span></div>
+              <div style="padding:16px;border-radius:10px;background:#F8F9FB;border:1px solid rgba(13,21,44,0.06);display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:11.5px;color:#5E6275">Search result preview</span>
+                <span style="font-size:12.5px;color:#3A3F55">mostafijemon.com{{ sp.route }}</span>
+                <span style="font-size:18px;color:#1A0DAB;line-height:1.3">{{ sp.serpTitle }}</span>
+                <span style="font-size:13.5px;color:#4D5156;line-height:1.5">{{ sp.serpDesc }}</span>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275"><span style="display:flex;justify-content:space-between">SEO title<span style="color:{{ sp.tC }}">{{ sp.tLen }} / 60</span></span><input value="{{ sp.seoTitle }}" onChange="{{ sp.onTitle }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;outline:none"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275"><span style="display:flex;justify-content:space-between">Meta description<span style="color:{{ sp.dC }}">{{ sp.dLen }} / 160</span></span><textarea value="{{ sp.metaDesc }}" onChange="{{ sp.onDesc }}" rows="3" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;resize:vertical;outline:none"></textarea></label>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Focus keyphrase<input value="{{ sp.keyphrase }}" onChange="{{ sp.onKey }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;outline:none"></label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Canonical URL<input value="{{ sp.canonical }}" onChange="{{ sp.onCanon }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;outline:none"></label>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:18px">
+                <button onClick="{{ sp.toggleIndex }}" style="display:flex;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;font-size:13.5px;color:#0D152C;padding:0"><span style="width:40px;height:24px;border-radius:999px;padding:3px;background:{{ sp.idxBg }};display:flex;justify-content:{{ sp.idxJ }};transition:background .2s"><span style="width:18px;height:18px;border-radius:50%;background:#FFFFFF"></span></span>Allow indexing</button>
+                <button onClick="{{ sp.toggleFollow }}" style="display:flex;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;font-size:13.5px;color:#0D152C;padding:0"><span style="width:40px;height:24px;border-radius:999px;padding:3px;background:{{ sp.folBg }};display:flex;justify-content:{{ sp.folJ }};transition:background .2s"><span style="width:18px;height:18px;border-radius:50%;background:#FFFFFF"></span></span>Follow links</button>
+              </div>
+            </div>
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:8px">
+              <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Analysis</span><span style="font-size:13px;color:{{ sp.scoreC }}">{{ sp.score }} / 100</span></span>
+              <sc-for list="{{ sp.checks }}" as="c" hint-placeholder-count="10"><span style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;padding:6px 0;border-top:1px solid rgba(13,21,44,0.06)"><img src="{{ c.icon }}" width="16" height="16" alt="" style="margin-top:2px;flex-shrink:0">{{ c.t }}</span></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.ai }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;animation:rise .3s ease both">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/id-card.svg" width="17" height="17" alt="">Entity profile</span>
+              <span style="font-size:12.5px;color:#5E6275;line-height:1.5">The single source of truth for who you are. Used in Person schema, llms.txt and consistency checks.</span>
+              <sc-for list="{{ entityFields }}" as="f" hint-placeholder-count="5"><label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">{{ f.label }}<input value="{{ f.v }}" onChange="{{ f.on }}" style="height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13.5px;color:#0D152C;outline:none"></label></sc-for>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Same-as profiles (one URL per line)<textarea value="{{ entity.sameAs }}" onChange="{{ onSameAs }}" rows="3" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13px;color:#0D152C;resize:vertical;outline:none"></textarea></label>
+            </div>
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:6px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;padding-bottom:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/bot.svg" width="17" height="17" alt="">AI crawler policy</span>
+              <sc-for list="{{ crawlers }}" as="c" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(13,21,44,0.06)">
+                  <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:13.5px">{{ c.name }}</span><span style="font-size:11.5px;color:#5E6275">{{ c.org }}</span></span>
+                  <button onClick="{{ c.toggle }}" aria-label="Toggle {{ c.name }}" style="width:40px;height:24px;border-radius:999px;border:0;padding:3px;background:{{ c.bg }};cursor:pointer;display:flex;justify-content:{{ c.j }};transition:background .2s"><span style="width:18px;height:18px;border-radius:50%;background:#FFFFFF"></span></button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:8px">
+              <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">AI search readiness</span><span style="font-size:13px;color:#17896A">{{ aiPassed }} / {{ aiTotal }}</span></span>
+              <sc-for list="{{ aiChecks }}" as="c" hint-placeholder-count="7"><span style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;padding:6px 0;border-top:1px solid rgba(13,21,44,0.06)"><img src="{{ c.icon }}" width="16" height="16" alt="" style="margin-top:2px;flex-shrink:0">{{ c.t }}</span></sc-for>
+              <span style="font-size:11.5px;color:#5E6275;margin-top:4px">These checks improve clarity for AI-assisted search. They do not guarantee inclusion or ranking.</span>
+            </div>
+            <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(13,21,44,0.07)"><span style="font-size:13.5px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/file-text.svg" width="15" height="15" alt="">/llms.txt <span style="font-size:11.5px;color:#5E6275">· generated</span></span><button onClick="{{ copyLlms }}" style="height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:12px;cursor:pointer">{{ llmsCopy }}</button></div>
+              <pre style="margin:0;padding:16px;max-height:320px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;color:#0D152C">{{ llms }}</pre>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.schema }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;animation:rise .3s ease both">
+          <div style="flex:1 1 280px;max-width:380px;padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Page<select value="{{ schemaPageId }}" onChange="{{ onSchemaPage }}" style="height:42px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;background:#FFFFFF"><sc-for list="{{ pageOptions }}" as="o" hint-placeholder-count="8"><option value="{{ o.id }}">{{ o.title }}</option></sc-for></select></label>
+            <span style="font-size:12.5px;color:#5E6275">Schema type</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ schemaTypes }}" as="t" hint-placeholder-count="7"><button onClick="{{ t.pick }}" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:12.5px;cursor:pointer">{{ t.label }}</button></sc-for></div>
+            <button onClick="{{ toggleBreadcrumb }}" style="display:flex;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;font-size:13.5px;color:#0D152C;padding:0"><span style="width:40px;height:24px;border-radius:999px;padding:3px;background:{{ bcBg }};display:flex;justify-content:{{ bcJ }}"><span style="width:18px;height:18px;border-radius:50%;background:#FFFFFF"></span></span>Include BreadcrumbList</button>
+            <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid rgba(13,21,44,0.07)">
+              <span style="font-size:13.5px;font-weight:500">Validation</span>
+              <sc-for list="{{ schemaChecks }}" as="c" hint-placeholder-count="4"><span style="display:flex;gap:10px;font-size:13px;line-height:1.5"><img src="{{ c.icon }}" width="15" height="15" alt="" style="margin-top:2px">{{ c.t }}</span></sc-for>
+            </div>
+          </div>
+          <div style="flex:999 1 420px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(13,21,44,0.07)"><span style="font-size:13.5px">JSON-LD preview</span><button onClick="{{ copySchema }}" style="height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:12px;cursor:pointer">{{ schemaCopy }}</button></div>
+            <pre style="margin:0;padding:16px;max-height:520px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.65;color:#0D152C">{{ jsonld }}</pre>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.technical }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px;animation:rise .3s ease both">
+          <div style="display:flex;padding:3px;border-radius:10px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);align-self:flex-start;flex-wrap:wrap"><sc-for list="{{ techTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" style="height:34px;padding:0 12px;border-radius:8px;border:0;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px"><img src="{{ t.icon }}" width="14" height="14" alt="" style="filter:{{ t.filter }}">{{ t.label }}</button></sc-for></div>
+          <sc-if value="{{ tt.sitemap }}" hint-placeholder-val="{{ true }}">
+            <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden">
+              <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:13.5px">/sitemap.xml · {{ sitemapCount }} URLs</span><button onClick="{{ regenSitemap }}" style="height:34px;padding:0 12px;border-radius:8px;border:0;background:#17896A;color:#FFFFFF;font-size:12.5px;cursor:pointer">Regenerate</button></div>
+              <sc-for list="{{ sitemapRows }}" as="s" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid rgba(13,21,44,0.07);font-size:13px"><img src="{{ s.icon }}" width="15" height="15" alt=""><span style="flex:1">mostafijemon.com{{ s.route }}</span><span style="color:#5E6275">{{ s.reason }}</span></div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ tt.robots }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px">
+              <label style="padding:18px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:8px;font-size:13px;color:#5E6275">Custom rules (appended)<textarea value="{{ robotsCustom }}" onChange="{{ onRobots }}" rows="10" style="padding:12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#0D152C;resize:vertical;outline:none"></textarea><span style="font-size:11.5px">AI crawler rules come from the AI Search module.</span></label>
+              <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden"><div style="padding:12px 16px;border-bottom:1px solid rgba(13,21,44,0.07);font-size:13.5px">/robots.txt · live preview</div><pre style="margin:0;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.65;white-space:pre-wrap;color:#0D152C">{{ robots }}</pre></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ tt.redirects }}" hint-placeholder-val="{{ false }}">
+            <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden">
+              <div style="padding:14px 18px;display:grid;grid-template-columns:1fr 1fr 110px auto;gap:8px;align-items:end">
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5E6275">From<input value="{{ rd.from }}" onChange="{{ onRdFrom }}" placeholder="/old-page/" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid {{ rdBd }};font-size:13px;outline:none"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5E6275">To<input value="{{ rd.to }}" onChange="{{ onRdTo }}" placeholder="/new-page/" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid {{ rdBd }};font-size:13px;outline:none"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5E6275">Type<select value="{{ rd.type }}" onChange="{{ onRdType }}" style="height:38px;padding:0 8px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13px;background:#FFFFFF"><option>301</option><option>302</option><option>410</option></select></label>
+                <button onClick="{{ addRedirect }}" style="height:38px;padding:0 14px;border-radius:8px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;cursor:pointer">Add</button>
+              </div>
+              <span style="display:block;padding:0 18px 10px;font-size:12px;color:#B3261E">{{ rdErr }}</span>
+              <sc-for list="{{ redirects }}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:1fr 24px 1fr 60px 36px;gap:8px;align-items:center;padding:10px 18px;border-top:1px solid rgba(13,21,44,0.07);font-size:13px"><span>{{ r.from }}</span><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/arrow-right.svg" width="14" height="14" alt=""><span>{{ r.to }}</span><span style="height:24px;padding:0 8px;border-radius:999px;background:#F4F5F8;display:grid;place-items:center;font-size:11.5px">{{ r.type }}</span><button onClick="{{ r.remove }}" aria-label="Delete redirect" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/trash-2.svg" width="13" height="13" alt=""></button></div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ tt.diagnostics }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button onClick="{{ runCrawl }}" style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#0D152C;color:#FFFFFF;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/scan-search.svg" width="15" height="15" alt="" style="filter:invert(1);animation:{{ crawlAnim }}">{{ crawlLabel }}</button><span style="font-size:12.5px;color:#5E6275">Checks internal configuration only — no live HTTP requests in the prototype.</span></div>
+              <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden"><sc-for list="{{ diagnostics }}" as="d" hint-placeholder-count="5"><div style="display:flex;gap:12px;align-items:flex-start;padding:12px 18px;border-top:1px solid rgba(13,21,44,0.07);font-size:13.5px"><img src="{{ d.icon }}" width="16" height="16" alt="" style="margin-top:2px">{{ d.t }}</div></sc-for></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.navigation }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;animation:rise .3s ease both">
+          <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden">
+            <div style="padding:14px 18px;font-family:Syne,sans-serif;font-weight:600;font-size:16px">Main navigation</div>
+            <sc-for list="{{ navRows }}" as="n" hint-placeholder-count="8">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid rgba(13,21,44,0.07);opacity:{{ n.op }}">
+                <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/grip-vertical.svg" width="15" height="15" alt="">
+                <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:14px">{{ n.label }}</span><span style="font-size:11.5px;color:#5E6275">{{ n.href }}</span></span>
+                <button onClick="{{ n.up }}" aria-label="Move up" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-up.svg" width="14" height="14" alt=""></button>
+                <button onClick="{{ n.down }}" aria-label="Move down" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-down.svg" width="14" height="14" alt=""></button>
+                <button onClick="{{ n.toggle }}" aria-label="Toggle visibility" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(13,21,44,0.1);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="{{ n.eye }}" width="14" height="14" alt=""></button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Live preview</span>
+            <div style="padding:12px 14px;border-radius:10px;background:#F4F5F8;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px"><sc-for list="{{ navPreview }}" as="n" hint-placeholder-count="8"><span>{{ n }}</span></sc-for></div>
+            <span style="font-size:12.5px;color:#5E6275">Hidden items stay in the menu config but are not rendered on the public site.</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.settings }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;animation:rise .3s ease both">
+          <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Website identity &amp; defaults</span>
+            <sc-for list="{{ settingFields }}" as="f" hint-placeholder-count="6"><label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">{{ f.label }}<input value="{{ f.v }}" onChange="{{ f.on }}" style="height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:13.5px;color:#0D152C;outline:none"></label></sc-for>
+            <button onClick="{{ saveSettings }}" style="align-self:flex-start;height:40px;padding:0 16px;border-radius:10px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;cursor:pointer">Save settings</button>
+          </div>
+          <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Brand assets</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="aspect-ratio:1;border-radius:10px;background:#F4F5F8;display:grid;place-items:center;position:relative"><img src="assets/brand/logo.png" alt="Mostafij Emon logo" width="60" height="60" style="display:block;width:60px;height:60px;object-fit:contain;flex-shrink:0"><span style="position:absolute;bottom:8px;font-size:11.5px;color:#5E6275">Logo</span></div>
+              <div style="aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:#F4F5F8"><img src="assets/illustrations/web.webp" alt="" style="width:100%;height:100%;object-fit:contain"><span style="position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11.5px;color:#5E6275">Default social image</span></div>
+            </div>
+            <span style="font-size:12.5px;color:#5E6275">Colors: <span style="display:inline-flex;gap:4px;vertical-align:middle"><span style="width:16px;height:16px;border-radius:4px;background:#0D152C"></span><span style="width:16px;height:16px;border-radius:4px;background:#17896A"></span><span style="width:16px;height:16px;border-radius:4px;background:#3CC29A"></span><span style="width:16px;height:16px;border-radius:4px;background:#F2C94C"></span><span style="width:16px;height:16px;border-radius:4px;background:#F4F5F8;border:1px solid rgba(13,21,44,0.1)"></span></span> · Fonts: Syne, Lexend</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;animation:rise .3s ease both">
+          <sc-for list="{{ integrations }}" as="i" hint-placeholder-count="6">
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:12px">
+              <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:#F4F5F8;display:grid;place-items:center"><img src="{{ i.icon }}" width="20" height="20" alt=""></span><span style="height:26px;padding:0 10px;border-radius:999px;background:{{ i.stBg }};color:{{ i.stFg }};display:flex;align-items:center;gap:6px;font-size:11.5px"><span style="width:6px;height:6px;border-radius:50%;background:{{ i.stFg }}"></span>{{ i.status }}</span></span>
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">{{ i.name }}</span>
+              <span style="font-size:13px;line-height:1.55;color:#5E6275;flex:1">{{ i.d }}</span>
+              <button onClick="{{ i.action }}" style="height:38px;border-radius:10px;border:1px solid {{ i.btnBd }};background:{{ i.btnBg }};color:{{ i.btnFg }};font-size:13px;cursor:pointer">{{ i.btn }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.audit }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;animation:rise .3s ease both">
+          <div style="flex:999 1 480px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);overflow:hidden;min-width:0">
+            <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Audit log</span><div style="display:flex;gap:6px"><sc-for list="{{ logFilters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" style="height:30px;padding:0 10px;border-radius:999px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font-size:12px;cursor:pointer">{{ f.label }}</button></sc-for></div></div>
+            <sc-for list="{{ logRows }}" as="l" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 18px;border-top:1px solid rgba(13,21,44,0.07)"><span style="width:28px;height:28px;border-radius:50%;background:#F4F5F8;display:grid;place-items:center"><img src="{{ l.icon }}" width="13" height="13" alt=""></span><span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:13.5px">{{ l.t }}</span><span style="font-size:11.5px;color:#5E6275">{{ l.user }} · {{ l.kind }}</span></span><span style="font-size:11.5px;color:#5E6275;white-space:nowrap">{{ l.when }}</span></div></sc-for>
+          </div>
+          <div style="flex:1 1 280px;max-width:400px;display:flex;flex-direction:column;gap:16px">
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:10px">
+              <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Backups</span><button onClick="{{ createBackup }}" style="height:32px;padding:0 12px;border-radius:8px;border:0;background:#17896A;color:#FFFFFF;font-size:12.5px;cursor:pointer">Create backup</button></span>
+              <sc-for list="{{ backups }}" as="b" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(13,21,44,0.07);font-size:13px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/archive.svg" width="15" height="15" alt=""><span style="flex:1">{{ b.label }}</span><span style="color:#5E6275;font-size:12px">{{ b.size }}</span></div></sc-for>
+              <sc-if value="{{ noBackups }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#5E6275">No backups yet.</span></sc-if>
+            </div>
+            <div style="padding:20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.07);display:flex;flex-direction:column;gap:8px">
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">Users &amp; roles</span>
+              <sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(13,21,44,0.07)"><img src="{{ r.icon }}" width="16" height="16" alt="" style="margin-top:2px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13.5px">{{ r.t }}</span><span style="font-size:12px;color:#5E6275">{{ r.d }}</span></span></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+
+  <sc-if value="{{ editorOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeEditor }}" style="position:fixed;inset:0;z-index:80;background:rgba(13,21,44,0.25);animation:fadeIn .2s ease">
+      <aside onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="Edit" style="position:absolute;top:0;right:0;bottom:0;width:min(100%,640px);background:#F4F5F8;display:flex;flex-direction:column;animation:slideIn .35s cubic-bezier(.7,0,.2,1) both">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;background:#FFFFFF;border-bottom:1px solid rgba(13,21,44,0.08)">
+          <span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="font-size:11.5px;color:#5E6275">{{ ed.kindLabel }}</span><span style="font-family:Syne,sans-serif;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ed.title }}</span></span>
+          <span style="height:28px;padding:0 10px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12px">SEO {{ ed.score }}</span>
+          <button onClick="{{ closeEditor }}" aria-label="Close" style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/x.svg" width="16" height="16" alt=""></button>
+        </div>
+        <div style="display:flex;gap:4px;padding:10px 18px 0;background:#FFFFFF;border-bottom:1px solid rgba(13,21,44,0.08)"><sc-for list="{{ edTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" style="height:40px;padding:0 12px;border:0;border-bottom:2px solid {{ t.bd }};background:transparent;color:{{ t.fg }};font-size:13.5px;cursor:pointer;margin-bottom:-1px">{{ t.label }}</button></sc-for></div>
+        <div style="flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px">
+          <sc-if value="{{ et.content }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Title<input value="{{ ed.title }}" onChange="{{ ed.onTitle }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid {{ ed.titleBd }};font-size:14px;color:#0D152C;outline:none;background:#FFFFFF"><span style="color:#B3261E">{{ ed.titleErr }}</span></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">H1 heading<input value="{{ ed.h1 }}" onChange="{{ ed.onH1 }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;outline:none;background:#FFFFFF"></label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Slug<input value="{{ ed.slug }}" onChange="{{ ed.onSlug }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;color:#0D152C;outline:none;background:#FFFFFF"></label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Status<select value="{{ ed.status }}" onChange="{{ ed.onStatus }}" style="height:42px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;background:#FFFFFF"><option>Published</option><option>Draft</option><option>Scheduled</option></select></label>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Template<select value="{{ ed.template }}" onChange="{{ ed.onTemplate }}" style="height:42px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;background:#FFFFFF"><option>Landing</option><option>Standard</option><option>Directory</option><option>Detail</option><option>Article</option><option>Legal</option></select></label>
+              <span style="font-size:12.5px;color:#5E6275">Content blocks</span>
+              <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ ed.blocks }}" as="b" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.08);font-size:13.5px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/grip-vertical.svg" width="14" height="14" alt=""><img src="{{ b.icon }}" width="15" height="15" alt=""><span style="flex:1">{{ b.t }}</span><button onClick="{{ b.remove }}" aria-label="Remove block" style="width:28px;height:28px;border-radius:6px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/x.svg" width="13" height="13" alt=""></button></div></sc-for></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ blockTypes }}" as="b" hint-placeholder-count="7"><button onClick="{{ b.add }}" style="height:32px;padding:0 10px;border-radius:999px;border:1px dashed rgba(13,21,44,0.25);background:transparent;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px"><img src="{{ b.icon }}" width="13" height="13" alt="">{{ b.t }}</button></sc-for></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ et.seo }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275"><span style="display:flex;justify-content:space-between">SEO title<span>{{ ed.tLen }} / 60</span></span><input value="{{ ed.seoTitle }}" onChange="{{ ed.onSeoTitle }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;outline:none;background:#FFFFFF"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275"><span style="display:flex;justify-content:space-between">Meta description<span>{{ ed.dLen }} / 160</span></span><textarea value="{{ ed.metaDesc }}" onChange="{{ ed.onMeta }}" rows="3" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;resize:vertical;outline:none;background:#FFFFFF"></textarea></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Focus keyphrase<input value="{{ ed.keyphrase }}" onChange="{{ ed.onKey }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;outline:none;background:#FFFFFF"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">Open Graph title<input value="{{ ed.ogTitle }}" onChange="{{ ed.onOg }}" placeholder="Defaults to SEO title" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;outline:none;background:#FFFFFF"></label>
+              <div style="padding:14px;border-radius:10px;background:#FFFFFF;display:flex;flex-direction:column;gap:2px"><span style="font-size:11.5px;color:#5E6275">Preview</span><span style="font-size:12px;color:#3A3F55">mostafijemon.com{{ ed.route }}</span><span style="font-size:17px;color:#1A0DAB">{{ ed.serpTitle }}</span><span style="font-size:13px;color:#4D5156;line-height:1.5">{{ ed.serpDesc }}</span></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ et.revisions }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ ed.revs }}" as="r" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;background:#FFFFFF;font-size:13.5px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/history.svg" width="15" height="15" alt=""><span style="flex:1">{{ r.t }}</span><span style="font-size:12px;color:#5E6275">{{ r.when }}</span></div></sc-for><sc-if value="{{ ed.noRevs }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#5E6275">No revisions yet — saving creates one.</span></sc-if></div>
+          </sc-if>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;padding:14px 18px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.08)">
+          <a href="{{ ed.href }}" target="_blank" style="height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(13,21,44,0.12);color:#0D152C;font-size:13px;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/eye.svg" width="14" height="14" alt="">Preview</a>
+          <span style="display:flex;gap:8px"><button onClick="{{ closeEditor }}" style="height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:13px;cursor:pointer">Cancel</button><button onClick="{{ saveEditor }}" style="height:42px;padding:0 18px;border-radius:10px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;cursor:pointer">Save changes</button></span>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ cancelConfirm }}" style="position:fixed;inset:0;z-index:90;background:rgba(13,21,44,0.3);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div onClick="{{ stop }}" role="alertdialog" aria-modal="true" style="width:100%;max-width:420px;padding:24px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px;animation:rise .2s ease both">
+        <span style="width:44px;height:44px;border-radius:50%;background:#FDECEA;display:grid;place-items:center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/trash-2.svg" width="19" height="19" alt=""></span>
+        <span style="font-family:Syne,sans-serif;font-weight:600;font-size:18px">Delete “{{ confirmTitle }}”?</span>
+        <span style="font-size:13.5px;line-height:1.6;color:#5E6275">The page will be removed from the sitemap. Consider adding a redirect so existing links keep working.</span>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px"><button onClick="{{ cancelConfirm }}" style="height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:13px;cursor:pointer">Cancel</button><button onClick="{{ doDelete }}" style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#B3261E;color:#FFFFFF;font-size:13px;cursor:pointer">Delete page</button></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ intOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeInt }}" style="position:fixed;inset:0;z-index:90;background:rgba(13,21,44,0.3);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div onClick="{{ stop }}" role="dialog" aria-modal="true" style="width:100%;max-width:440px;padding:24px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px;animation:rise .2s ease both">
+        <span style="font-family:Syne,sans-serif;font-weight:600;font-size:18px">Connect {{ intName }}</span>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#5E6275">{{ intField }}<input value="{{ intVal }}" onChange="{{ onIntVal }}" placeholder="{{ intPh }}" style="height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,21,44,0.14);font-size:14px;outline:none"></label>
+        <span style="font-size:12px;line-height:1.55;color:#5E6275">Credentials are stored server-side in production and never exposed to the browser. In this prototype the value is only kept locally.</span>
+        <div style="display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ closeInt }}" style="height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:13px;cursor:pointer">Cancel</button><button onClick="{{ saveInt }}" style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#17896A;color:#FFFFFF;font-size:13px;cursor:pointer">Save</button></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:fixed;right:20px;bottom:20px;z-index:100;max-width:340px;padding:12px 16px;border-radius:12px;background:#0D152C;color:#FFFFFF;font-size:13.5px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px -14px rgba(13,21,44,0.5);animation:rise .25s ease"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg" width="16" height="16" alt="" style="filter:invert(1)">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICN = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+const UN = (id) => `https://images.unsplash.com/photo-${id}?w=400&q=70&auto=format&fit=crop`;
+const STORE = 'me_studio_v1';
+
+// Module registry — add a module here + a template block to extend the dashboard.
+const MODULES = [
+  { key: 'overview', label: 'Overview', icon: 'layout-dashboard', group: 'Workspace', tile: '#E7F5F0', desc: 'Content, SEO health, reminders and recent activity at a glance.' },
+  { key: 'pages', label: 'Pages', icon: 'file-text', group: 'Content', tile: '#E7F5F0', desc: 'Create, edit, publish and delete pages. Each page has its own template, slug, indexing and SEO.' },
+  { key: 'content', label: 'Content library', icon: 'library', group: 'Content', tile: '#E7F5F0', desc: 'Articles, projects and products — the collections behind the Insights, Work and Products pages.' },
+  { key: 'media', label: 'Media', icon: 'images', group: 'Content', tile: '#E7F5F0', desc: 'Every image on the site, with alt text, title and caption management.' },
+  { key: 'seo', label: 'SEO', icon: 'search-check', group: 'Search', tile: '#FFF6DA', desc: 'Per-page titles, descriptions, keyphrases, canonicals and robots directives, with live analysis.' },
+  { key: 'ai', label: 'AI search', icon: 'sparkles', group: 'Search', tile: '#FFF6DA', desc: 'Entity profile, AI crawler policy, llms.txt and AI search readiness checks.' },
+  { key: 'schema', label: 'Schema', icon: 'braces', group: 'Search', tile: '#FFF6DA', desc: 'Structured data per page with JSON-LD preview and validation.' },
+  { key: 'technical', label: 'Technical SEO', icon: 'wrench', group: 'Search', tile: '#FFF6DA', desc: 'Sitemap, robots.txt, redirects and configuration diagnostics.' },
+  { key: 'navigation', label: 'Navigation', icon: 'menu', group: 'Site', tile: '#E9EBF3', desc: 'Order and visibility of the main menu.' },
+  { key: 'settings', label: 'Settings', icon: 'settings', group: 'Site', tile: '#E9EBF3', desc: 'Website identity, contact details and default SEO values.' },
+  { key: 'integrations', label: 'Integrations', icon: 'plug', group: 'Site', tile: '#E9EBF3', desc: 'Connect search and analytics services. Status is shown honestly — nothing is faked.' },
+  { key: 'audit', label: 'Security & audit', icon: 'shield-check', group: 'Site', tile: '#E9EBF3', desc: 'Admin activity log, backups and roles.' },
+];
+const GROUPS = ['Workspace', 'Content', 'Search', 'Site'];
+const SCHEMA_TYPES = ['WebPage', 'ProfilePage', 'CollectionPage', 'Service', 'SoftwareApplication', 'Article', 'ContactPage'];
+const BLOCK_TYPES = [['Heading', 'heading'], ['Text', 'pilcrow'], ['Image', 'image'], ['Table', 'table'], ['FAQ', 'circle-help'], ['Callout', 'lightbulb'], ['Code', 'code-xml']];
+const P = (id, title, route, href, template, kp, schema, words, updated, extra = {}) => ({ id, title, h1: title, slug: route.replace(/\//g, '') || 'home', route, href, template, status: 'Published', index: true, follow: true,
+  seoTitle: '', metaDesc: '', keyphrase: kp, canonical: 'https://mostafijemon.com' + route, ogTitle: '', ogImage: true, schema, breadcrumb: route !== '/', words, updated, blocks: ['Hero', 'Text', 'Image', 'FAQ'], revs: [], ...extra });
+const PAGES0 = [
+  P('home', 'Home', '/', 'Mostafij%20Emon%20Portfolio%20v3.dc.html', 'Landing', 'wordpress web developer', 'WebPage', 1200, 2, { seoTitle: 'Mostafij Emon — WordPress Web Developer & SEO Specialist', metaDesc: 'WordPress web developer and SEO specialist building fast, SEO-friendly websites and WordPress.org plugins for clinics, law firms and local businesses.', h1: 'Mostafij Emon' }),
+  P('about', 'About', '/about/', 'About.dc.html', 'Standard', 'mostafij emon', 'ProfilePage', 1500, 1, { seoTitle: 'About Mostafij Emon — WordPress Developer & Plugin Author', metaDesc: 'Mostafij Emon is a WordPress web developer, SEO specialist and WordPress.org plugin author based in Bangladesh, working with clients worldwide.', h1: 'About Mostafij Emon' }),
+  P('services', 'Services', '/services/', 'Services.dc.html', 'Standard', 'wordpress web design', 'Service', 2200, 1, { seoTitle: 'WordPress Web Design, SEO & Plugin Services', metaDesc: 'Custom WordPress web design, SEO, Google Business Profile, maintenance and WooCommerce services for growing businesses in the USA and worldwide.', h1: 'WordPress Design, SEO & Digital Services for Growing Businesses' }),
+  P('work', 'Work', '/work/', 'Work.dc.html', 'Directory', 'wordpress portfolio', 'CollectionPage', 900, 5, { seoTitle: 'Portfolio — WordPress Websites for Healthcare & Law', metaDesc: 'WordPress websites for dental practices, clinics and law firms.', h1: 'Websites Built for Healthcare, Legal & Local Businesses' }),
+  P('engineering', 'Engineering', '/engineering/', 'Engineering.dc.html', 'Standard', 'wordpress engineering', 'WebPage', 1900, 3, { seoTitle: 'Engineering — How I Build WordPress Sites & Plugins', metaDesc: 'The architecture, security, performance, technical SEO and accessibility standards behind every WordPress website and plugin I build.', h1: 'How I Engineer Reliable WordPress Websites & Plugins' }),
+  P('products', 'Products', '/products/', 'Products.dc.html', 'Directory', 'wordpress plugins', 'CollectionPage', 1100, 4, { seoTitle: 'WordPress Plugins by Mostafij Emon', metaDesc: 'Four WordPress plugins approved on WordPress.org: FusionWrite AI, Mass Meta Creator AI, Nexcode Shield and Nexus Lead Suite — free to install.', h1: 'WordPress Plugins Published on WordPress.org' }),
+  P('case-studies', 'Case studies', '/case-studies/', 'Case-Studies.dc.html', 'Directory', 'wordpress case study', 'CollectionPage', 800, 12, { seoTitle: 'Case Studies', metaDesc: '', h1: 'Project Case Studies: Problem, Process & Build' }),
+  P('insights', 'Insights', '/insights/', 'Insights.dc.html', 'Directory', 'seo articles', 'CollectionPage', 600, 6, { seoTitle: 'Insights — Web Design, SEO & WordPress Articles', metaDesc: 'Practical articles on web design, SEO, AI search, Google Business Profile and WordPress plugin development.', h1: 'Expert Insights on Web Design, SEO & WordPress' }),
+  P('lab', 'Lab', '/lab/', 'Lab.dc.html', 'Standard', 'webgl experiments', 'WebPage', 450, 20, { seoTitle: 'Lab — Interactive Motion & Canvas Experiments', metaDesc: 'Creative lab with interactive canvas, page-preview and typography experiments that inform the motion design of my websites.', h1: 'Interactive Experiments in 3D, Motion & Type' }),
+  P('contact', 'Contact', '/contact/', 'Contact.dc.html', 'Standard', 'hire wordpress developer', 'ContactPage', 700, 2, { seoTitle: 'Contact — Start a WordPress or SEO Project', metaDesc: 'Contact Mostafij Emon for WordPress website design, SEO, Google Business Profile or custom plugin development. Replies within two business days.', h1: "Let's Talk About Your Project" }),
+  P('privacy', 'Privacy policy', '/privacy-policy/', 'Contact.dc.html#privacy', 'Legal', '', 'WebPage', 150, 120, { status: 'Draft', index: false, seoTitle: '', metaDesc: '', ogImage: false }),
+  P('terms', 'Terms', '/terms/', 'Contact.dc.html#terms', 'Legal', '', 'WebPage', 120, 120, { status: 'Draft', index: false, seoTitle: '', metaDesc: '', ogImage: false }),
+];
+const CRAWLERS0 = [['Googlebot', 'Google Search', true], ['Bingbot', 'Microsoft Bing', true], ['Google-Extended', 'Google AI training', true], ['GPTBot', 'OpenAI', true], ['ClaudeBot', 'Anthropic', true], ['PerplexityBot', 'Perplexity', true], ['CCBot', 'Common Crawl', false]];
+const INTS0 = [
+  ['gsc', 'Google Search Console', 'search', 'Property URL', 'https://mostafijemon.com/', 'Index coverage, queries and sitemap submission.'],
+  ['ga4', 'Google Analytics 4', 'bar-chart-3', 'Measurement ID', 'G-XXXXXXX', 'Traffic and conversion measurement.'],
+  ['bing', 'Bing Webmaster Tools', 'globe', 'Site verification code', 'paste code', 'Bing indexing, which also powers several AI search tools.'],
+  ['indexnow', 'IndexNow', 'zap', 'IndexNow key', '32-character key', 'Notify participating search engines when URLs change.'],
+  ['wporg', 'WordPress.org', 'package', 'Plugin author username', 'username', 'Sync plugin versions and changelogs.'],
+  ['github', 'GitHub', 'github', 'Username or organization', 'username', 'Import repositories as projects.'],
+];
+const now = () => Date.now();
+const ago = (t) => { const m = Math.round((now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago'; };
+
+function checks(p) {
+  const kp = (p.keyphrase || '').toLowerCase().trim(), t = p.seoTitle || '', d = p.metaDesc || '';
+  const has = (s) => kp && s.toLowerCase().includes(kp);
+  return [
+    [t.length >= 30 && t.length <= 60, t ? `SEO title length is ${t.length} characters` + (t.length > 60 ? ' — too long' : t.length < 30 ? ' — too short' : '') : 'SEO title is missing'],
+    [d.length >= 120 && d.length <= 160, d ? `Meta description is ${d.length} characters` + (d.length > 160 ? ' — may be truncated' : d.length < 120 ? ' — a little short' : '') : 'Meta description is missing'],
+    [!!kp, kp ? 'Focus keyphrase is set' : 'No focus keyphrase set'],
+    [has(t), 'Keyphrase appears in the SEO title'],
+    [has(d), 'Keyphrase appears in the meta description'],
+    [has(p.h1 || ''), 'Keyphrase appears in the H1'],
+    [/^[a-z0-9-]{1,40}$/.test(p.slug || ''), 'Slug is short, lowercase and hyphenated'],
+    [!!p.canonical, 'Canonical URL is set'],
+    [p.status !== 'Published' || p.index, 'Published page is indexable'],
+    [!!p.ogImage, 'Social preview image is set'],
+    [!!p.schema, 'Structured data type is assigned'],
+    [p.words >= 300, `Content length: about ${p.words} words`],
+  ];
+}
+const scoreOf = (p) => { const c = checks(p); return Math.round(c.filter((x) => x[0]).length / c.length * 100); };
+const scoreColor = (s) => s >= 80 ? '#17896A' : s >= 55 ? '#D9A21B' : '#B3261E';
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
+    this.state = {
+      mod: 'overview', narrow: false, sideOpen: false, gq: '', toast: null, d: null,
+      pages: saved?.pages || PAGES0, pageTab: 'All', seoId: 'home', schemaId: 'home',
+      col: 'Articles', items: saved?.items || null,
+      media: saved?.media || null, mediaF: 'All', assetId: null, assetDraft: null, uploading: false, uploadPct: 0,
+      entity: saved?.entity || { name: 'Mostafij Emon', role: 'WordPress Web Developer & SEO Specialist', desc: 'WordPress developer, SEO specialist and WordPress.org plugin author based in Bangladesh.', url: 'https://mostafijemon.com/', email: 'hello@mostafijemon.com', sameAs: 'https://profiles.wordpress.org/mostafijemon/\nhttps://github.com/Mostafijemon24\nhttps://www.linkedin.com/in/mostafijemon/' },
+      crawlers: saved?.crawlers || CRAWLERS0.map(([name, org, on]) => ({ name, org, on })),
+      robotsCustom: saved?.robotsCustom ?? 'Disallow: /admin/\nDisallow: /wp-admin/',
+      redirects: saved?.redirects || [{ id: 1, from: '/portfolio/', to: '/work/', type: '301' }, { id: 2, from: '/blog/', to: '/insights/', type: '301' }],
+      rd: { from: '', to: '', type: '301' }, rdErr: '', techTab: 'sitemap', crawling: false, crawled: false,
+      nav: saved?.nav || ['Home', 'About', 'Services', 'Work', 'Products', 'Engineering', 'Insights', 'Contact'].map((l) => ({ label: l, show: true })),
+      settings: saved?.settings || { site: 'Mostafij Emon', tagline: 'WordPress Web Developer & SEO Specialist', email: 'hello@mostafijemon.com', phone: '+880 1754 574545', titleSep: '|', defaultDesc: 'WordPress websites, SEO and plugins for growing businesses.' },
+      ints: saved?.ints || {}, intKey: null, intVal: '',
+      log: saved?.log || [
+        { id: 1, t: 'Published page “Engineering”', kind: 'Content', user: 'Mostafij Emon', at: now() - 3 * 3600e3, icon: 'file-text' },
+        { id: 2, t: 'Updated SEO for “Services”', kind: 'SEO', user: 'Mostafij Emon', at: now() - 26 * 3600e3, icon: 'search-check' },
+        { id: 3, t: 'Added redirect /blog/ → /insights/', kind: 'Technical', user: 'Mostafij Emon', at: now() - 50 * 3600e3, icon: 'corner-down-right' },
+        { id: 4, t: 'Signed in', kind: 'Security', user: 'Mostafij Emon', at: now() - 52 * 3600e3, icon: 'log-in' },
+      ],
+      backups: saved?.backups || [], logF: 'All',
+      editor: null, edTab: 'content', confirmId: null, llmsCopied: false, schemaCopied: false,
+    };
+  }
+  componentDidMount() {
+    this._r = () => this.setState({ narrow: innerWidth < 980 }); this._r(); addEventListener('resize', this._r);
+    this._k = (e) => { if (e.key === 'Escape') this.setState({ editor: null, confirmId: null, intKey: null, sideOpen: false }); };
+    addEventListener('keydown', this._k);
+    import(new URL('site-data.js', location.href).href).then((d) => {
+      const up = { d };
+      if (!this.state.items) up.items = {
+        Articles: d.ARTICLES.map((a) => ({ id: a.slug, title: a.t, sub: a.cat + ' · ' + a.date, img: a.img, status: 'Published', feat: false, href: 'Insights.dc.html?a=' + a.slug })),
+        Projects: d.PROJECTS.map((p, i) => ({ id: p.slug, title: p.n, sub: p.ind + ' · ' + p.loc, img: p.img, status: p.concept ? 'Draft' : 'Published', feat: i < 6, href: 'Work.dc.html?p=' + p.slug })),
+        Products: d.PRODUCTS.map((p) => ({ id: p.slug, title: p.name, sub: p.tag, img: p.photo, status: 'Published', feat: true, href: 'Products.dc.html?p=' + p.slug })),
+      };
+      if (!this.state.media) {
+        const m = [{ id: 'portrait', src: 'assets/brand/portrait-hero.png', file: 'portrait-hero.png', type: 'Brand', alt: 'Portrait of Mostafij Emon', title: 'Portrait', caption: '' }];
+        d.PROJECTS.forEach((p) => m.push({ id: 'w-' + p.slug, src: p.img, file: p.img.split('/').pop(), type: 'Screenshots', alt: p.n + ' website homepage', title: p.n, caption: '' }));
+        ['web', 'seo', 'gmb', 'social', 'care', 'ads', 'brand', 'shop', 'about', 'contact', 'portfolio'].forEach((n, i) => m.push({ id: 'ill-' + n, src: 'assets/illustrations/' + n + '.webp', file: n + '.webp', type: 'Illustrations', alt: i % 3 ? '' : 'Service illustration', title: '', caption: '' }));
+        m.push({ id: 'portrait-about', src: 'assets/brand/portrait-about.png', file: 'portrait-about.png', type: 'Brand', alt: '', title: '', caption: '' }, { id: 'logo', src: 'assets/brand/logo.png', file: 'logo.png', type: 'Brand', alt: 'Mostafij Emon logo', title: '', caption: '' });
+        d.CLIENT_LOGOS.forEach((src, i) => m.push({ id: 'logo' + i, src, file: src.split('/').pop(), type: 'Logos', alt: '', title: '', caption: '' }));
+        Object.entries(d.IMG).slice(0, 12).forEach(([k, v]) => m.push({ id: 'ph-' + k, src: v.replace('w=1400', 'w=400'), file: k + '.jpg', type: 'Photos', alt: '', title: '', caption: 'Unsplash' }));
+        up.media = m;
+      }
+      this.setState(up);
+    });
+  }
+  componentDidUpdate(pp, ps) {
+    const s = this.state, keys = ['pages', 'items', 'media', 'entity', 'crawlers', 'robotsCustom', 'redirects', 'nav', 'settings', 'ints', 'log', 'backups'];
+    if (keys.some((k) => ps[k] !== s[k])) { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(keys.map((k) => [k, s[k]])))); } catch (e) {} }
+  }
+  componentWillUnmount() { removeEventListener('resize', this._r); removeEventListener('keydown', this._k); clearTimeout(this._tt); clearInterval(this._up); }
+  toastMsg(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: null }), 2400); }
+  logIt(t, kind, icon) { this.setState((s) => ({ log: [{ id: now() + Math.random(), t, kind, user: 'Mostafij Emon', at: now(), icon }, ...s.log].slice(0, 60) })); }
+  setPage(id, patch) { this.setState((s) => ({ pages: s.pages.map((p) => p.id === id ? { ...p, ...patch } : p) })); }
+  go(mod) { this.setState({ mod, sideOpen: false }); scrollTo(0, 0); }
+  openEditor(kind, obj) { this.setState({ editor: { kind, draft: { ...obj, blocks: [...(obj.blocks || [])] } }, edTab: 'content' }); }
+  saveEditor() {
+    const e = this.state.editor; if (!e) return;
+    if (!e.draft.title.trim()) return this.setState({ editor: { ...e, err: 'Title is required.' } });
+    const d = { ...e.draft, route: e.draft.route === '/new-page/' && e.draft.slug ? '/' + e.draft.slug + '/' : e.draft.route, updated: 0, revs: [{ t: 'Saved by Mostafij Emon', at: now() }, ...(e.draft.revs || [])].slice(0, 10) };
+    if (e.kind === 'page') {
+      this.setState((s) => ({ pages: s.pages.some((p) => p.id === d.id) ? s.pages.map((p) => p.id === d.id ? d : p) : [d, ...s.pages], editor: null }));
+      this.logIt('Saved page “' + d.title + '”', 'Content', 'file-text');
+    } else {
+      this.setState((s) => ({ items: { ...s.items, [s.col]: s.items[s.col].some((x) => x.id === d.id) ? s.items[s.col].map((x) => x.id === d.id ? { ...x, title: d.title, status: d.status } : x) : [{ ...d, sub: 'New', img: '', href: '#' }, ...s.items[s.col]] }, editor: null }));
+      this.logIt('Saved ' + s_single(this.state.col) + ' “' + d.title + '”', 'Content', 'library');
+    }
+    this.toastMsg('Saved');
+  }
+  renderVals() {
+    const s = this.state, mod = MODULES.find((m) => m.key === s.mod);
+    const is = Object.fromEntries(MODULES.map((m) => [m.key, m.key === s.mod]));
+    const pages = s.pages;
+    const pubPages = pages.filter((p) => p.status === 'Published');
+    const avg = pages.length ? Math.round(pages.reduce((a, p) => a + scoreOf(p), 0) / pages.length) : 0;
+    const issuesCount = pages.reduce((a, p) => a + checks(p).filter((c) => !c[0]).length, 0);
+    const missingAlt = (s.media || []).filter((m) => !m.alt).length;
+    const items = s.items || { Articles: [], Projects: [], Products: [] };
+    const chipSel = (on) => ({ bg: on ? '#0D152C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0D152C', bd: on ? '#0D152C' : 'rgba(13,21,44,0.12)' });
+    const tabSel = (on) => ({ bg: on ? '#0D152C' : 'transparent', fg: on ? '#FFFFFF' : '#0D152C', filter: on ? 'invert(1)' : 'none' });
+    const badges = { pages: pages.length, seo: issuesCount, media: missingAlt || '', content: items.Articles.length + items.Projects.length + items.Products.length };
+
+    const groups = GROUPS.map((g) => ({ label: g, items: MODULES.filter((m) => m.group === g).map((m) => { const on = m.key === s.mod, b = badges[m.key]; return { label: m.label, icon: ICN(m.icon), go: () => this.go(m.key), bg: on ? '#F4F5F8' : 'transparent', fw: on ? 500 : 400, tile: on ? '#17896A' : m.tile, filter: on ? 'invert(1)' : 'none', hasBadge: !!b, badge: b, badgeBg: m.key === 'seo' || m.key === 'media' ? '#FFF6DA' : '#F4F5F8', badgeFg: m.key === 'seo' || m.key === 'media' ? '#6B4E00' : '#3A3F55' }; }) }));
+
+    // pages
+    const gq = s.gq.trim().toLowerCase();
+    const pageRows = pages.filter((p) => (s.pageTab === 'All' || p.status === s.pageTab) && (!gq || (p.title + p.route).toLowerCase().includes(gq))).map((p) => {
+      const sc = scoreOf(p), pub = p.status === 'Published';
+      return { ...p, score: sc, scoreW: sc + '%', scoreC: scoreColor(sc), stBg: pub ? '#E7F5F0' : '#F4F5F8', stFg: pub ? '#17896A' : '#5E6275',
+        idxLabel: p.index ? (p.follow ? 'index, follow' : 'index, nofollow') : 'noindex', idxColor: p.index ? '#3A3F55' : '#B3261E', updatedLabel: p.updated === 0 ? 'just now' : p.updated + 'd ago',
+        edit: () => this.openEditor('page', p), askDelete: () => this.setState({ confirmId: p.id }),
+        toggleStatus: () => { this.setPage(p.id, { status: pub ? 'Draft' : 'Published' }); this.logIt((pub ? 'Unpublished' : 'Published') + ' “' + p.title + '”', 'Content', 'file-text'); this.toastMsg(pub ? 'Moved to drafts' : 'Published'); } };
+    });
+
+    // SEO module
+    const sp0 = pages.find((p) => p.id === s.seoId) || pages[0] || PAGES0[0];
+    const spChecks = checks(sp0), spScore = scoreOf(sp0);
+    const upd = (k) => (e) => this.setPage(sp0.id, { [k]: e.target.value });
+    const sp = { ...sp0, score: spScore, scoreC: scoreColor(spScore), tLen: (sp0.seoTitle || '').length, dLen: (sp0.metaDesc || '').length,
+      tC: (sp0.seoTitle || '').length > 60 ? '#B3261E' : '#5E6275', dC: (sp0.metaDesc || '').length > 160 ? '#B3261E' : '#5E6275',
+      serpTitle: ((sp0.seoTitle || sp0.title) + ' ' + s.settings.titleSep + ' ' + s.settings.site).slice(0, 62), serpDesc: (sp0.metaDesc || 'No meta description — search engines will pick text from the page.').slice(0, 160),
+      onTitle: upd('seoTitle'), onDesc: upd('metaDesc'), onKey: upd('keyphrase'), onCanon: upd('canonical'),
+      idxBg: sp0.index ? '#17896A' : '#E3E5EC', idxJ: sp0.index ? 'flex-end' : 'flex-start', folBg: sp0.follow ? '#17896A' : '#E3E5EC', folJ: sp0.follow ? 'flex-end' : 'flex-start',
+      toggleIndex: () => this.setPage(sp0.id, { index: !sp0.index }), toggleFollow: () => this.setPage(sp0.id, { follow: !sp0.follow }),
+      save: () => { this.logIt('Updated SEO for “' + sp0.title + '”', 'SEO', 'search-check'); this.toastMsg('SEO settings saved'); },
+      editFull: () => this.openEditor('page', sp0),
+      checks: spChecks.map(([ok, t]) => ({ t, icon: ICN(ok ? 'circle-check' : 'circle-alert') })) };
+
+    // AI
+    const en = s.entity, setE = (k) => (e) => this.setState({ entity: { ...en, [k]: e.target.value } });
+    const nameConsistent = pages.filter((p) => /mostafij|emon/i.test(p.seoTitle + p.metaDesc)).length;
+    const aiList = [
+      [!!en.name && !!en.role && !!en.desc, 'Entity profile has name, role and description'],
+      [en.sameAs.split('\n').filter(Boolean).length >= 2, 'At least two same-as profiles link the entity across the web'],
+      [pages.some((p) => p.id === 'about' && p.status === 'Published'), 'A published About page describes the person'],
+      [nameConsistent >= 3, `Name appears consistently in ${nameConsistent} page titles/descriptions`],
+      [pubPages.every((p) => p.schema), 'Every published page has structured data'],
+      [s.crawlers.some((c) => c.on && /GPT|Claude|Perplexity/.test(c.name)), 'At least one AI search crawler is allowed'],
+      [!!(s.d && s.d.ARTICLES.every((a) => a.updated)), 'Articles show author and updated dates'],
+    ];
+    const llms = `# ${en.name}\n\n> ${en.desc}\n\nRole: ${en.role}\nContact: ${en.email}\n\n## Pages\n` + pubPages.filter((p) => p.index).map((p) => `- [${p.title}](${en.url.replace(/\/$/, '')}${p.route}): ${(p.metaDesc || p.h1).slice(0, 110)}`).join('\n') +
+      (s.d ? `\n\n## Plugins\n` + s.d.PRODUCTS.map((p) => `- [${p.name}](${en.url.replace(/\/$/, '')}/products/${p.slug}/): ${p.tag}`).join('\n') : '') + `\n\n## Profiles\n` + en.sameAs.split('\n').filter(Boolean).map((u) => '- ' + u).join('\n');
+
+    // Schema
+    const scp = pages.find((p) => p.id === s.schemaId) || pages[0] || PAGES0[0];
+    const base = en.url.replace(/\/$/, '');
+    const graph = [{ '@type': 'Person', '@id': base + '/#person', name: en.name, jobTitle: en.role, email: 'mailto:' + en.email, url: en.url, sameAs: en.sameAs.split('\n').filter(Boolean) },
+      { '@type': 'WebSite', '@id': base + '/#website', url: en.url, name: s.settings.site, publisher: { '@id': base + '/#person' } },
+      { '@type': scp.schema, '@id': base + scp.route + '#page', url: base + scp.route, name: scp.seoTitle || scp.title, description: scp.metaDesc || undefined, isPartOf: { '@id': base + '/#website' }, ...(scp.schema === 'ProfilePage' ? { mainEntity: { '@id': base + '/#person' } } : {}), ...(scp.schema === 'Service' ? { provider: { '@id': base + '/#person' } } : {}) }];
+    if (scp.breadcrumb) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' }, { '@type': 'ListItem', position: 2, name: scp.title, item: base + scp.route }] });
+    const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+
+    // Technical
+    const robots = s.crawlers.map((c) => `User-agent: ${c.name}\n${c.on ? 'Allow: /' : 'Disallow: /'}`).join('\n\n') + `\n\nUser-agent: *\nAllow: /\n${s.robotsCustom}\n\nSitemap: ${base}/sitemap.xml`;
+    const sitemapRows = pages.map((p) => { const inc = p.status === 'Published' && p.index; return { route: p.route, icon: ICN(inc ? 'circle-check' : 'circle-minus'), reason: inc ? 'Included' : p.status !== 'Published' ? 'Excluded · draft' : 'Excluded · noindex', inc }; });
+    const diag = [];
+    pages.forEach((p) => { if (p.status === 'Published' && !p.metaDesc) diag.push([false, `“${p.title}” has no meta description`]); if (p.status === 'Published' && !p.index) diag.push([false, `“${p.title}” is published but set to noindex`]); });
+    const routes = new Set(pages.map((p) => p.route));
+    s.redirects.forEach((r) => { if (routes.has(r.from)) diag.push([false, `Redirect source ${r.from} is also a live page`]); if (r.type !== '410' && !routes.has(r.to)) diag.push([false, `Redirect target ${r.to} is not a known page`]); });
+    const titles = {}; pages.forEach((p) => { const t = p.seoTitle; if (t) titles[t] = (titles[t] || 0) + 1; });
+    Object.entries(titles).forEach(([t, n]) => n > 1 && diag.push([false, `Duplicate SEO title on ${n} pages: “${t}”`]));
+    if (!diag.length) diag.push([true, 'No configuration issues found']);
+
+    // media
+    const media = s.media || [];
+    const mTypes = ['All', 'Screenshots', 'Photos', 'Illustrations', 'Logos', 'Brand', 'Missing alt'];
+    const mList = media.filter((m) => s.mediaF === 'All' || (s.mediaF === 'Missing alt' ? !m.alt : m.type === s.mediaF));
+    const asset0 = media.find((m) => m.id === s.assetId) || mList[0] || { src: '', file: '', type: '', alt: '', title: '', caption: '' };
+    const ad = s.assetDraft && s.assetDraft.id === asset0.id ? s.assetDraft : asset0;
+    const setA = (k) => (e) => this.setState({ assetDraft: { ...ad, [k]: e.target.value } });
+
+    // editor
+    const e = s.editor, dr = e ? e.draft : null;
+    const setD = (k) => (ev) => this.setState({ editor: { ...e, err: '', draft: { ...dr, [k]: ev.target.value } } });
+    const edScore = dr && e.kind === 'page' ? scoreOf(dr) : '—';
+
+    const integrations = INTS0.map(([key, name, icon, field, ph, d]) => { const v = s.ints[key]; return { name, icon: ICN(icon), d, status: v ? 'Configured · not verified' : 'Not connected', stBg: v ? '#FFF6DA' : '#F4F5F8', stFg: v ? '#6B4E00' : '#5E6275', btn: v ? 'Disconnect' : 'Connect', btnBg: v ? '#FFFFFF' : '#0D152C', btnFg: v ? '#0D152C' : '#FFFFFF', btnBd: v ? 'rgba(13,21,44,0.14)' : '#0D152C',
+      action: () => v ? (this.setState({ ints: { ...s.ints, [key]: '' } }), this.logIt('Disconnected ' + name, 'Integration', 'plug'), this.toastMsg(name + ' disconnected')) : this.setState({ intKey: key, intVal: '' }) }; });
+    const intDef = INTS0.find((x) => x[0] === s.intKey) || INTS0[0];
+    const logF = ['All', 'Content', 'SEO', 'Technical', 'Security'];
+
+    const reminders = [];
+    pages.filter((p) => p.updated > 90).forEach((p) => reminders.push({ t: `Review “${p.title}”`, d: `Not updated in ${p.updated} days`, icon: ICN('calendar-clock'), bg: '#FFF6DA', open: () => this.openEditor('page', p) }));
+    pages.filter((p) => p.status === 'Published' && !p.metaDesc).forEach((p) => reminders.push({ t: `Add a meta description to “${p.title}”`, d: 'Published without a description', icon: ICN('text-cursor-input'), bg: '#FFF6DA', open: () => this.setState({ mod: 'seo', seoId: p.id }) }));
+    if (missingAlt) reminders.push({ t: `${missingAlt} images need alt text`, d: 'Improves accessibility and image SEO', icon: ICN('image'), bg: '#E7F5F0', open: () => this.setState({ mod: 'media', mediaF: 'Missing alt' }) });
+
+    return {
+      groups, is, narrow: s.narrow, sideVisible: !s.narrow || s.sideOpen, sidePos: s.narrow ? 'fixed' : 'sticky', sideShadow: s.narrow ? '0 20px 60px rgba(13,21,44,0.25)' : 'none',
+      scrimVisible: s.narrow && s.sideOpen, openSide: () => this.setState({ sideOpen: true }), closeSide: () => this.setState({ sideOpen: false }),
+      modGroup: mod.group, modLabel: mod.label, modTitle: mod.key === 'overview' ? 'Welcome back, Mostafij' : mod.label, modDesc: mod.desc,
+      gq: s.gq, onGq: (ev) => this.setState({ gq: ev.target.value, mod: ev.target.value ? 'pages' : s.mod }),
+      stop: (ev) => ev.stopPropagation(), toast: s.toast,
+
+      stats: [['file-text', 'Published pages', pubPages.length, 'pages', '#E7F5F0'], ['file-pen', 'Draft pages', pages.length - pubPages.length, 'pages', '#F4F5F8'], ['newspaper', 'Articles', items.Articles.length, 'content', '#E7F5F0'], ['images', 'Projects', items.Projects.length, 'content', '#E7F5F0'], ['package', 'Products', items.Products.length, 'content', '#FFF6DA']].map(([i, label, v, m, tile]) => ({ icon: ICN(i), label, v, tile, go: () => this.go(m) })),
+      health: avg, healthDeg: avg * 3.6 + 'deg', healthColor: scoreColor(avg),
+      healthRows: [['#17896A', 'Good (80+)', pages.filter((p) => scoreOf(p) >= 80).length], ['#D9A21B', 'Needs work', pages.filter((p) => { const x = scoreOf(p); return x >= 55 && x < 80; }).length], ['#B3261E', 'Poor', pages.filter((p) => scoreOf(p) < 55).length]].map(([c, l, n]) => ({ c, l, n })),
+      goSeo: () => this.go('seo'),
+      quick: [['plus', 'New page', () => { this.go('pages'); this.newPage(); }], ['newspaper', 'New article', () => { this.setState({ mod: 'content', col: 'Articles' }); }], ['upload', 'Upload media', () => this.go('media')], ['braces', 'Check schema', () => this.go('schema')], ['file-text', 'View llms.txt', () => this.go('ai')], ['corner-down-right', 'Add redirect', () => this.setState({ mod: 'technical', techTab: 'redirects' })]].map(([i, label, run]) => ({ icon: ICN(i), label, run })),
+      reminders: reminders.slice(0, 5),
+      recentLog: s.log.slice(0, 6).map((l) => ({ ...l, icon: ICN(l.icon), when: ago(l.at) })),
+
+      pageTabs: ['All', 'Published', 'Draft'].map((t) => ({ label: t, n: t === 'All' ? pages.length : pages.filter((p) => p.status === t).length, ...tabSel(s.pageTab === t), pick: () => this.setState({ pageTab: t }) })),
+      pageRows, noPages: pageRows.length === 0,
+      newPage: () => this.newPage(),
+      confirmOpen: !!s.confirmId, confirmTitle: (pages.find((p) => p.id === s.confirmId) || {}).title || '', cancelConfirm: () => this.setState({ confirmId: null }),
+      doDelete: () => { const p = pages.find((x) => x.id === s.confirmId); this.setState({ pages: pages.filter((x) => x.id !== s.confirmId), confirmId: null }); this.logIt('Deleted page “' + p.title + '”', 'Content', 'trash-2'); this.toastMsg('Page deleted'); },
+
+      colTabs: [['Articles', 'newspaper'], ['Projects', 'images'], ['Products', 'package']].map(([t, i]) => ({ label: t, icon: ICN(i), n: items[t].length, ...tabSel(s.col === t), pick: () => this.setState({ col: t }) })),
+      colSingular: s_single(s.col),
+      colItems: items[s.col].filter((x) => !gq || x.title.toLowerCase().includes(gq)).map((x) => ({ ...x, starBg: x.feat ? '#17896A' : 'rgba(255,255,255,0.92)', starF: x.feat ? 'invert(1)' : 'none', stBg: x.status === 'Published' ? '#E7F5F0' : '#F4F5F8', stFg: x.status === 'Published' ? '#17896A' : '#5E6275',
+        toggleFeat: () => this.setState({ items: { ...items, [s.col]: items[s.col].map((y) => y.id === x.id ? { ...y, feat: !y.feat } : y) } }),
+        toggleStatus: () => { this.setState({ items: { ...items, [s.col]: items[s.col].map((y) => y.id === x.id ? { ...y, status: y.status === 'Published' ? 'Draft' : 'Published' } : y) } }); this.toastMsg('Status updated'); },
+        edit: () => this.openEditor('item', { ...x, h1: x.title, slug: x.id, template: s.col === 'Articles' ? 'Article' : 'Detail', blocks: ['Hero', 'Text', 'Image'] }) })),
+      newItem: () => this.openEditor('item', { id: 'new-' + now(), title: '', h1: '', slug: '', status: 'Draft', template: s.col === 'Articles' ? 'Article' : 'Detail', blocks: ['Hero', 'Text'], revs: [] }),
+
+      mediaFilters: mTypes.map((t) => ({ label: t, n: t === 'All' ? media.length : t === 'Missing alt' ? missingAlt : media.filter((m) => m.type === t).length, ...chipSel(s.mediaF === t), pick: () => this.setState({ mediaF: t }) })),
+      mediaItems: mList.map((m) => ({ ...m, noAlt: !m.alt, bd: m.id === asset0.id ? '#17896A' : 'transparent', pick: () => this.setState({ assetId: m.id, assetDraft: null }) })),
+      asset: { ...ad, altC: ad.alt ? '#5E6275' : '#B3261E', altHint: ad.alt ? '' : '· required for accessibility' }, onAlt: setA('alt'), onATitle: setA('title'), onACaption: setA('caption'),
+      saveAsset: () => { this.setState({ media: media.map((m) => m.id === ad.id ? ad : m), assetDraft: null }); this.logIt('Updated media “' + ad.file + '”', 'Content', 'image'); this.toastMsg('Image details saved'); },
+      uploading: s.uploading, uploadPct: s.uploadPct + '%',
+      onUpload: (ev) => { const files = [...(ev.target.files || [])]; if (!files.length) return; this.setState({ uploading: true, uploadPct: 0 }); clearInterval(this._up); this._up = setInterval(() => { const p = Math.min(100, this.state.uploadPct + 20); this.setState({ uploadPct: p }); if (p >= 100) { clearInterval(this._up); const add = files.map((f) => ({ id: 'up-' + now() + f.name, src: URL.createObjectURL(f), file: f.name, type: 'Photos', alt: '', title: '', caption: '' })); this.setState((st) => ({ uploading: false, media: [...add, ...st.media], assetId: add[0].id, mediaF: 'All' })); this.logIt('Uploaded ' + files.length + ' file(s)', 'Content', 'upload'); this.toastMsg('Upload complete — add alt text'); } }, 180); },
+
+      seoList: pages.map((p) => { const sc = scoreOf(p), bad = checks(p).filter((c) => !c[0]).length; return { title: p.title, score: sc, c: scoreColor(sc), deg: sc * 3.6 + 'deg', issues: bad ? bad + ' issue' + (bad > 1 ? 's' : '') : 'All checks passed', bg: p.id === sp0.id ? '#F4F5F8' : 'transparent', pick: () => this.setState({ seoId: p.id }) }; }),
+      sp,
+
+      entity: en, onSameAs: setE('sameAs'),
+      entityFields: [['Name', 'name'], ['Role / job title', 'role'], ['Short description', 'desc'], ['Website URL', 'url'], ['Email', 'email']].map(([label, k]) => ({ label, v: en[k], on: setE(k) })),
+      crawlers: s.crawlers.map((c, i) => ({ ...c, bg: c.on ? '#17896A' : '#E3E5EC', j: c.on ? 'flex-end' : 'flex-start', toggle: () => { this.setState({ crawlers: s.crawlers.map((x, k) => k === i ? { ...x, on: !x.on } : x) }); this.logIt((c.on ? 'Blocked ' : 'Allowed ') + c.name, 'SEO', 'bot'); } })),
+      aiChecks: aiList.map(([ok, t]) => ({ t, icon: ICN(ok ? 'circle-check' : 'circle-alert') })), aiPassed: aiList.filter((x) => x[0]).length, aiTotal: aiList.length,
+      llms, llmsCopy: s.llmsCopied ? 'Copied' : 'Copy', copyLlms: () => { try { navigator.clipboard.writeText(llms); } catch (err) {} this.setState({ llmsCopied: true }); },
+
+      pageOptions: pages.map((p) => ({ id: p.id, title: p.title })), schemaPageId: scp.id, onSchemaPage: (ev) => this.setState({ schemaId: ev.target.value }),
+      schemaTypes: SCHEMA_TYPES.map((t) => ({ label: t, ...chipSel(scp.schema === t), pick: () => { this.setPage(scp.id, { schema: t }); this.logIt('Set schema ' + t + ' on “' + scp.title + '”', 'SEO', 'braces'); } })),
+      bcBg: scp.breadcrumb ? '#17896A' : '#E3E5EC', bcJ: scp.breadcrumb ? 'flex-end' : 'flex-start', toggleBreadcrumb: () => this.setPage(scp.id, { breadcrumb: !scp.breadcrumb }),
+      schemaChecks: [[!!scp.schema, 'Page has a schema type'], [!!scp.metaDesc, 'Description is present for the page node'], [!!en.name && !!en.url, 'Person and WebSite nodes are complete'], [scp.schema !== 'Article' || s.col === 'Articles', 'Type matches the page template']].map(([ok, t]) => ({ t, icon: ICN(ok ? 'circle-check' : 'circle-alert') })),
+      jsonld, schemaCopy: s.schemaCopied ? 'Copied' : 'Copy', copySchema: () => { try { navigator.clipboard.writeText(jsonld); } catch (err) {} this.setState({ schemaCopied: true }); },
+
+      techTabs: [['sitemap', 'Sitemap', 'network'], ['robots', 'robots.txt', 'bot'], ['redirects', 'Redirects', 'corner-down-right'], ['diagnostics', 'Diagnostics', 'scan-search']].map(([k, label, i]) => ({ label, icon: ICN(i), ...tabSel(s.techTab === k), pick: () => this.setState({ techTab: k }) })),
+      tt: { sitemap: s.techTab === 'sitemap', robots: s.techTab === 'robots', redirects: s.techTab === 'redirects', diagnostics: s.techTab === 'diagnostics' },
+      sitemapRows, sitemapCount: sitemapRows.filter((r) => r.inc).length, regenSitemap: () => { this.logIt('Regenerated sitemap.xml', 'Technical', 'network'); this.toastMsg('Sitemap regenerated'); },
+      robots, robotsCustom: s.robotsCustom, onRobots: (ev) => this.setState({ robotsCustom: ev.target.value }),
+      rd: s.rd, rdErr: s.rdErr, rdBd: s.rdErr ? '#B3261E' : 'rgba(13,21,44,0.14)',
+      onRdFrom: (ev) => this.setState({ rd: { ...s.rd, from: ev.target.value }, rdErr: '' }), onRdTo: (ev) => this.setState({ rd: { ...s.rd, to: ev.target.value }, rdErr: '' }), onRdType: (ev) => this.setState({ rd: { ...s.rd, type: ev.target.value } }),
+      addRedirect: () => { const { from, to, type } = s.rd; if (!/^\/\S*$/.test(from) || (type !== '410' && !/^\/\S*$/.test(to))) return this.setState({ rdErr: 'Paths must start with “/”.' }); if (from === to) return this.setState({ rdErr: 'Source and target cannot be the same.' }); if (s.redirects.some((r) => r.from === from)) return this.setState({ rdErr: 'A redirect from this path already exists.' }); this.setState({ redirects: [{ id: now(), from, to: type === '410' ? '(gone)' : to, type }, ...s.redirects], rd: { from: '', to: '', type: '301' } }); this.logIt('Added redirect ' + from + ' → ' + to, 'Technical', 'corner-down-right'); this.toastMsg('Redirect added'); },
+      redirects: s.redirects.map((r) => ({ ...r, remove: () => { this.setState({ redirects: s.redirects.filter((x) => x.id !== r.id) }); this.logIt('Removed redirect ' + r.from, 'Technical', 'corner-down-right'); } })),
+      runCrawl: () => { this.setState({ crawling: true }); setTimeout(() => { this.setState({ crawling: false, crawled: true }); this.logIt('Ran configuration diagnostics', 'Technical', 'scan-search'); }, 1200); },
+      crawlLabel: s.crawling ? 'Checking…' : 'Run diagnostics', crawlAnim: s.crawling ? 'spin .8s linear infinite' : 'none',
+      diagnostics: (s.crawled ? diag : [[true, 'Run diagnostics to check configuration']]).map(([ok, t]) => ({ t, icon: ICN(ok ? 'circle-check' : 'circle-alert') })),
+
+      navRows: s.nav.map((n, i) => ({ ...n, href: n.label === 'Home' ? '/' : '/' + n.label.toLowerCase() + '/', op: n.show ? 1 : 0.45, eye: ICN(n.show ? 'eye' : 'eye-off'),
+        up: () => { if (!i) return; const a = [...s.nav]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; this.setState({ nav: a }); },
+        down: () => { if (i === s.nav.length - 1) return; const a = [...s.nav]; [a[i + 1], a[i]] = [a[i], a[i + 1]]; this.setState({ nav: a }); },
+        toggle: () => this.setState({ nav: s.nav.map((x, k) => k === i ? { ...x, show: !x.show } : x) }) })),
+      navPreview: s.nav.filter((n) => n.show).map((n) => n.label),
+
+      settingFields: [['Site name', 'site'], ['Tagline', 'tagline'], ['Contact email', 'email'], ['Phone', 'phone'], ['Title separator', 'titleSep'], ['Default meta description', 'defaultDesc']].map(([label, k]) => ({ label, v: s.settings[k], on: (ev) => this.setState({ settings: { ...s.settings, [k]: ev.target.value } }) })),
+      saveSettings: () => { this.logIt('Updated site settings', 'Content', 'settings'); this.toastMsg('Settings saved'); },
+
+      integrations, intOpen: !!s.intKey, intName: intDef[1], intField: intDef[3], intPh: intDef[4], intVal: s.intVal, onIntVal: (ev) => this.setState({ intVal: ev.target.value }), closeInt: () => this.setState({ intKey: null }),
+      saveInt: () => { if (!s.intVal.trim()) return; this.setState({ ints: { ...s.ints, [s.intKey]: s.intVal.trim() }, intKey: null }); this.logIt('Configured ' + intDef[1], 'Security', 'plug'); this.toastMsg(intDef[1] + ' configured — verification pending'); },
+
+      logFilters: logF.map((f) => ({ label: f, ...chipSel(s.logF === f), pick: () => this.setState({ logF: f }) })),
+      logRows: s.log.filter((l) => s.logF === 'All' || l.kind === s.logF).map((l) => ({ ...l, icon: ICN(l.icon), when: ago(l.at) })),
+      backups: s.backups.map((b) => ({ ...b, label: new Date(b.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) })), noBackups: !s.backups.length,
+      createBackup: () => { const size = (JSON.stringify(s).length / 1024).toFixed(1) + ' KB'; this.setState({ backups: [{ at: now(), size }, ...s.backups].slice(0, 10) }); this.logIt('Created backup', 'Security', 'archive'); this.toastMsg('Backup created'); },
+      roles: [['crown', 'Owner', 'Full access, including integrations and security.'], ['pen-line', 'Editor', 'Pages, content, media and SEO.'], ['eye', 'Viewer', 'Read-only access to reports.']].map(([i, t, d]) => ({ icon: ICN(i), t, d })),
+
+      editorOpen: !!e, closeEditor: () => this.setState({ editor: null }), saveEditor: () => this.saveEditor(),
+      edTabs: (e && e.kind === 'page' ? [['content', 'Content'], ['seo', 'SEO'], ['revisions', 'Revisions']] : [['content', 'Content'], ['revisions', 'Revisions']]).map(([k, label]) => ({ label, bd: s.edTab === k ? '#17896A' : 'transparent', fg: s.edTab === k ? '#0D152C' : '#5E6275', pick: () => this.setState({ edTab: k }) })),
+      et: { content: s.edTab === 'content', seo: s.edTab === 'seo', revisions: s.edTab === 'revisions' },
+      blockTypes: BLOCK_TYPES.map(([t, i]) => ({ t, icon: ICN(i), add: () => this.setState({ editor: { ...e, draft: { ...dr, blocks: [...dr.blocks, t] } } }) })),
+      ed: dr ? { ...dr, kindLabel: e.kind === 'page' ? 'Page · ' + (dr.route || '/' + dr.slug + '/') : s_single(s.col), score: edScore, route: dr.route || '/' + dr.slug + '/',
+        titleErr: e.err || '', titleBd: e.err ? '#B3261E' : 'rgba(13,21,44,0.14)',
+        onTitle: setD('title'), onH1: setD('h1'), onSlug: setD('slug'), onStatus: setD('status'), onTemplate: setD('template'), onSeoTitle: setD('seoTitle'), onMeta: setD('metaDesc'), onKey: setD('keyphrase'), onOg: setD('ogTitle'),
+        tLen: (dr.seoTitle || '').length, dLen: (dr.metaDesc || '').length, serpTitle: (dr.seoTitle || dr.title || 'Untitled').slice(0, 62), serpDesc: (dr.metaDesc || 'No meta description yet.').slice(0, 160),
+        blocks: dr.blocks.map((b, i) => ({ t: b, icon: ICN((BLOCK_TYPES.find((x) => x[0] === b) || ['', 'square'])[1]), remove: () => this.setState({ editor: { ...e, draft: { ...dr, blocks: dr.blocks.filter((_, k) => k !== i) } } }) })),
+        revs: (dr.revs || []).map((r) => ({ t: r.t, when: ago(r.at) })), noRevs: !(dr.revs || []).length } : { blocks: [], revs: [] },
+    };
+  }
+  newPage() {
+    const id = 'page-' + now();
+    this.openEditor('page', { id, title: '', h1: '', slug: '', route: '/new-page/', href: '#', template: 'Standard', status: 'Draft', index: true, follow: true, seoTitle: '', metaDesc: '', keyphrase: '', canonical: '', ogTitle: '', ogImage: false, schema: 'WebPage', breadcrumb: true, words: 0, updated: 0, blocks: ['Hero', 'Text'], revs: [] });
+  }
+}
+function s_single(c) { return c === 'Articles' ? 'article' : c === 'Projects' ? 'project' : 'product'; }
+</script>
+</body>
+</html>

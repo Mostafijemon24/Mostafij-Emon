@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Engineering — How I Build WordPress Sites, Plugins &amp; AI Tools | Mostafij Emon</title>
+<meta name="description" content="The engineering approach behind Mostafij Emon's WordPress websites and plugins: architecture, security, performance, technical SEO, accessibility and AI integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./site-fx.js"></script>
+<style>
+html,body{margin:0;background:#FFFFFF;color:#0D152C;font-family:Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#17896A;text-decoration:none}
+a:hover{color:#0D152C}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes flow{to{background-position:20px 0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Engineering" style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
+  <dc-import name="SiteHeader" active="engineering" style="position:sticky;top:-35px;z-index:50" hint-size="100%,111px"></dc-import>
+
+  <section style="padding:clamp(40px,6vw,80px) 24px clamp(56px,7vw,96px)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+      <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6275"><a href="Mostafij%20Emon%20Portfolio%20v3.dc.html" style="color:#5E6275">Home</a><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="13" height="13" alt=""><span style="color:#0D152C">Engineering</span></nav>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <span data-reveal="1" style="font-size:15px;color:#17896A;display:flex;align-items:center;gap:8px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/cpu.svg" width="16" height="16" alt="">Engineering</span>
+          <h1 data-reveal="1" data-delay="80" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(34px,4.2vw,52px);line-height:1.15">How I Engineer Reliable WordPress Websites &amp; Plugins</h1>
+          <p data-reveal="1" data-delay="160" style="margin:0;font-size:15.5px;line-height:1.85;color:#4A4F63">Good engineering is mostly invisible: pages that load quickly, forms that never silently fail, plugins that update without breaking anything and content that search engines understand. This page explains the architecture, standards and tools behind my work — for clients who want to know what they are getting, and for developers who want to collaborate.</p>
+          <div data-reveal="1" data-delay="240" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px">
+            <div style="padding:16px;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/shield-check.svg" width="20" height="20" alt=""><span style="font-size:13px;line-height:1.4">Secure by default</span></div>
+            <div style="padding:16px;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/gauge.svg" width="20" height="20" alt=""><span style="font-size:13px;line-height:1.4">Performance first</span></div>
+            <div style="padding:16px;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/search-check.svg" width="20" height="20" alt=""><span style="font-size:13px;line-height:1.4">Search-ready structure</span></div>
+          </div>
+        </div>
+        <div data-reveal="1" data-delay="200" style="position:relative;aspect-ratio:1/0.9;border-radius:8px;background:#FFFFFF;overflow:hidden;box-shadow:0 10px 30px -12px rgba(13,21,44,0.14)">
+          <img data-parallax="0.04" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=75&auto=format&fit=crop" alt="Source code in an editor on a developer's screen" style="position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover">
+          <span style="position:absolute;left:16px;top:16px;height:28px;padding:0 10px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12px;color:#3A3F55;pointer-events:none">Clean, reviewed code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-layers" style="padding:clamp(72px,8vw,110px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+        <h2 id="h-layers" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25">The Architecture in Four Layers</h2>
+        <p data-reveal="1" style="margin:0;max-width:760px;font-size:15px;line-height:1.85;color:#4A4F63">Every project — a clinic website, a plugin or a SaaS dashboard — is organized into the same layers. Keeping them separate makes the system easier to test, secure and change. Select a layer.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;position:relative">
+        <sc-for list="{{ layers }}" as="l" hint-placeholder-count="4">
+          <button onClick="{{ l.pick }}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 14px;border:0;background:transparent;cursor:pointer;color:#0D152C;text-align:center">
+            <span style="position:absolute;top:50px;left:50%;right:-50%;height:2px;background-image:linear-gradient(90deg,#17896A 50%,transparent 50%);background-size:10px 2px;opacity:{{ l.lineOp }};animation:flow .6s linear infinite"></span>
+            <span style="position:relative;width:60px;height:60px;border-radius:50%;background:{{ l.bg }};border:2px solid {{ l.bd }};display:grid;place-items:center;transition:all .3s;box-shadow:{{ l.sh }}"><img src="{{ l.icon }}" width="24" height="24" alt="" style="filter:{{ l.filter }}"></span>
+            <span style="font-size:12px;color:#5E6275">Layer {{ l.n }}</span>
+            <span style="font-family:Syne,sans-serif;font-weight:600;font-size:18px">{{ l.t }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px">
+        <div key="{{ layer.t }}" style="padding:clamp(22px,3vw,36px);border-radius:8px;background:#F4F5F8;display:flex;flex-direction:column;gap:14px;animation:rise .4s ease both">
+          <h3 style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:22px">{{ layer.t }}</h3>
+          <p style="margin:0;font-size:15px;line-height:1.85;color:#3A3F55">{{ layer.long }}</p>
+          <sc-for list="{{ layer.points }}" as="pt" hint-placeholder-count="3"><span style="display:flex;gap:10px;font-size:14.5px;line-height:1.6;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg" width="17" height="17" alt="" style="margin-top:2px;flex-shrink:0">{{ pt }}</span></sc-for>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"><sc-for list="{{ layer.items }}" as="i" hint-placeholder-count="4"><span style="height:28px;padding:0 10px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;font-size:12.5px">{{ i }}</span></sc-for></div>
+        </div>
+        <div style="border-radius:8px;background:#FFFFFF;border:1px solid rgba(13,21,44,0.1);overflow:hidden;display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(13,21,44,0.08);background:#F8F9FB">
+            <span style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#E5E1D8"></span><span style="width:10px;height:10px;border-radius:50%;background:#E5E1D8"></span><span style="width:10px;height:10px;border-radius:50%;background:#E5E1D8"></span></span>
+            <span style="font-size:12.5px;color:#5E6275">{{ layer.file }}</span>
+            <button onClick="{{ copy }}" style="height:30px;padding:0 10px;border-radius:6px;border:1px solid rgba(13,21,44,0.12);background:#FFFFFF;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;color:#0D152C;font-family:Lexend,sans-serif"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/copy.svg" width="13" height="13" alt="">{{ copyLabel }}</button>
+          </div>
+          <pre key="{{ layer.file }}" style="margin:0;padding:20px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.75;color:#0D152C;overflow:auto;white-space:pre;animation:fadeIn .4s ease both"><code>{{ layer.code }}</code></pre>
+          <span style="margin-top:auto;padding:10px 18px;font-size:11.5px;color:#5E6275;border-top:1px solid rgba(13,21,44,0.06)">Illustrative pattern — not taken from a client codebase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-standards" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+        <h2 id="h-standards" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25">Engineering Standards</h2>
+        <p data-reveal="1" style="margin:0;max-width:760px;font-size:15px;line-height:1.85;color:#4A4F63">Five areas I check on every project before it is considered finished.</p>
+      </div>
+      <sc-for list="{{ standards }}" as="s" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px);align-items:center">
+          <div data-reveal="1" style="order:{{ s.order }};position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/11;box-shadow:0 10px 30px -12px rgba(13,21,44,0.18)">
+            <img src="{{ s.img }}" alt="{{ s.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 1s ease" style-hover="transform:scale(1.05)">
+            <span style="position:absolute;left:16px;top:16px;width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center"><img src="{{ s.icon }}" width="22" height="22" alt=""></span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span data-reveal="1" style="font-size:13px;color:#17896A">Standard {{ s.n }}</span>
+            <h3 data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.3">{{ s.t }}</h3>
+            <p data-reveal="1" style="margin:0;font-size:15px;line-height:1.85;color:#3A3F55">{{ s.d }}</p>
+            <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin-top:4px">
+              <sc-for list="{{ s.items }}" as="i" hint-placeholder-count="4"><span style="display:flex;gap:10px;font-size:14px;line-height:1.55;color:#3A3F55"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/check.svg" width="16" height="16" alt="" style="margin-top:2px;flex-shrink:0">{{ i }}</span></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-workflow" style="padding:clamp(72px,8vw,110px) 24px;background:#FFFFFF;border-top:1px solid rgba(13,21,44,0.06);border-bottom:1px solid rgba(13,21,44,0.06)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+        <h2 id="h-workflow" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25">From Code to Production</h2>
+        <p data-reveal="1" style="margin:0;max-width:760px;font-size:15px;line-height:1.85;color:#4A4F63">Changes never go straight to a live website. Every update moves through version control, a staging environment and a checklist before release.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px">
+        <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="5">
+          <div data-reveal="1" data-delay="{{ p.delay }}" style="display:flex;align-items:center;gap:10px">
+            <div style="width:190px;padding:20px;border-radius:8px;background:#F4F5F8;display:flex;flex-direction:column;gap:10px">
+              <span style="width:44px;height:44px;border-radius:50%;background:#17896A;display:grid;place-items:center"><img src="{{ p.icon }}" width="20" height="20" alt="" style="filter:invert(1)"></span>
+              <span style="font-family:Syne,sans-serif;font-weight:600;font-size:16px">{{ p.t }}</span>
+              <span style="font-size:13px;line-height:1.6;color:#4A4F63">{{ p.d }}</span>
+            </div>
+            <sc-if value="{{ p.arrow }}" hint-placeholder-val="{{ true }}"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chevron-right.svg" width="20" height="20" alt=""></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-stack" style="padding:clamp(72px,8vw,110px) 24px">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2 id="h-stack" data-reveal="1" style="margin:0;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.25">Technology Stack</h2>
+        <p data-reveal="1" style="margin:0;font-size:15px;line-height:1.85;color:#4A4F63">The technologies I use, grouped by role. For client sites, WordPress remains the core because it is flexible, well supported and easy for teams to manage. Laravel and React are used for SaaS products and custom dashboards.</p>
+        <div data-reveal="1" style="border-radius:8px;overflow:hidden;aspect-ratio:16/10;margin-top:6px"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=75&auto=format&fit=crop" alt="Server infrastructure" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+      <div data-reveal="1" style="border-radius:8px;background:#FFFFFF;overflow:hidden;box-shadow:0 10px 30px -12px rgba(13,21,44,0.12)">
+        <sc-for list="{{ stack }}" as="g" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:minmax(150px,0.7fr) 1fr;gap:16px;padding:18px 20px;border-bottom:1px solid rgba(13,21,44,0.08);align-items:center">
+            <span style="display:flex;align-items:center;gap:10px;font-weight:500;font-size:14.5px"><span style="width:34px;height:34px;border-radius:8px;background:#E7F5F0;display:grid;place-items:center"><img src="{{ g.icon }}" width="16" height="16" alt=""></span>{{ g.t }}</span>
+            <span style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ g.items }}" as="x" hint-placeholder-count="4"><span style="height:28px;padding:0 10px;border-radius:999px;background:#F4F5F8;display:flex;align-items:center;font-size:12.5px">{{ x }}</span></sc-for></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 24px clamp(24px,3vw,40px)">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px">
+      <a href="Lab.dc.html" data-reveal="1" data-cursor="Play" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;border-radius:8px;overflow:hidden;color:#FFFFFF;padding:24px">
+        <img src="assets/screenshots/current-site-full-page.png" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">
+        <span style="position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(13,21,44,0.85))"></span>
+        <span style="position:relative;display:flex;align-items:center;gap:8px;font-family:Syne,sans-serif;font-weight:600;font-size:22px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/flask-conical.svg" width="20" height="20" alt="" style="filter:invert(1)">Visit the Lab</span>
+        <span style="position:relative;font-size:14px;color:#E6E8F0;margin-top:6px">Interactive motion, canvas and typography experiments.</span>
+      </a>
+      <a href="Products.dc.html" data-reveal="1" data-delay="90" data-cursor="Open" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;border-radius:8px;overflow:hidden;color:#FFFFFF;padding:24px">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=75&auto=format&fit=crop" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span style="position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(13,21,44,0.85))"></span>
+        <span style="position:relative;display:flex;align-items:center;gap:8px;font-family:Syne,sans-serif;font-weight:600;font-size:22px"><img src="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/plug.svg" width="20" height="20" alt="" style="filter:invert(1)">See the plugins</span>
+        <span style="position:relative;font-size:14px;color:#E6E8F0;margin-top:6px">Four plugins built to WordPress.org standards.</span>
+      </a>
+    </div>
+  </section>
+
+  <div style="padding-top:clamp(40px,5vw,64px)">
+    <dc-import name="SiteFooter" hint-size="100%,640px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICN = (n) => 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/' + n + '.svg';
+const UN = (id) => `https://images.unsplash.com/photo-${id}?w=1000&q=75&auto=format&fit=crop`;
+const LAYERS = [
+  { t: 'Interface', icon: 'layout-template', items: ['WordPress', 'Elementor', 'Divi', 'React'], file: 'widgets/register.php',
+    long: 'The interface layer is everything a visitor sees and touches. For client sites it is usually WordPress with Elementor or Divi; for products it is React. The goal is the same: accessible, responsive layouts that load quickly and that non-developers can edit safely.',
+    points: ['Custom widgets with locked-down styling so edits cannot break layouts', 'Mobile-first CSS and responsive images', 'Semantic HTML and correct heading order for accessibility and SEO'],
+    code: "add_action('elementor/widgets/register', function ($widgets) {\n    require_once __DIR__ . '/widgets/class-hero.php';\n    $widgets->register(new \\Nexcode\\Widgets\\Hero());\n});" },
+  { t: 'Logic', icon: 'plug', items: ['PHP', 'Custom plugins', 'REST API', 'Laravel'], file: 'includes/class-rest.php',
+    long: 'Business logic lives in plugins and services, not in themes. That means a design change never removes functionality, and features can be tested and reused across projects.',
+    points: ['Namespaced, hook-driven plugin structure', 'REST endpoints with nonce and capability checks', 'Laravel services and queued jobs for SaaS back ends'],
+    code: "register_rest_route('nexus/v1', '/leads', [\n    'methods'             => 'POST',\n    'callback'            => [$this, 'store_lead'],\n    'permission_callback' => fn () => current_user_can('edit_posts'),\n]);" },
+  { t: 'Intelligence', icon: 'brain-circuit', items: ['AI APIs', 'Prompt pipelines', 'Human review'], file: 'includes/class-ai.php',
+    long: 'AI features are treated like any external service: called from the server, with timeouts, error handling and a review step. The aim is to save time on drafting and repetitive work while keeping a person responsible for what gets published.',
+    points: ['API keys stored server-side, never sent to the browser', 'Structured prompts with predictable, validated output', 'Approval queue before AI-generated content goes live'],
+    code: "$response = wp_remote_post($endpoint, [\n    'headers' => ['Authorization' => 'Bearer ' . $key],\n    'body'    => wp_json_encode(['input' => $prompt]),\n    'timeout' => 30,\n]);" },
+  { t: 'Search & Data', icon: 'database', items: ['MySQL', 'Schema.org', 'Search Console', 'Schedulers'], file: 'app/Jobs/SyncPlugins.php',
+    long: 'The data layer covers the database, structured data and scheduled jobs. Clean schemas and accurate JSON-LD help search engines and AI tools understand content; scheduled syncs keep product information and sitemaps current.',
+    points: ['Prepared queries and sanitized input', 'JSON-LD generated from real page content', 'Scheduled imports from GitHub and WordPress.org'],
+    code: "Schedule::job(new SyncWordPressPlugins)\n    ->hourly()\n    ->withoutOverlapping()\n    ->onFailure(fn () => Notification::send($admin, new SyncFailed));" },
+];
+const STD = [
+  ['shield-check', 'Security', '1563986768609-322da13575f3', 'Padlock representing website security', 'Most WordPress compromises exploit predictable weaknesses. I reduce risk with a small set of well-maintained plugins, strict input handling and hardened configuration.', ['Sanitize input, escape output', 'Nonces and capability checks on every action', 'Minimal, maintained plugin set', 'Hardened login and file permissions', 'Off-site backups and update plans']],
+  ['gauge', 'Performance', '1460925895917-afdab827c52f', 'Analytics dashboard on a laptop', 'Speed affects both conversions and search visibility. Pages are built lean and measured against Core Web Vitals before launch.', ['Responsive, compressed images (WebP/AVIF)', 'Lazy loading below the fold', 'Explicit image dimensions to prevent layout shift', 'Caching and minimal third-party scripts', 'Lighthouse checks on mobile']],
+  ['search-check', 'Technical SEO', '1432888498266-38ffec3eaf0a', 'Laptop and notes for SEO planning', 'Search optimization starts in the code: crawlable HTML, logical URLs and accurate metadata make every page easier to index and understand.', ['One H1 and a logical heading hierarchy', 'Unique titles, descriptions and canonicals', 'XML sitemap and robots.txt', 'JSON-LD for Person, Service, Article and more', 'Breadcrumbs and internal links']],
+  ['accessibility', 'Accessibility', '1573164713988-8665fc963095', 'Person using a laptop', 'Accessible websites work for more people and are usually better structured for search engines too.', ['Keyboard-navigable menus and dialogs', 'Visible focus states', 'Sufficient color contrast', 'Descriptive alt text and labels', 'Reduced-motion support for animations']],
+  ['sparkles', 'Responsible AI', '1551288049-bebda4e38f71', 'Analytics dashboard reviewed by a person', 'AI should make people faster, not replace judgement. Every AI feature I build keeps a human in the loop and is transparent about what it does.', ['Clear labelling of AI-assisted features', 'Review before publishing', 'No fabricated facts, reviews or statistics', 'Configurable providers and keys']],
+];
+const PIPE = [['git-branch', 'Version control', 'Every change tracked in Git.'], ['flask-conical', 'Staging', 'Tested on a private copy of the site.'], ['list-checks', 'Checklist', 'Speed, SEO, forms and devices.'], ['rocket', 'Release', 'Deployed with a rollback plan.'], ['activity', 'Monitor', 'Uptime, errors and updates.']];
+
+class Component extends DCLogic {
+  state = { layer: 0, copied: false };
+  renderVals() {
+    const s = this.state, L = LAYERS[s.layer];
+    return {
+      layers: LAYERS.map((l, i) => { const on = i === s.layer; return { t: l.t, n: i + 1, icon: ICN(l.icon), bg: on ? '#17896A' : '#FFFFFF', bd: on ? '#17896A' : 'rgba(13,21,44,0.15)', filter: on ? 'invert(1)' : 'none', sh: on ? '0 0 0 8px rgba(23,137,106,0.12)' : 'none', lineOp: i < 3 ? 1 : 0, pick: () => this.setState({ layer: i, copied: false }) }; }),
+      layer: L, copyLabel: s.copied ? 'Copied' : 'Copy',
+      copy: () => { try { navigator.clipboard.writeText(L.code); } catch (e) {} this.setState({ copied: true }); },
+      standards: STD.map(([i, t, id, alt, d, items], k) => ({ icon: ICN(i), t, img: UN(id), alt, d, items, n: '0' + (k + 1), order: k % 2 ? 2 : 0 })),
+      pipeline: PIPE.map(([i, t, d], k) => ({ icon: ICN(i), t, d, arrow: k < PIPE.length - 1, delay: String(k * 80) })),
+      stack: [['Languages', 'code-xml', ['PHP', 'JavaScript', 'TypeScript', 'HTML', 'CSS']], ['CMS & builders', 'layout-template', ['WordPress', 'Elementor', 'Divi', 'WooCommerce', 'Gutenberg']], ['Frameworks', 'layers', ['Laravel', 'React', 'Next.js']], ['Data', 'database', ['MySQL', 'PostgreSQL', 'Redis']], ['SEO tools', 'search-check', ['Search Console', 'Bing Webmaster', 'Rank Math', 'Schema.org']], ['Workflow', 'git-branch', ['Git', 'GitHub', 'REST APIs', 'Figma']]].map(([t, i, items]) => ({ t, icon: ICN(i), items })),
+    };
+  }
+}
+</script>
+</body>
+</html>
