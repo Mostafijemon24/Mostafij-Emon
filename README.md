@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Mostafij Emon — portfolio website and Studio dashboard" width="100%">
+  <img src=".github/assets/banner.jpg" alt="Mostafij Emon — portfolio website and Studio dashboard" width="100%">
 </p>
 
 <h1 align="center">mostafijemon.com</h1>
