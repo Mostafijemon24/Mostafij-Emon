@@ -1,19 +1,54 @@
-# Mostafij Emon — website + Studio dashboard
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="Mostafij Emon — portfolio website and Studio dashboard" width="100%">
+</p>
 
-One Laravel 11 application:
+<h1 align="center">mostafijemon.com</h1>
 
-- **Public website** — Home, About, Services, Work (+ one page per project), Case studies,
-  Products (+ one page per plugin), Engineering, Insights (+ one page per article), Lab, Contact,
-  Privacy policy, Terms. Server-side rendered (Inertia SSR) so every page is crawlable HTML.
-- **Studio dashboard** at `/admin` — only after logging in at `/login`. Modules: Overview,
-  Inquiries, Pages, Content library, Media, SEO, AI search, Schema, Technical SEO, Navigation,
-  Settings, Integrations, Security & audit.
+<p align="center">
+  <b>The portfolio website of Mostafij Emon and its Studio dashboard — one Laravel 11 application, server-rendered and SEO-first.</b>
+</p>
 
-Visitors never see dashboard links. A logged-in user browsing the site sees a thin admin bar
-(Studio · Log out), like WordPress. There is no public registration.
+<p align="center">
+  <a href="https://mostafijemon.com"><img src="https://img.shields.io/badge/live-mostafijemon.com-0D9488?logo=googlechrome&logoColor=white" alt="Live site"></a>
+  <img src="https://img.shields.io/badge/Laravel-11-FF2D20?logo=laravel&logoColor=white" alt="Laravel 11">
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white" alt="PHP 8.3">
+  <img src="https://img.shields.io/badge/Inertia-React%2018%20%2B%20TS-9553E9?logo=react&logoColor=white" alt="Inertia with React 18 and TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/tests-71%20passing%20(Pest)-brightgreen" alt="71 Pest tests passing">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-red" alt="Proprietary licence"></a>
+</p>
 
-Stack: Laravel 11 · PHP 8.3 · Inertia + React 18 + TypeScript · Tailwind CSS · Vite · Pest.
-The visual source of truth is the design prototype in `design-reference/`.
+<p align="center">
+  <a href="#whats-inside">What's inside</a> ·
+  <a href="#run-it-locally">Run locally</a> ·
+  <a href="#production">Production</a> ·
+  <a href="#seo-outputs">SEO</a> ·
+  <a href="#tests">Tests</a>
+</p>
+
+<p align="center">
+  <img src=".github/assets/screenshot-home.jpg" alt="The home page of mostafijemon.com on desktop" width="72%">
+  &nbsp;
+  <img src=".github/assets/screenshot-mobile.png" alt="The home page on a phone" width="22%">
+</p>
+
+## What's inside
+
+**Public website** — Home, About, Services, Work (with a page per project), Case studies, Products (a page per plugin), Engineering, Insights (a page per article), Lab, Contact, Privacy policy and Terms. Every page is server-side rendered with Inertia SSR, so search engines and AI crawlers get real HTML.
+
+**Studio dashboard** at `/admin`, available only after signing in at `/login`:
+
+| Module | What it does |
+| --- | --- |
+| Overview · Inquiries | Contact-form enquiries, stored in the database and emailed to the owner |
+| Pages · Content library · Media | Edit every page, project, product and article |
+| SEO · AI search · Schema · Technical SEO | Meta tags, `llms.txt`, JSON-LD nodes, redirects and indexing |
+| Navigation · Settings · Integrations | Menus, site settings and third-party connections |
+| Security & audit | Users, roles and an audit trail |
+
+Visitors never see dashboard links. A signed-in user browsing the site sees a thin admin bar (Studio · Log out), like WordPress. There is no public registration.
+
+**Stack:** Laravel 11 · PHP 8.3 · Inertia + React 18 + TypeScript · Tailwind CSS · Vite · Pest. The visual source of truth is the design prototype in `design-reference/`.
 
 ## Run it locally
 
@@ -88,8 +123,29 @@ Studio.
 ## Tests
 
 ```bash
-php artisan test
+php artisan test     # 71 tests, 769 assertions
 ```
 
 Covers the contact form, every public page and its SEO graph, drafts, redirects, sitemap,
 robots/llms, guest/role access to every dashboard module, and the dashboard's write operations.
+
+## License
+
+Copyright © 2026 Md Mostafijur Rahman. All rights reserved. The code is published as a portfolio sample; the content, photos and brand assets may not be reused. See [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+### Author
+
+**Md Mostafijur Rahman (Mostafij Emon)**<br>
+Lead Website Designer &amp; full-stack developer · Dhaka, Bangladesh
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-mostafijemon.com-0D152C?style=flat-square)](https://mostafijemon.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Mostafijemon24-181717?style=flat-square&logo=github)](https://github.com/Mostafijemon24)
+[![Email](https://img.shields.io/badge/Email-hello%40mostafijemon.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hello@mostafijemon.com)
+
+If this project is useful to you, please give it a ⭐. It helps other people find it.
+
+</div>
